@@ -18,6 +18,18 @@ The failure was type 3 at `1208 155 10062`, in the first recipe after a fresh st
 
 An earlier type 5 net also worked 1 of 1 in the real game and 72 of 72 simulated.
 
+## 19 x 19 x 19 version, normal Java settings
+
+All with the default 1 MB stack.
+
+| Test | Full recipes that worked |
+|---|---|
+| Real Carpet 1.12.2 server, 2000 60 2000, two server starts | 3 of 3 |
+| Simulated on Carpet code, 2000 60 2000, 16 Java starts | 64 of 64 |
+| Simulated on Carpet code, 6 random positions | 11 of 12 |
+
+Half of the 64 ran after a warm-up with other redstone. The failure was in one Java start at `-21448 113 9645`.
+
 ## 13 x 13 x 13 versions
 
 Cyan terracotta and stone slabs, without unneeded blocks.

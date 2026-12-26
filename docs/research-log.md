@@ -119,3 +119,21 @@ The 9 x 9 x 9 version also made a CCE shulker in the real game. Longer searches 
 Eight 9 x 9 x 9 nets were searched, one per strip type. Types 0, 4, 6 and 7 needed extra attempts, and type 6 improved most after it was searched at a better column in its strip. The weakest is type 4 with 1,622 nested updates.
 
 In the simulator, a shot usually needed less than 1,400, but it varies with how far Java has optimised the code. One of 96 recipes failed for this reason, so the 13 x 13 x 13 versions were kept as a backup with more reserve.
+
+## 13. Normal Java settings
+
+The goal was a self-resetting machine for a server whose Java settings cannot be changed.
+
+- Every power step of the dust ends up nested, so the depth is limited by the total power in the net. The nets reach about 85% of it.
+- Starting from the dense 9 x 9 x 9 net at a low temperature was much better than the old way: 2,827 at 13 x 13 x 13 in 45 seconds, against 2,168 before.
+- The search was made faster by precomputing the update order, skipping dust that would not change, and rejecting bad changes after half the work.
+- Two and three entrances for the comparator shot raised the total power, but the nets grown that way were weaker at the same size.
+- Tests over many Java starts showed that only the first overflow needs a lot of depth, so the search then favoured the block shot.
+
+| Size | Block shot | Comparator shot |
+|---|---|---|
+| 15 x 15 x 15 | 5,617 | 4,112 |
+| 17 x 17 x 17 | 6,604 | 4,240 |
+| 19 x 19 x 19 | 7,580 | 4,513 |
+
+The final net only works at one position type, which repeats every 32 blocks in X and in 2 of every 32 strips in Z.

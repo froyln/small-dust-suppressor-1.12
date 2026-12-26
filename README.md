@@ -14,6 +14,8 @@ A small **Minecraft 1.12.2** update suppressor made of redstone dust that **rese
 | Put back after each shot | 1 block, 1 comparator, 1 lever, 1 "switch" block |
 | Needs | two Java launch settings, see [setup](docs/setup.md) |
 
+**Cannot change the Java settings?** There is a [19 x 19 x 19 version](docs/normal-parameters.md) that works with the normal ones.
+
 ## Quick start
 
 1. Set the two Java settings in [docs/setup.md](docs/setup.md). Without them this machine is too small to work.
@@ -31,6 +33,7 @@ Try it in a copy of your world first.
 ## Documentation
 
 - [Setup](docs/setup.md): the Java settings and why they are needed
+- [Version for normal Java settings](docs/normal-parameters.md): bigger, but nothing to change on the server
 - [Make a CCE shulker](docs/make-a-cce-shulker.md): step by step, with a picture
 - [How it works](docs/how-it-works.md): update suppression, the dust net and the self reset
 - [Why it works, in Minecraft's code](docs/minecraft-code.md): the same, step by step through the 1.12.2 code

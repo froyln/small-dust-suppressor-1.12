@@ -59,6 +59,10 @@ python3 tools/find_spot.py -1200 64 -350 13
 
 Then clear 13 blocks in each direction instead of 9.
 
+### Normal Java settings
+
+Add `19` for the machine that needs no special Java settings. It works in fewer places, so the answer can be up to about 550 blocks away in Z. Clear 19 blocks in each direction. See [the guide](normal-parameters.md).
+
 ## 4. Paste it with Litematica
 
 1. Copy the schematic it named into the `schematics` folder of your game.
