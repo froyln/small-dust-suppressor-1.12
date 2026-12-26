@@ -8,6 +8,8 @@
 |---|---|
 | Real game, type 5 at 2000 60 2000, vanilla | 1 of 1 |
 | Real game, type 4 at 2012 60 2463, vanilla | 1 of 1 |
+| Real Carpet 1.12.2 server, type 5 at 2000 60 2000, with the settings | 2 of 2 |
+| Same server without the settings | 0 of 1, the second shot missed |
 | Simulated, 32 random positions, all eight types | 95 of 96 |
 
 Type 4 is the weakest of the eight. The real game tests were in the End, singleplayer, creative, with the Java settings from [setup](setup.md), in one game start.

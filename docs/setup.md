@@ -9,7 +9,13 @@ The machine works by filling the Java **thread stack**. Two launch settings make
 
 In Prism Launcher: *Edit instance > Settings*, then turn on *Java arguments* and *Environment variables*.
 
-On a server, these settings belong to the server, not to the player.
+On a server, these settings belong to the server, not to the player. That includes a local server on your own PC. Put both in the command that starts it, for example:
+
+```bash
+GLIBC_TUNABLES=glibc.pthread.stack_cache_size=0 java -Xss320k -Xmx6G -jar server.jar nogui
+```
+
+With MCDReforged, this goes in `start_command` in `config.yml`. Without the settings, the first shot after a start can still work and the next ones miss.
 
 ## Check that they are active
 
