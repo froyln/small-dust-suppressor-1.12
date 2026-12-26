@@ -4,8 +4,10 @@
 |---|---|
 | `find_spot.py` | Gives the closest working position and which schematic to paste |
 | `make_schematic.py` | Turns a net of any size from `nets/` into a schematic |
+| `make_pair_schematic.py` | Joins a south and a north net into the two-comparator machine |
 | `search/search_net.cpp` | Searches for a strong dust net with random changes |
 | `search/search_big_net.cpp` | Faster search for big nets. Also prunes and lists positions |
+| `search/search_half_net.cpp` | Searches the two halves of the two-comparator machine |
 | `search/measure_classes.cpp` | Measures a net in all 1,024 position classes |
 | `search/prune_net.cpp` | Removes blocks and dust that a net does not need |
 | `harness/` | Runs the full CCE recipe on the real 1.12.2 block code |
@@ -42,6 +44,16 @@ UP=3000 BOTH=1 LA=.1 T0=2 ./big -8 10 -10 8 9 2000 2000 1 140 nets/size_19/type5
 UP=3000 CLS=1 T0=1 ./big -8 10 -10 8 9 2000 2000 1 1 nets/size_19/type5.txt
 ```
 
+## Nets for the two-comparator machine
+
+`search_half_net.cpp` is the same program for a net whose comparator sits on its edge. `S=1` makes the south net and `S=-1` the north one, and `Z` is the position of that comparator. `WB` and `WC` weigh the block and the comparator shot. `PT` rewards reaching a depth of `TD` with few updates, which keeps Java's code slow for the second shot, and `CB` is the depth above which more gives no reward.
+
+```bash
+g++ -O3 -march=native -o half tools/search/search_half_net.cpp
+UP=4000 BOTH=1 T0=2 WB=.3 S=1 ./half -4 6 -6 4 4 2000 2000 1 85 nets/size_pair/type5_south.txt
+UP=4000 BOTH=1 T0=4 PT=60 CB=1400 S=-1 ./half -4 6 -5 3 4 2000 1996 1 85 nets/size_pair/type5_north.txt
+```
+
 ## Remove unneeded blocks
 
 ```bash
@@ -61,3 +73,12 @@ java -cp "out:$CP" RP nets/size_9/type1.txt 320 2 5000 70 5000
 ```
 
 The arguments are the net, the stack size in KB, the number of recipes, and the comparator position.
+
+`D2` runs the two-comparator recipe. Each stage is its own Java start, as in the game: load, float both comparators, then disc and jukebox. `CP3` shows that one CCE shulker makes the next one.
+
+```bash
+java -cp "out:$CP" D2 0 state 1024 nets/size_pair/type5_south.txt nets/size_pair/type5_north.txt
+java -cp "out:$CP" D2 1 state 1024
+java -cp "out:$CP" D2 2 state 1024
+java -cp "out:$CP" CP3
+```
