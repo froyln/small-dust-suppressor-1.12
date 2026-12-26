@@ -16,6 +16,16 @@ The real game tests were in the End, singleplayer, creative, with the Java setti
 
 ![Type 1 at 5000 70 5000](../images/type1_at_5000_70_5000.png)
 
+## Smaller 9 x 9 x 9 version
+
+| Test | Full recipes that worked |
+|---|---|
+| Real game, 2000 60 2000, vanilla, in the End | 1 of 1 |
+| Simulated, 320 KB stack, 6 starts | 24 of 24 |
+| Before the last blocks were removed: simulated, 320 KB and 256 KB, 6 starts each | 48 of 48 |
+
+It is weaker than the 13 x 13 x 13 machine, 1,695 nested updates instead of 2,168, so it has less reserve. The deepest overflow seen in these tests needed about 1,400.
+
 ## Earlier versions
 
 End stone and cobblestone slabs, with about 60% more blocks and dust in total. They had the same strength.

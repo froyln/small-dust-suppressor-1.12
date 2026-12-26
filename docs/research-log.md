@@ -98,3 +98,18 @@ Result: a spot for 300 of 300 random positions, at most 12 blocks away. See [pos
 The searches left many blocks and dust that did nothing. Each one was removed in random order and put back if either shot became weaker than the weakest shot before, or if charging the net became deeper. This was repeated until nothing more could go, five times per version, and the smallest result was kept.
 
 The eight versions together went from 13433 to 8235 blocks and dust, 39% fewer, with the same strength. The material was changed to cyan terracotta and stone slabs, which behave the same for redstone.
+
+## 11. Smaller machines
+
+Smaller sizes were searched at `2000 60 2000`. The number is the weaker of the two shots.
+
+| Size | Best result | Simulated recipes that worked |
+|---|---|---|
+| 13 x 13 x 13, the current machine | 2,168 | see [test results](test-results.md) |
+| 13 x 11 x 13 | 2,183 | 6 of 6 |
+| 13 x 9 x 13 | 1,896 | 6 of 6 |
+| 11 x 11 x 11 | 2,184 | an earlier 1,931 version: 9 of 9 |
+| 9 x 9 x 9 | 1,695 | 72 of 72 |
+| 7 x 7 x 7 | 932 | not tested, too weak |
+
+The 9 x 9 x 9 version also made a CCE shulker in the real game. Longer searches might make these sizes stronger.
