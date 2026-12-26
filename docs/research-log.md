@@ -87,4 +87,8 @@ Sizes 11, 13, 15, 17 and 19 were tried, and 13 x 13 x 13 was chosen.
 
 ## 9. Any position
 
-See [positions](positions.md).
+The original only worked at a few places: 14 of 3,000 random positions were strong enough.
+
+A first finder looked for places where every dust had exactly the same update order. It was too strict and slow, because some places with a different order are just as strong. Measuring every layout in all 1,024 position classes showed that strips behave alike every 8 strips. Seven more layouts were searched, one for each missing strip type. Two of them needed extra attempts to become strong enough.
+
+Result: a spot for 300 of 300 random positions, at most 12 blocks away. See [positions](positions.md) and [test results](test-results.md).
