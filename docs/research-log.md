@@ -1,0 +1,90 @@
+# Research log
+
+Everything here is about Minecraft 1.12 / 1.12.2. "Simulated" means the decompiled 1.12 block code running in a test program, not the full game.
+
+## Goal
+
+Make a CCE shulker box in the End, where instant tile ticks (ITT) cannot be turned on, without building a huge rail suppressor.
+
+## Sources
+
+- YouTube videos: `Ss8FUZxwYNE` and `v8oN9Hi1Jyg` (CCE shulkers), `urXcdtFY2fM` and `1TsjOKUKEqo` (ITT), `0mY6V73ULWo` and `0Fwuve4njcY` (resetting suppressors), `vZhkyMnjrTA` (budlines)
+- Threadstone-Wiki
+- Decompiled Minecraft 1.12 source code
+
+## 1. Can it be done without any suppressor?
+
+No practical way was found. This comes from reading the code and is not a proof.
+
+| Idea | Why it was discarded |
+|---|---|
+| Swap a comparator for a shulker during its own updates | A dispenser would have to fire instantly, which needs ITT |
+| Turn on ITT in the End | Needs liquid pockets, nether lava or a fortress lava well, and the End generates none |
+| Instant falling | Gravity blocks still wait for a tile tick |
+| "Already decorating" exception | Needs an unpopulated End spike chunk |
+| Overflow the End city map | Needs more than 1,500 known cities |
+| Async word tearing at an End gateway | One try per gateway, and harder than any suppressor |
+| Tile entity stored at a wrong position | The unsafe code exists, but nothing useful triggers it |
+| Tile entity left behind by a piston | It removes itself after about 2 ticks |
+
+So a `StackOverflowError` is needed once, and the question becomes how small that suppressor can be.
+
+## 2. Smaller rail suppressors
+
+| Java state | Rails needed at the default stack |
+|---|---|
+| Fresh start | about 800 to 900 |
+| After 1 to 20 s of other redstone | 600 to 1,200 |
+| Same chain fired dozens of times | about 3,100 |
+
+Java optimises code that runs often, and optimised code uses less stack per update. A rail line that works once can therefore stop working. 400 rails only overflowed with a stack of about 512 KB.
+
+## 3. The tiny trapdoor suppressor from newer versions
+
+The small suppressor in `v8oN9Hi1Jyg` appears to use trapdoors that change how dust connects. In 1.12, dust ignores whether a trapdoor is open, and a trapdoor sends no block updates. About 150,000 random small builds, up to 5 x 5 x 3, were simulated: none looped forever, and the deepest reached about 250 nested updates.
+
+## 4. Columns and other blocks
+
+| Idea | Result |
+|---|---|
+| Cactus, sugar cane, carpet or snow columns | One level per block, limited to about 240 by height |
+| Breaking a full nether portal | Depth 244 |
+| Simple dust field, 480 dust | Depth 520 |
+| Snow cascade over open trapdoors | Works, but needs 102 trapdoors per shot |
+
+## 5. Dust shapes
+
+A searched flat shape reached a depth of 587 with 73 dust, much better than rails. Twelve in a row worked in the real game, but the machine was 208 blocks long and needed snow and torches after every shot.
+
+Dust update order depends on coordinates, see [positions](positions.md).
+
+## 6. Budding
+
+| Piston tests | Moves | Left budded |
+|---|---|---|
+| Powered rails | 44,213 | 9 |
+| Dust | about 42,000 | 0 |
+
+Pistons update everything close enough to be powered by the moved block, so dust notices. Rails can be powered from farther away and can miss it.
+
+Rebuilding the End exit portal does bud dust, which gave the crystal tower. It was dropped because it only works in the End and needs the dragon fight.
+
+A rail loop that suppresses and resets itself was also searched, with about 900,000 random builds plus directed searches. None was found.
+
+## 7. Compact 3D net
+
+A 36 x 20 x 22 dust net replaced the long line and needed only 2 snow and 2 torches. It worked in the real game, with occasional misses. One cause was the order of the instructions: the trapdoors must be opened last.
+
+## 8. Self-resetting net
+
+The lever and the floating comparator charge the same net, so nothing has to be re-armed. See [how it works](how-it-works.md).
+
+At the default stack size this first failed 6 of 6 shots in the real game, with a 15 x 15 x 15 net, although the simulator had passed. The simulator had no pauses, so Java had not finished optimising the code. After adding pauses, it failed the same way.
+
+A smaller stack, `-Xss320k`, fixed vanilla. The modded game still failed, because Linux gave the server thread a recycled 1016 KB stack. Turning off that stack cache fixed it. See [setup](setup.md).
+
+Sizes 11, 13, 15, 17 and 19 were tried, and 13 x 13 x 13 was chosen.
+
+## 9. Any position
+
+See [positions](positions.md).
