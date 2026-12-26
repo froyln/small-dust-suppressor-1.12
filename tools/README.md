@@ -3,7 +3,7 @@
 | Tool | What it does |
 |---|---|
 | `find_spot.py` | Gives the closest working position and which schematic to paste |
-| `make_schematic.py` | Turns a net from `nets/` into a schematic |
+| `make_schematic.py` | Turns a net of any size from `nets/` into a schematic |
 | `search/search_net.cpp` | Searches for a strong dust net with random changes |
 | `search/measure_classes.cpp` | Measures a net in all 1,024 position classes |
 | `search/prune_net.cpp` | Removes blocks and dust that a net does not need |
