@@ -1,0 +1,47 @@
+# Make a CCE shulker
+
+![Where everything goes](../images/self_reset_spot.png)
+
+Positions for the schematic pasted at `1995 53 1994`:
+
+| Part | Position |
+|---|---|
+| Block 1 (any full block) | 2000 59 2000 |
+| Comparator, on block 1, front facing south, away from the jukebox | 2000 60 2000 |
+| Lever, on the east side of block 1 | 2001 59 2000 |
+| Switch block | 2001 60 2001 |
+| Jukebox | 2000 60 1998 |
+| Lever that stays ON | 2000 61 1999 |
+
+> **Warning:** never turn off the lever that stays ON while the switch block is missing. The overflow would then happen outside a player action, and that can crash the game.
+
+## Load
+
+1. The switch block must be in place. The schematic includes the first one.
+2. Place block 1.
+3. Place the comparator on top while looking south.
+4. Place the lever on the side of block 1 and turn it on.
+5. Wait until the comparator is lit.
+
+## Fire
+
+1. Break block 1. The comparator must stay floating.
+2. Break the switch block. This charges the dust again.
+
+If the comparator drops, the shot missed. Load again and retry.
+
+## The recipe
+
+1. Load and fire.
+2. Put a disc in the jukebox. The comparator pops. F3 must show `has_record: false`.
+3. Load and fire again.
+4. Break the jukebox. The comparator pops, and the jukebox data stays behind in the air.
+5. Place a shulker box exactly where the jukebox was. Fly a little above, because it cannot be placed while you stand in that spot.
+
+That shulker is the CCE shulker.
+
+## Check it
+
+Put back the switch block, turn off the lever that stayed ON, then place block 1 and the comparator. The log shows a `ClassCastException`. With LiteLoader it can appear as `NoClassDefFoundError: c` instead.
+
+Use the shulker from player actions. In most other parts of a tick, the exception crashes the server.
