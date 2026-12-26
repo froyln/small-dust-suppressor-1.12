@@ -1,5 +1,7 @@
 # How it works
 
+For the exact game code behind each step, see [minecraft-code.md](minecraft-code.md).
+
 ## Update suppression
 
 When a block changes, the game immediately tells its neighbours. If a neighbour changes too, it tells its own neighbours *inside* the first call. Every nested update uses some of the Java thread stack. When the stack is full, Java throws a `StackOverflowError`, and the updates that were still waiting never happen. That is the suppression.

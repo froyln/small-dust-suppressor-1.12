@@ -31,6 +31,7 @@ Try it in a copy of your world first.
 - [Setup](docs/setup.md): the Java settings and why they are needed
 - [Make a CCE shulker](docs/make-a-cce-shulker.md): step by step, with a picture
 - [How it works](docs/how-it-works.md): update suppression, the dust net and the self reset
+- [Why it works, in Minecraft's code](docs/minecraft-code.md): the same, step by step through the 1.12.2 code
 - [Positions](docs/positions.md): how to build it anywhere, and why coordinates matter
 - [Test results](docs/test-results.md): what was tested, and what was not
 - [Research log](docs/research-log.md): every idea tried, including the failed ones
