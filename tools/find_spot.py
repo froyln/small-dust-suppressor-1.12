@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Find where to paste the self-resetting suppressor near a position.
 
-usage: find_spot.py X Y Z [13]     (where you want the comparator, in any dimension)
+usage: find_spot.py X Y Z [13|19]     (where you want the comparator, in any dimension)
 
 It uses the 9x9x9 machine. Add 13 for the 13x13x13 one, which has more reserve.
+Add 19 for the 19x19x19 one, which needs no special Java settings but works in
+fewer places: the closest one can be about 550 blocks away in Z.
 
 Redstone dust updates its neighbours in an order that comes from a hash of the
 coordinates, x + 31*y + 961*z. Two parts of that number matter: the lowest 5
 bits, and the 5 bits above bit 16. The tables list the values where the simulator
-measured enough nested updates for both shots: 1600 for size 9, 2100 for size 13.
+measured enough nested updates for both shots: 1600 for size 9, 2100 for size 13,
+7400 (block shot) and 4000 (comparator shot) for size 19.
 """
 import sys
 
@@ -33,8 +36,9 @@ GOOD_13 = {
     6: {6: [23], 14: [15], 22: [7], 30: [31]},
     7: {7: [28], 15: [4, 20], 23: [12], 31: [4, 20]},
 }
-# size -> (table, lowest corner of the schematic relative to the comparator)
-SIZES = {9: (GOOD_9, (-3, -5, -4)), 13: (GOOD_13, (-5, -7, -6))}
+GOOD_19 = {5: {13: [20], 29: [4]}}
+# size -> (table, lowest corner of the schematic relative to the comparator, how far to look in Z)
+SIZES = {9: (GOOD_9, (-3, -5, -4), 24), 13: (GOOD_13, (-5, -7, -6), 24), 19: (GOOD_19, (-8, -10, -9), 600)}
 REACH = 24
 
 
@@ -44,7 +48,7 @@ def number(x, y, z):
 
 def works(x, y, z, size=9):
     """Return the schematic type that works with the comparator here, or None."""
-    good, corner = SIZES[size]
+    good, corner, _ = SIZES[size]
     lo = [c + d - 1 for c, d in zip((x, y, z), corner)]
     first, last = number(*lo) >> 16, number(*(c + size + 1 for c in lo)) >> 16
     if first != last:  # the high bits change inside the machine
@@ -57,8 +61,8 @@ def works(x, y, z, size=9):
 
 def find(x, y, z, size=9):
     """Return (type, comparator position) for the closest spot that works."""
-    side, up = range(-REACH, REACH + 1), range(-3, 4)
-    for a, b, c in sorted(((a, b, c) for a in side for b in up for c in side),
+    side, up, far = range(-REACH, REACH + 1), range(-3, 4), SIZES[size][2]
+    for a, b, c in sorted(((a, b, c) for a in side for b in up for c in range(-far, far + 1)),
                           key=lambda m: m[0]**2 + 4*m[1]**2 + m[2]**2):
         spot = x + a, y + b, z + c
         if 1 <= spot[1] + SIZES[size][1][1] <= 255 - size:
@@ -69,19 +73,19 @@ def find(x, y, z, size=9):
 
 
 def check():
-    for size in SIZES:  # both tested in the real game
+    for size in SIZES:  # all tested in the real game
         assert works(2000, 60, 2000, size) == 5
         assert works(2001, 60, 2000, size) is None
 
 
 if __name__ == '__main__':
     check()
-    if len(sys.argv) not in (4, 5) or sys.argv[4:] not in ([], ['9'], ['13']):
+    if len(sys.argv) not in (4, 5) or sys.argv[4:] not in ([], ['9'], ['13'], ['19']):
         sys.exit(__doc__)
     size = int((sys.argv[4:] or [9])[0])
     hit = find(*map(int, sys.argv[1:4]), size)
     if not hit:
-        sys.exit('No spot found. Keep Y between 8 and 249.')
+        sys.exit('No spot found. Keep Y between 13 and 240.')
     kind, (x, y, z) = hit
     print(f'schematic:         schematics/size_{size}/type{kind}.schematic')
     for name, a, b, c in (('lowest corner', *SIZES[size][1]), ('comparator', 0, 0, 0), ('block 1', 0, -1, 0),
