@@ -7,8 +7,8 @@ A small **Minecraft 1.12.2** update suppressor made of redstone dust that **rese
 | | |
 |---|---|
 | Size | 13 x 13 x 13 |
-| Redstone dust | 603 |
-| Full blocks / top slabs | 586 / 493 |
+| Position | any, within about 12 blocks, in any dimension |
+| Redstone dust | 581 to 647, depending on the version |
 | Snow, torches, pistons, rails | none |
 | Put back after each shot | 1 block, 1 comparator, 1 lever, 1 "switch" block |
 | Needs | two Java launch settings, see [setup](docs/setup.md) |
@@ -16,7 +16,11 @@ A small **Minecraft 1.12.2** update suppressor made of redstone dust that **rese
 ## Quick start
 
 1. Set the two Java settings in [docs/setup.md](docs/setup.md). Without them this machine is too small to work.
-2. Paste [`schematics/self_reset_suppressor_13.schematic`](schematics/self_reset_suppressor_13.schematic) with its lowest corner at `1995 53 1994`, no rotation or mirror. The position matters, see [docs/positions.md](docs/positions.md).
+2. Choose where you want it and ask for the closest working spot, for example near `5000 70 5000`:
+   ```bash
+   python3 tools/find_spot.py 5000 70 5000
+   ```
+   Paste the schematic it names at the corner it gives, no rotation or mirror. See [docs/positions.md](docs/positions.md).
 3. Restart the game.
 4. Follow [docs/make-a-cce-shulker.md](docs/make-a-cce-shulker.md).
 
@@ -27,7 +31,7 @@ Try it in a copy of your world first.
 - [Setup](docs/setup.md): the Java settings and why they are needed
 - [Make a CCE shulker](docs/make-a-cce-shulker.md): step by step, with a picture
 - [How it works](docs/how-it-works.md): update suppression, the dust net and the self reset
-- [Positions](docs/positions.md): why coordinates matter
+- [Positions](docs/positions.md): how to build it anywhere, and why coordinates matter
 - [Test results](docs/test-results.md): what was tested, and what was not
 - [Research log](docs/research-log.md): every idea tried, including the failed ones
 - [Older designs](docs/older-designs.md): the previous machines

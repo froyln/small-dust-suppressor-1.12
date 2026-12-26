@@ -2,7 +2,7 @@
 
 ![Where everything goes](../images/self_reset_spot.png)
 
-Positions for the schematic pasted at `1995 53 1994`:
+Positions for the original schematic pasted at `1995 53 1994`. For any other place, `tools/find_spot.py` prints them.
 
 | Part | Position |
 |---|---|
