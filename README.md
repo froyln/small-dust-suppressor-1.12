@@ -6,10 +6,10 @@ A small **Minecraft 1.12.2** update suppressor made of redstone dust that **rese
 
 | | |
 |---|---|
-| Size | 13 x 13 x 13 |
+| Size | 9 x 9 x 9 |
 | Position | any, within about 12 blocks, in any dimension |
-| Redstone dust | 434 to 547, depending on the version |
-| Blocks | 280 to 351 cyan terracotta, 192 to 249 stone slabs |
+| Redstone dust | 224 to 253, depending on the version |
+| Blocks | 141 to 183 cyan terracotta, 99 to 136 stone slabs |
 | Snow, torches, pistons, rails | none |
 | Put back after each shot | 1 block, 1 comparator, 1 lever, 1 "switch" block |
 | Needs | two Java launch settings, see [setup](docs/setup.md) |
@@ -22,6 +22,7 @@ A small **Minecraft 1.12.2** update suppressor made of redstone dust that **rese
    python3 tools/find_spot.py 5000 70 5000
    ```
    Paste the schematic it names at the corner it gives, no rotation or mirror. See [docs/positions.md](docs/positions.md).
+   If it misses often, add `13` to the command for a 13 x 13 x 13 machine with more reserve.
 3. Restart the game.
 4. Follow [docs/make-a-cce-shulker.md](docs/make-a-cce-shulker.md).
 

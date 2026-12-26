@@ -8,7 +8,7 @@ When a block changes, the game immediately tells its neighbours. If a neighbour 
 
 The error must happen while the game handles a **player action**, such as breaking a block, because the game catches errors there. In most other parts of a tick it crashes the server.
 
-A rail suppressor gains about one level per rail, so it has to be long. Here, a compact net of redstone dust does the job. In 1.12, dust that loses power steps down through many values, and each step updates more dust, so about 500 dust can nest thousands of updates.
+A rail suppressor gains about one level per rail, so it has to be long. Here, a compact net of redstone dust does the job. In 1.12, dust that loses power steps down through many values, and each step updates more dust, so about 250 dust can nest more than 1,600 updates.
 
 ## The self reset
 

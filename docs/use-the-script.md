@@ -35,26 +35,36 @@ On Windows, use `py` instead of `python3`.
 It answers:
 
 ```
-schematic:         schematics/any_position/type2.schematic
-lowest corner:     -1195 55 -355
-comparator:        -1190 62 -349
-block 1:           -1190 61 -349
-lever on block 1:  -1189 61 -349
-switch block:      -1189 62 -348
-jukebox:           -1190 62 -351
-lever, stays ON:   -1190 63 -350
+schematic:         schematics/size_9/type2.schematic
+lowest corner:     -1195 57 -351
+comparator:        -1192 62 -347
+block 1:           -1192 61 -347
+lever on block 1:  -1191 61 -347
+switch block:      -1191 62 -346
+jukebox:           -1192 62 -349
+lever, stays ON:   -1192 63 -348
 ```
 
 The comparator is not exactly where you asked, because the script moves to the closest spot that works. That is up to about 12 blocks. If you do not like the spot, try other numbers nearby.
 
 **Use these exact numbers.** One block to the side can be enough to make the machine fail.
 
+### More reserve
+
+The 9 x 9 x 9 machine has less reserve than the older 13 x 13 x 13 one. If it misses often, add `13` to get the bigger machine:
+
+```bash
+python3 tools/find_spot.py -1200 64 -350 13
+```
+
+Then clear 13 blocks in each direction instead of 9.
+
 ## 4. Paste it with Litematica
 
 1. Copy the schematic it named into the `schematics` folder of your game.
-2. Clear the area: 13 blocks in each direction, starting at the **lowest corner**. Keep water and lava out.
+2. Clear the area: 9 blocks in each direction, starting at the **lowest corner**. Keep water and lava out.
 3. In the game, press `M`, then **Load Schematics**, choose the file and press **Load Schematic**.
-4. Open its placement and set the origin to the **lowest corner**. For the example: X `-1195`, Y `55`, Z `-355`. No rotation, no mirror.
+4. Open its placement and set the origin to the **lowest corner**. For the example: X `-1195`, Y `57`, Z `-351`. No rotation, no mirror.
 5. In creative, use the **Paste Schematic in World** mode to place it.
 
 ## 5. Check before you use it
@@ -73,7 +83,7 @@ If all three match, the machine is in the right place. Restart the game, make su
 |---|---|
 | `No spot found` | Y is too low or too high. Use 8 to 249 |
 | `invalid literal for int()` | Use whole numbers, without commas or decimals |
-| It prints the help text | Write exactly three numbers |
+| It prints the help text | Write exactly three numbers, or three numbers and `13` |
 | `can't open file` | Open the terminal in the `dust-suppressor` folder |
 | The comparator drops when you break block 1 | Check the paste corner and the Java settings, then load and fire again |
 
