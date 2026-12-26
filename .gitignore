@@ -1,0 +1,8 @@
+CLAUDE.md
+AGENTS.md
+claude.md
+agents.md
+.claude/
+__pycache__/
+*.class
+out/
