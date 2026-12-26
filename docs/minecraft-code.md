@@ -34,7 +34,7 @@ for (BlockPos p : list)
 
 When dust changes, it adds itself and its six neighbours to `blocksNeedingUpdate`. Each of those seven positions then updates six neighbours, so one change sends 42 updates, all nested.
 
-Dust does not know that its source is gone. It only looks at the dust next to it and takes the highest power minus one. After the source disappears, dust at 15 may see a neighbour at 14 and become 13. The neighbour then sees 13 and becomes 12, and so on. The net walks down to 0 in many small steps, and each step happens inside the previous one. That is how about 600 dust reach more than 2,000 nested updates.
+Dust does not know that its source is gone. It only looks at the dust next to it and takes the highest power minus one. After the source disappears, dust at 15 may see a neighbour at 14 and become 13. The neighbour then sees 13 and becomes 12, and so on. The net walks down to 0 in many small steps, and each step happens inside the previous one. That is how about 500 dust reach more than 2,000 nested updates.
 
 ## 3. Why coordinates matter
 

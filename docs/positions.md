@@ -36,7 +36,7 @@ The weaker of the two shots, measured by the simulator in the weakest strip of e
 
 | Type | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
-| Nested updates | 2269 | 2169 | 2407 | 2154 | 2246 | 2168 | 2694 | 2237 |
+| Nested updates | 2270 | 2177 | 2407 | 2155 | 2247 | 2168 | 2694 | 2237 |
 
 These numbers are for the best spot in the strip. The finder accepts 2100 or more.
 

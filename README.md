@@ -8,7 +8,8 @@ A small **Minecraft 1.12.2** update suppressor made of redstone dust that **rese
 |---|---|
 | Size | 13 x 13 x 13 |
 | Position | any, within about 12 blocks, in any dimension |
-| Redstone dust | 581 to 647, depending on the version |
+| Redstone dust | 434 to 547, depending on the version |
+| Blocks | 280 to 351 cyan terracotta, 192 to 249 stone slabs |
 | Snow, torches, pistons, rails | none |
 | Put back after each shot | 1 block, 1 comparator, 1 lever, 1 "switch" block |
 | Needs | two Java launch settings, see [setup](docs/setup.md) |
