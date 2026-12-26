@@ -2,27 +2,34 @@
 
 "Simulated" means the decompiled 1.12 block code running in a test program with a 320 KB stack. "Real game" means Minecraft 1.12.2.
 
-## Real game
+## Current versions
 
-All in the End, singleplayer, creative, with the Java settings from [setup](setup.md).
-
-| Test | Result |
-|---|---|
-| Original at 2000 60 2000, vanilla | full recipe in 2 of 2 game starts |
-| Original at 2000 60 2000, modded copy | full recipe in 2 of 2 game starts |
-| Original, every part placed by hand, modded copy | full recipe worked |
-| Type 1 at 5000 70 5000, vanilla | full recipe worked, 1 of 1 completed. A second run was stopped by a time limit after its first two steps, which had worked |
-
-![Type 1 at 5000 70 5000](../images/type1_at_5000_70_5000.png)
-
-## Simulated
+Cyan terracotta and stone slabs, without unneeded blocks.
 
 | Test | Full recipes that worked |
 |---|---|
-| Original at 2000 60 2000, as Overworld | 6 of 6 |
-| Original at 2000 60 2000, as Nether | 6 of 6 |
-| 18 random positions, all eight types | 35 of 36 |
-| Two type 3 positions, repeated | 23 of 24 |
+| Real game, original position 2000 60 2000, vanilla | 1 of 1 |
+| Real game, type 1 at 5000 70 5000, vanilla | 1 of 1 |
+| Simulated, 12 positions, all eight types | 36 of 36 |
+
+The real game tests were in the End, singleplayer, creative, with the Java settings from [setup](setup.md), and both ran in one game start. The machines were built with commands. The shots were real clicks.
+
+![Type 1 at 5000 70 5000](../images/type1_at_5000_70_5000.png)
+
+## Earlier versions
+
+End stone and cobblestone slabs, with about 40% more blocks and dust in total. They had the same strength.
+
+| Test | Full recipes that worked |
+|---|---|
+| Real game, 2000 60 2000, vanilla | 2 of 2 game starts |
+| Real game, 2000 60 2000, modded copy | 2 of 2 game starts |
+| Real game, every part placed by hand, modded copy | 1 of 1 |
+| Real game, type 1 at 5000 70 5000, vanilla | 1 of 1 |
+| Simulated, 2000 60 2000, as Overworld | 6 of 6 |
+| Simulated, 2000 60 2000, as Nether | 6 of 6 |
+| Simulated, 18 random positions, all eight types | 35 of 36 |
+| Simulated, two type 3 positions, repeated | 23 of 24 |
 
 Both failures were type 3 at `-29017 224 4628`. In the one that was logged, it was the first recipe after the start: the recharge after breaking the switch block overflowed too early, so the last shot was too weak. If a shot misses, load and fire again.
 
@@ -30,6 +37,7 @@ Both failures were type 3 at `-29017 224 4628`. In the one that was logged, it w
 
 - Types 0, 2, 3, 4, 6 and 7 in the real game
 - The Overworld and the Nether in the real game
+- The current versions in a modded game
 - Survival mode and multiplayer servers
 - Windows and macOS
 - Removing the Java settings after the shulker is made
