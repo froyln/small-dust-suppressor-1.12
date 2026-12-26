@@ -113,3 +113,9 @@ Smaller sizes were searched at `2000 60 2000`. The number is the weaker of the t
 | 7 x 7 x 7 | 932 | not tested, too weak |
 
 The 9 x 9 x 9 version also made a CCE shulker in the real game. Longer searches might make these sizes stronger.
+
+## 12. 9 x 9 x 9 for every position
+
+Eight 9 x 9 x 9 nets were searched, one per strip type. Types 0, 4, 6 and 7 needed extra attempts, and type 6 improved most after it was searched at a better column in its strip. The weakest is type 4 with 1,622 nested updates.
+
+In the simulator, a shot usually needed less than 1,400, but it varies with how far Java has optimised the code. One of 96 recipes failed for this reason, so the 13 x 13 x 13 versions were kept as a backup with more reserve.
