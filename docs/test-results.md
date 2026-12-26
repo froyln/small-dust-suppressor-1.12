@@ -18,7 +18,7 @@ The real game tests were in the End, singleplayer, creative, with the Java setti
 
 ## Earlier versions
 
-End stone and cobblestone slabs, with about 40% more blocks and dust in total. They had the same strength.
+End stone and cobblestone slabs, with about 60% more blocks and dust in total. They had the same strength.
 
 | Test | Full recipes that worked |
 |---|---|
