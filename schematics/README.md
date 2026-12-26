@@ -27,6 +27,14 @@ Some blocks have no dust on them. They are needed, because they cut connections.
 
 To remove a pasted machine with `/fill ... air`, repeat the command until it reports filled blocks. Breaking the net overflows the stack, which can stop the command with an "unknown error".
 
+## Smaller machine: 9 x 9 x 9
+
+[small/small_9_type5.schematic](small/small_9_type5.schematic) has 242 dust, 154 terracotta and 114 slabs, about half of the 13 x 13 x 13 original.
+
+![The 9 x 9 x 9 machine](../images/small_9.png)
+
+It is new and exists only for one place so far: lowest corner `1997 55 1996`, comparator `2000 60 2000`. The other parts are in the same positions as in [make a CCE shulker](../docs/make-a-cce-shulker.md). The position script does not know it yet.
+
 ## Older machines
 
 The files in [older](older) need re-arming by hand. See [older designs](../docs/older-designs.md).
