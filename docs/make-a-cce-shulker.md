@@ -13,6 +13,10 @@ Positions for `schematics/size_9/type5.schematic` pasted at `1997 55 1996`. For 
 | Jukebox | 2000 60 1998 |
 | Lever that stays ON | 2000 61 1999 |
 
+> **Survival:** use wooden planks for block 1 and the switch block, and break everything **with an empty hand**. A fast tool can crash the server, see [why](copy-a-cce-shulker.md#always-break-by-hand).
+
+> **Already have a CCE shulker?** You do not need this machine again. [Copy it](copy-a-cce-shulker.md) with one comparator.
+
 > **Warning:** never turn off the lever that stays ON while the switch block is missing. The overflow would then happen outside a player action, and that can crash the game.
 
 ## Load
