@@ -92,3 +92,9 @@ The original only worked at a few places: 14 of 3,000 random positions were stro
 A first finder looked for places where every dust had exactly the same update order. It was too strict and slow, because some places with a different order are just as strong. Measuring every layout in all 1,024 position classes showed that strips behave alike every 8 strips. Seven more layouts were searched, one for each missing strip type. Two of them needed extra attempts to become strong enough.
 
 Result: a spot for 300 of 300 random positions, at most 12 blocks away. See [positions](positions.md) and [test results](test-results.md).
+
+## 10. Removing unneeded blocks
+
+The searches left many blocks and dust that did nothing. Each one was removed in random order and put back if either shot became weaker than the weakest shot before, or if charging the net became deeper. This was repeated until nothing more could go, five times per version, and the smallest result was kept.
+
+The eight versions together went from 13433 to 8235 blocks and dust, 39% fewer, with the same strength. The material was changed to cyan terracotta and stone slabs, which behave the same for redstone.

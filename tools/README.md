@@ -6,6 +6,7 @@
 | `make_schematic.py` | Turns a net from `nets/` into a schematic |
 | `search/search_net.cpp` | Searches for a strong dust net with random changes |
 | `search/measure_classes.cpp` | Measures a net in all 1,024 position classes |
+| `search/prune_net.cpp` | Removes blocks and dust that a net does not need |
 | `harness/` | Runs the full CCE recipe on the real 1.12.2 block code |
 
 The Python tools need only Python 3.
@@ -27,6 +28,15 @@ T0=9 ./search_net -5 7 -7 5 6 2000 2000 1 120 nets/type5.txt
 The eight nets were grown in three steps: 9 blocks wide for 40 s, 11 for 70 s and 13 for 120 s, with `T0` 25, 12 and 9.
 
 `measure_classes` prints the high bits, the low bits and four depths: block shot and comparator shot, each with 16 and 32 hash buckets.
+
+## Remove unneeded blocks
+
+```bash
+g++ -O3 -march=native -o prune_net tools/search/prune_net.cpp
+./prune_net -5 7 -7 5 6 2000 2000 1 60 nets/type5.txt 5
+```
+
+The arguments are the same as above, followed by the type number. It writes `pTYPE_SEED`.
 
 ## Harness
 
