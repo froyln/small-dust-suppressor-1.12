@@ -8,7 +8,7 @@ same in every 13x13x13 version. Only blocks and top slabs and dust change.
 """
 import gzip, struct, sys
 
-IDS = {'0': (0, 0), '1': (121, 0), '2': (55, 0), '3': (44, 11)}  # air, end stone, dust, top slab
+IDS = {'0': (0, 0), '1': (159, 9), '2': (55, 0), '3': (44, 8)}  # air, cyan terracotta, dust, top stone slab
 KEEP = {84, 1, 69}  # jukebox, switch block, lever
 
 
