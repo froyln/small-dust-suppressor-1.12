@@ -2,7 +2,7 @@
 
 ![Where everything goes](../images/self_reset_spot.png)
 
-Positions for the original schematic pasted at `1995 53 1994`. For any other place, `tools/find_spot.py` prints them.
+Positions for the original schematic pasted at `1995 53 1994`. For any other place, [the position script](use-the-script.md) prints them.
 
 | Part | Position |
 |---|---|
@@ -34,7 +34,7 @@ If the comparator drops, the shot missed. Load again and retry.
 
 1. Load and fire.
 2. Put a disc in the jukebox. The comparator pops. F3 must show `has_record: false`.
-3. Load and fire again.
+3. Load and fire again. Do not quit the world between the disc and the next step, see [why](minecraft-code.md#why-this-step-is-needed).
 4. Break the jukebox. The comparator pops, and the jukebox data stays behind in the air.
 5. Place a shulker box exactly where the jukebox was. Fly a little above, because it cannot be placed while you stand in that spot.
 
