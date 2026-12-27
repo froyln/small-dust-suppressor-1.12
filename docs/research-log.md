@@ -195,7 +195,7 @@ Results in modded singleplayer, one fresh game start per run, starting with both
 | 15 x 13 x 25 | by hand | 12 of 12 | 10 of 12 |
 | 11 x 11 x 21 | by hand | 9 of 9 | 6 of 9 |
 | 11 x 11 x 21 | stone axe | 9 of 9 | 7 of 9 |
-| 11 x 11 x 21 | Efficiency V and Haste II | 3 of 3 | 2 of 3 |
+| 11 x 11 x 21 | Efficiency V and Haste II | 6 of 6 | 4 of 6 |
 | 11 x 11 x 21 | creative, at once | 8 of 8 | 8 of 8 |
 
 Every miss was the jukebox shot, the second one of the session. Most misses came while the PC was calm (load 7 to 15 on 12 threads).
