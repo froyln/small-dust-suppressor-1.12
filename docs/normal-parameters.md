@@ -4,10 +4,10 @@ This machine needs **no Java settings and no game rules**. It has a corridor you
 
 | | |
 |---|---|
-| Size | 15 x 13 x 25 |
-| Redstone dust | 1,143 |
-| Cyan terracotta | 766 |
-| Stone slabs, top half | 524 |
+| Size | 11 x 11 x 21 |
+| Redstone dust | 762 |
+| Cyan terracotta | 531 |
+| Stone slabs, top half | 349 |
 | Also | 2 comparators, 4 levers, 4 wooden planks, 1 jukebox, 1 music disc, 1 shulker box |
 | Server restarts | 3 |
 
@@ -18,10 +18,12 @@ Java starts by running code in a slow form that uses a lot of stack. After some 
 | When | Nested updates needed at the default 1 MB |
 |---|---|
 | First shot after a restart | 800 to 1,200, up to 1,800 when Java optimises very fast |
-| Second shot | usually 800 to 1,600, about 1,900 to 2,100 when Java optimises very fast |
+| Second shot | usually 800 to 1,600, in some game starts more than 2,843 |
 | Any time later | up to more than 7,600 |
 
-The nets give 2,309 for the disc and 2,843 for the jukebox. An older version of 11 x 11 x 21 gave 1,366 and 2,255. It missed the disc shot in modded singleplayer on a calm PC, see the [research log](research-log.md#15-the-disc-shot-missed-on-a-calm-pc).
+The nets give 1,946 for the disc and 2,365 for the jukebox.
+
+**Expect about 1 miss in 4 at the jukebox** in modded singleplayer on a calm PC. A miss costs you the three restarts again, nothing else. A bigger machine of 15 x 13 x 25 missed about as often, see the [research log](research-log.md#16-back-to-11-x-11-x-21).
 
 Loading a machine already warms the code up. So this one is loaded **before** the restart and fired after it. The disc shot and the jukebox shot must happen in the same session, so there are two comparators, one for each.
 

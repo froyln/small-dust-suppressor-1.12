@@ -25,13 +25,13 @@ Some blocks have no dust on them. They are needed, because they cut connections.
 
 To remove a pasted machine with `/fill ... air`, repeat the command until it reports filled blocks. Breaking the net overflows the stack, which can stop the command with an "unknown error".
 
-## Normal server: two comparators, 15 x 13 x 25
+## Normal server: two comparators, 11 x 11 x 21
 
 Needs no Java settings. The script picks it when you add `pair`. See [the guide](../docs/normal-parameters.md).
 
 | File | Dust | Cyan terracotta | Stone slabs (top half) |
 |---|---|---|---|
-| [size_pair/type5.schematic](size_pair/type5.schematic) | 1143 | 766 | 524 |
+| [size_pair/type5.schematic](size_pair/type5.schematic) | 762 | 531 | 349 |
 
 ## Replaced: 19 x 19 x 19
 

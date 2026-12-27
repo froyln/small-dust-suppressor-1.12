@@ -32,7 +32,7 @@ Survival mode, by hand, on a copy of a real Carpet 1.12.2 server, with the defau
 | CCE shulker still there after a restart | yes |
 | Copying it with one comparator, nothing used up | 1 of 1 |
 
-**The results of the two-comparator machine on this page are for its older 11 x 11 x 21 version.** The current 15 x 13 x 25 version made the CCE shulker in 4 of 4 singleplayer starts, see the [research log](research-log.md#15-the-disc-shot-missed-on-a-calm-pc). It was not tested on a dedicated server yet.
+**The results of the two-comparator machine on this page are for its first 11 x 11 x 21 version.** The current one has the same size and stronger sides. In modded singleplayer it made the CCE shulker in 6 of 9 starts by hand, see the [research log](research-log.md#16-back-to-11-x-11-x-21). It was not tested on a dedicated server yet.
 
 In singleplayer with mods, a machine that was already loaded made the CCE shulker on the first try, once with the default Java settings and once with `-Xss320k`.
 

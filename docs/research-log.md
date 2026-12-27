@@ -183,3 +183,23 @@ The real client with that flag behaved the same: the old machine missed the disc
 With normal settings and the user's mods, the new machine made the CCE shulker in 3 of 3 fresh game starts, two of them on a calm PC (load 7 to 9). After `cce:reset` and a restart, the south side floated again.
 
 A `NoClassDefFoundError` can appear in the log after the disc shot. The overflow happened while Java loaded the crash report class. The shot still counts, and a restart clears it.
+
+## 16. Back to 11 x 11 x 21
+
+The old 11 x 11 x 21 machine had a weak disc side that did not use its whole box. A longer search raised that side from 1,366 to 1,946 and the jukebox side from 2,255 to 2,365, in the same outer size.
+
+Results in modded singleplayer, one fresh game start per run, starting with both comparators floating:
+
+| Machine | Jukebox broken | Disc shot | CCE shulker |
+|---|---|---|---|
+| 15 x 13 x 25 | by hand | 12 of 12 | 10 of 12 |
+| 11 x 11 x 21 | by hand | 9 of 9 | 6 of 9 |
+| 11 x 11 x 21 | stone axe | 9 of 9 | 7 of 9 |
+| 11 x 11 x 21 | Efficiency V and Haste II | 3 of 3 | 2 of 3 |
+| 11 x 11 x 21 | creative, at once | 8 of 8 | 8 of 8 |
+
+Every miss was the jukebox shot, the second one of the session. Most misses came while the PC was calm (load 7 to 15 on 12 threads).
+
+**The disc side is solved, the jukebox side is not.** The difference between the two sizes is too small to count with this few runs. Breaking the jukebox faster did not clearly help in survival either, so breaking it by hand stays the recipe. The simulator is too kind here: it missed only 1 of 40 with the small machine and 0 of 40 with the big one, and its worst case (`-XX:-BackgroundCompilation`) needs only 1,883 for the jukebox.
+
+What would really fix it is a recipe with only one shot per session.
