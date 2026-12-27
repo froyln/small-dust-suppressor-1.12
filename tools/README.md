@@ -52,6 +52,9 @@ UP=3000 CLS=1 T0=1 ./big -8 10 -10 8 9 2000 2000 1 1 nets/size_19/type5.txt
 g++ -O3 -march=native -o half tools/search/search_half_net.cpp
 UP=4000 BOTH=1 CB=3500 T0=5 WB=.25 S=1 ./half -4 6 -6 4 4 2000 2000 1 85 nets/size_pair/type5_south.txt
 UP=4000 BOTH=1 PT=300 TD=1000 CB=1650 T0=8 WB=.05 S=-1 ./half -4 6 -6 4 4 2000 1996 1 85 nets/size_pair/type5_north.txt
+# the 9 x 9 x 17 version
+UP=4000 BOTH=1 PT=30 TD=1000 CB=1900 T0=12 WB=.1 S=1 ./half -3 5 -5 3 3 2000 2000 1 95 nets/size_pair9/type5_south.txt
+UP=4000 BOTH=1 PT=300 TD=1000 CB=1500 T0=15 WB=.05 S=-1 ./half -3 5 -5 3 3 2000 1996 1 95 nets/size_pair9/type5_north.txt
 ```
 
 ## Remove unneeded blocks

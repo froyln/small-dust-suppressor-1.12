@@ -33,7 +33,9 @@ Loading a machine already warms the code up. So this one is loaded **before** th
 python3 tools/find_spot.py 2000 60 2000 pair
 ```
 
-Paste `schematics/size_pair/type5.schematic` at the **lowest corner** it prints, with no rotation or mirror. The closest spot can be up to about 550 blocks away in Z.
+**Smaller version, 9 x 9 x 17:** write `pair9` instead of `pair`. It has 373 dust, 255 terracotta and 181 slabs, and the same steps and positions. It has less reserve: it worked in 23 of 24 game starts, and this one in 31 of 31. A miss costs you the three restarts again.
+
+Paste `schematics/size_pair/type5.schematic` (or `size_pair9`) at the **lowest corner** it prints, with no rotation or mirror. The closest spot can be up to about 550 blocks away in Z.
 
 The positions below are for `2000 60 2000`. The corridor opens to the east.
 

@@ -238,3 +238,27 @@ Three of the new runs had the compiler log on. The dust methods stayed slow unti
 **Being fast is not a fix.** With the old disc side, a disc in the off hand and an Efficiency V axe with Haste II worked in 12 of 12 starts with a gap of 0.05 seconds between the clicks, but only in 7 of 10 with a human gap of 0.25 seconds. Without Haste II the server crashed in at least 1 of 8 starts, as described in [always break by hand](copy-a-cce-shulker.md#always-break-by-hand).
 
 **Not solved:** with `-XX:-BackgroundCompilation`, where Java optimises without any delay, the simulated jukebox shot missed 3 of 3 with this disc side. No real game start behaved like that. The new disc side was not tested on a dedicated server.
+
+## 18. Smaller: 9 x 9 x 17
+
+With the dust code still slow, the jukebox shot needs much less depth. In 30 simulated recipes of the 11 x 11 x 21 machine it needed about 830 in 27 of them, and 1,406 at most, while its net gives 2,365. So both sides could shrink.
+
+| | 11 x 11 x 21 | 9 x 9 x 17 |
+|---|---|---|
+| Disc side, depth | 1,415 | 1,262 |
+| Disc side, calls at depth 1,000 | 3,915 | 3,884 |
+| Jukebox side, depth | 2,365 | 1,569 |
+| Simulated recipes | 46 of 46 | 52 of 52 |
+| Modded singleplayer, by hand, one fresh start per run | 31 of 31 | 23 of 24 |
+
+The one miss was the jukebox shot. The difference between 31 of 31 and 23 of 24 is too small to prove that the small one is worse, but it has less reserve on both sides, so the bigger one stays the default.
+
+**Smaller shapes** for each half, after two search rounds. The disc shot needed up to 1,123 in the simulator, so none of these has any reserve:
+
+| Half | Best jukebox side | Best disc side |
+|---|---|---|
+| 9 x 9 x 5 | 1,199 | 1,079 |
+| 9 x 7 x 7 | 1,286 | 1,088 |
+| 7 x 9 x 7 | 1,212 | 1,129 |
+
+This does not prove that 9 x 9 x 17 is the smallest possible, only that this search found nothing smaller with a margin.
