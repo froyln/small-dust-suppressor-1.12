@@ -9,7 +9,7 @@ The machine works by filling the Java **thread stack**. Two launch settings make
 
 In Prism Launcher: *Edit instance > Settings*, then turn on *Java arguments* and *Environment variables*.
 
-If you cannot change them, use the [19 x 19 x 19 version](normal-parameters.md).
+If you cannot or do not want to change them, use the [two-comparator machine](normal-parameters.md).
 
 On a server, these settings belong to the server, not to the player. That includes a local server on your own PC. Put both in the command that starts it, for example:
 
@@ -35,4 +35,4 @@ Both values should appear.
 - **`-Xss320k`** makes the stack fill about three times sooner, so a small machine is enough. At the default size, a 15 x 15 x 15 version failed 6 of 6 shots in the real game.
 - **`GLIBC_TUNABLES`** stops Linux from giving the server thread a recycled stack. In a modded game the server thread had a 1016 KB stack although `-Xss320k` was set and most other threads had 308 KB. With the variable set, it had 308 KB and the machine worked. This was only studied on Linux.
 
-The finished CCE shulker does not use the stack, so the settings should only be needed while making it. Removing them afterwards has not been tested with this machine.
+The finished CCE shulker does not use the stack. It was tested on a server without these settings, also after a restart.

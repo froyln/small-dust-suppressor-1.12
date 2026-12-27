@@ -1,39 +1,78 @@
-# Version for normal Java settings
+# Make a CCE shulker on a normal server
 
-This machine is **19 x 19 x 19** and works with the default 1 MB stack. Nothing has to be changed on the server.
+This machine needs **no Java settings and no game rules**. It has a corridor you can walk into, so it also works in survival. You use it **once**. After that, [one comparator copies the shulker](copy-a-cce-shulker.md).
 
-![The 19 x 19 x 19 machine](../images/size_19_overview.png)
+![The two-comparator machine](../images/size_pair_overview.png)
 
 | | |
 |---|---|
-| Redstone dust | 1,812 |
-| Cyan terracotta | 1,148 |
-| Stone slabs, top half | 836 |
-| Reset | by itself, the same as the small machine |
+| Size | 11 x 11 x 21 |
+| Redstone dust | 640 |
+| Cyan terracotta | 438 |
+| Stone slabs, top half | 301 |
+| Also | 2 comparators, 4 levers, 4 wooden planks, 1 jukebox, 1 music disc, 1 shulker box |
+| Server restarts | 3 |
 
-## Use it
+## Why it can be this small
+
+Java starts by running code in a slow form that uses a lot of stack. After some use it optimises that code, and each nested update then uses far less. So **right after a restart, a much smaller machine is enough**:
+
+| When | Nested updates needed at the default 1 MB |
+|---|---|
+| First shot after a restart | 800 to 1,200 |
+| Second shot | usually 800 to 1,600, sometimes more than 2,600 |
+| Any time later | up to more than 7,600 |
+
+Loading a machine already warms the code up. So this one is loaded **before** the restart and fired after it. The disc shot and the jukebox shot must happen in the same session, so there are two comparators, one for each.
+
+## Place
 
 ```bash
-python3 tools/find_spot.py 2000 60 2000 19
+python3 tools/find_spot.py 2000 60 2000 pair
 ```
 
-Paste `schematics/size_19/type5.schematic` at the **lowest corner** it prints, with no rotation or mirror. Then follow [make a CCE shulker](make-a-cce-shulker.md) with the positions from the script. The steps are identical.
+Paste `schematics/size_pair/type5.schematic` at the **lowest corner** it prints, with no rotation or mirror. The closest spot can be up to about 550 blocks away in Z.
 
-It works in fewer places than the small machine. In 60 random tries the closest spot was about 255 blocks away in Z in the middle of the results, and 520 at most. X moved 20 at most.
+The positions below are for `2000 60 2000`. The corridor opens to the east.
 
-## Why this size
+| Part | South side | North side |
+|---|---|---|
+| Block 1, a wooden plank | 2000 59 2000 | 2000 59 1996 |
+| Comparator, on block 1, back towards the jukebox | 2000 60 2000 | 2000 60 1996 |
+| Lever, on the east side of block 1 | 2001 59 2000 | 2001 59 1996 |
+| Switch block, a wooden plank | 2001 60 2001 | 2001 60 1995 |
+| Lever that stays ON | 2000 61 1999 | 2000 61 1997 |
 
-The stack needed is very regular: about 8 nested updates per KB in the worst case.
+Jukebox: 2000 60 1998.
 
-| Stack | Worst first shot measured |
-|---|---|
-| 640 KB | 4,323 |
-| 800 KB | 5,603 |
-| 950 KB | 6,803 |
-| 1,024 KB | 7,395 |
+![Inside the corridor, loaded](../images/size_pair_corridor.png)
 
-Only the first overflow after a start needs that much. Later shots usually needed less than 4,300. This machine gives 7,580 on the block shot and 4,513 on the comparator shot.
+## Steps
 
-A machine that is only a little too weak is not a little unreliable. In some starts it fails every time: a 15 x 15 x 15 net with 5,617 failed 12 of 12 in two starts and worked every time in others.
+**Break everything with an empty hand.** A fast tool can crash the server, see [why](copy-a-cce-shulker.md#always-break-by-hand).
 
-A disc or jukebox shot can still miss sometimes. Load it again and retry.
+1. **Load both sides.** On each side: place block 1, the comparator on it, wait until it is lit, then place the lever on block 1 and turn it on. The switch blocks are already in the schematic.
+2. **Restart the server.** Do not touch other redstone after joining.
+3. Break the **south** block 1. The comparator must stay floating. Then break the south switch block.
+4. **Restart the server.**
+5. Break the **north** block 1. The comparator must stay floating. Then break the north switch block.
+6. **Restart the server.** Have the disc and the shulker box ready in your hotbar.
+7. Put the disc in the jukebox. F3 must show `has_record: false`, and the north comparator pops.
+8. Right away, break the jukebox by hand. The south comparator pops.
+9. Place the shulker box exactly where the jukebox was.
+
+That is the CCE shulker. Now [make more with one comparator](copy-a-cce-shulker.md).
+
+In singleplayer, "restart the server" means closing the whole game and starting it again.
+
+## If a shot misses
+
+- **A comparator pops in step 3 or 5:** load that side again and restart.
+- **`has_record` is `true` in step 7:** take the disc out, load the side that popped, and continue from step 2 for that side.
+- **The jukebox drops normally in step 8:** place it again, load both sides, and start from step 2.
+
+Nothing is damaged by a miss. The net resets by itself.
+
+## The older 19 x 19 x 19 machine
+
+`schematics/size_19` was made to work at any time without a restart. **It is not reliable.** It worked in 3 of 3 recipes at first, but in two later server starts it missed every shot, 3 of 3 and 3 of 3. Use the machine above.
