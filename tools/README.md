@@ -10,6 +10,7 @@
 | `search/search_half_net.cpp` | Searches the two halves of the two-comparator machine |
 | `search/measure_classes.cpp` | Measures a net in all 1,024 position classes |
 | `search/prune_net.cpp` | Removes blocks and dust that a net does not need |
+| `server_test.py` | Repeats the two-comparator recipe on a copy of a real server, with real restarts |
 | `harness/` | Runs the full CCE recipe on the real 1.12.2 block code |
 
 The Python tools need only Python 3.

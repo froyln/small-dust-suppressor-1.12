@@ -237,7 +237,7 @@ Three of the new runs had the compiler log on. The dust methods stayed slow unti
 
 **Being fast is not a fix.** With the old disc side, a disc in the off hand and an Efficiency V axe with Haste II worked in 12 of 12 starts with a gap of 0.05 seconds between the clicks, but only in 7 of 10 with a human gap of 0.25 seconds. Without Haste II the server crashed in at least 1 of 8 starts, as described in [always break by hand](copy-a-cce-shulker.md#always-break-by-hand).
 
-**Not solved:** with `-XX:-BackgroundCompilation`, where Java optimises without any delay, the simulated jukebox shot missed 3 of 3 with this disc side. No real game start behaved like that. The new disc side was not tested on a dedicated server.
+**Not solved:** with `-XX:-BackgroundCompilation`, where Java optimises without any delay, the simulated jukebox shot missed 3 of 3 with this disc side. No real game start behaved like that. It was tested on a dedicated server later, see the [test results](test-results.md#two-comparator-machine-normal-server).
 
 ## 18. Smaller: 9 x 9 x 17
 
@@ -250,6 +250,7 @@ With the dust code still slow, the jukebox shot needs much less depth. In 30 sim
 | Jukebox side, depth | 2,365 | 1,569 |
 | Simulated recipes | 46 of 46 | 52 of 52 |
 | Modded singleplayer, by hand, one fresh start per run | 31 of 31 | 23 of 24 |
+| Dedicated server, empty-hand speed, one fresh start per run | 15 of 15 | 15 of 15 |
 
 The one miss was the jukebox shot. The difference between 31 of 31 and 23 of 24 is too small to prove that the small one is worse, but it has less reserve on both sides, so the bigger one stays the default.
 

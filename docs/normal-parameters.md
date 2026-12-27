@@ -33,7 +33,7 @@ Loading a machine already warms the code up. So this one is loaded **before** th
 python3 tools/find_spot.py 2000 60 2000 pair
 ```
 
-**Smaller version, 9 x 9 x 17:** write `pair9` instead of `pair`. It has 373 dust, 255 terracotta and 181 slabs, and the same steps and positions. It has less reserve: it worked in 23 of 24 game starts, and this one in 31 of 31. A miss costs you the three restarts again.
+**Smaller version, 9 x 9 x 17:** write `pair9` instead of `pair`. It has 373 dust, 255 terracotta and 181 slabs, and the same steps and positions. It has less reserve: it worked in 23 of 24 singleplayer starts, and this one in 31 of 31. On a dedicated server both worked in 15 of 15. A miss costs you the three restarts again.
 
 Paste `schematics/size_pair/type5.schematic` (or `size_pair9`) at the **lowest corner** it prints, with no rotation or mirror. The closest spot can be up to about 550 blocks away in Z.
 
@@ -56,7 +56,7 @@ Jukebox: 2000 60 1998.
 **Break everything with an empty hand.** A fast tool can crash the server, see [why](copy-a-cce-shulker.md#always-break-by-hand).
 
 1. **Load both sides.** On each side: place block 1, the comparator on it, wait until it is lit, then place the lever on block 1 and turn it on. The switch blocks are already in the schematic.
-2. **Restart the server.** Do not touch other redstone after joining.
+2. **Restart the server.** Do not touch other redstone after joining, and keep redstone dust that runs by itself unloaded, because it warms up the same code.
 3. Break the **south** block 1. The comparator must stay floating. Then break the south switch block.
 4. **Restart the server.**
 5. Break the **north** block 1. The comparator must stay floating. Then break the north switch block.

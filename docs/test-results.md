@@ -32,7 +32,16 @@ Survival mode, by hand, on a copy of a real Carpet 1.12.2 server, with the defau
 | CCE shulker still there after a restart | yes |
 | Copying it with one comparator, nothing used up | 1 of 1 |
 
-**The results of the two-comparator machine on this page are for its first 11 x 11 x 21 version.** The current one has the same size and stronger sides. In modded singleplayer it made the CCE shulker in 31 of 31 starts by hand, see the [research log](research-log.md#17-why-the-jukebox-missed-and-the-fix). It was not tested on a dedicated server yet.
+**The results of the two-comparator machine on this page are for its first 11 x 11 x 21 version.** The current one has the same size and stronger sides. In modded singleplayer it made the CCE shulker in 31 of 31 starts by hand, see the [research log](research-log.md#17-why-the-jukebox-missed-and-the-fix). 
+
+**Dedicated server, current versions.** A private copy of a Carpet 1.12.2 server with its own rules and no Java settings except the memory. One fresh server start per run, the two sizes alternating. A script joins as a player and breaks the jukebox at empty-hand speed, see `tools/server_test.py`.
+
+| Size | Disc shot | CCE shulker | Server crashes |
+|---|---|---|---|
+| 11 x 11 x 21 | 15 of 15 | 15 of 15 | 0 |
+| 9 x 9 x 17 | 15 of 15 | 15 of 15 | 0 |
+
+The world was quiet. Redstone dust that runs elsewhere between the restart and the shot, like a clock or a farm, also counts towards Java's limit. That was not tested.
 
 In singleplayer with mods, a machine that was already loaded made the CCE shulker on the first try, once with the default Java settings and once with `-Xss320k`.
 
