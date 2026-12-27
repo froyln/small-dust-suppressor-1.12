@@ -166,3 +166,20 @@ So the 9 x 9 x 9 net is enough for a first shot. For two shots in one session th
 The real server is less forgiving than the simulator for second shots, so the recipe floats only one comparator per restart.
 
 **A crash in survival.** One jukebox shot crashed the test server. The block had been broken with a fast tool while the PC was busy. The click ended too early for the server, so `PlayerInteractionManager.updateBlockRemoving` finished the block later in the server tick, where an error is fatal. Breaking by hand leaves about a second of slack.
+
+## 15. The disc shot missed on a calm PC
+
+In modded singleplayer both comparators floated after the side shots, but the disc made both of them fall, twice out of two. The log showed no overflow. The same machine had worked in tests, because those ran while the PC was busy with other programs (load 20 to 45 on 12 threads). Java optimises code in background threads, and on a busy PC they are late, so the code stays slow and overflows sooner.
+
+**A test that does not depend on luck.** `-XX:-BackgroundCompilation` makes Java wait for each optimisation. This is the worst case for the machine, and it gives the same result every time:
+
+| Machine | Side shots | Disc needs / has | Jukebox needs / has |
+|---|---|---|---|
+| 11 x 11 x 21 | worked 5 of 5 | missed 5 of 5, has 1,366 | not reached |
+| 15 x 13 x 25 | worked | 1,578 / 2,309 | 1,873 / 2,843 |
+
+The real client with that flag behaved the same: the old machine missed the disc, and the new one made the CCE shulker.
+
+With normal settings and the user's mods, the new machine made the CCE shulker in 3 of 3 fresh game starts, two of them on a calm PC (load 7 to 9). After `cce:reset` and a restart, the south side floated again.
+
+A `NoClassDefFoundError` can appear in the log after the disc shot. The overflow happened while Java loaded the crash report class. The shot still counts, and a restart clears it.

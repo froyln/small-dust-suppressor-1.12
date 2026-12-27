@@ -2,14 +2,12 @@
 
 This machine needs **no Java settings and no game rules**. It has a corridor you can walk into, so it also works in survival. You use it **once**. After that, [one comparator copies the shulker](copy-a-cce-shulker.md).
 
-![The two-comparator machine](../images/size_pair_overview.png)
-
 | | |
 |---|---|
-| Size | 11 x 11 x 21 |
-| Redstone dust | 640 |
-| Cyan terracotta | 438 |
-| Stone slabs, top half | 301 |
+| Size | 15 x 13 x 25 |
+| Redstone dust | 1,143 |
+| Cyan terracotta | 766 |
+| Stone slabs, top half | 524 |
 | Also | 2 comparators, 4 levers, 4 wooden planks, 1 jukebox, 1 music disc, 1 shulker box |
 | Server restarts | 3 |
 
@@ -19,9 +17,11 @@ Java starts by running code in a slow form that uses a lot of stack. After some 
 
 | When | Nested updates needed at the default 1 MB |
 |---|---|
-| First shot after a restart | 800 to 1,200 |
-| Second shot | usually 800 to 1,600, sometimes more than 2,600 |
+| First shot after a restart | 800 to 1,200, up to 1,800 when Java optimises very fast |
+| Second shot | usually 800 to 1,600, about 1,900 to 2,100 when Java optimises very fast |
 | Any time later | up to more than 7,600 |
+
+The nets give 2,309 for the disc and 2,843 for the jukebox. An older version of 11 x 11 x 21 gave 1,366 and 2,255. It missed the disc shot in modded singleplayer on a calm PC, see the [research log](research-log.md#15-the-disc-shot-missed-on-a-calm-pc).
 
 Loading a machine already warms the code up. So this one is loaded **before** the restart and fired after it. The disc shot and the jukebox shot must happen in the same session, so there are two comparators, one for each.
 
