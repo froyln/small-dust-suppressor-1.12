@@ -137,3 +137,32 @@ The goal was a self-resetting machine for a server whose Java settings cannot be
 | 19 x 19 x 19 | 7,580 | 4,513 |
 
 The final net only works at one position type, which repeats every 32 blocks in X and in 2 of every 32 strips in Z.
+
+## 14. Smaller, without any settings
+
+The 19 x 19 x 19 machine was tested again on a copy of a real server, with normal settings. In one server start the disc shot missed 3 of 3 times, and in another the first shot missed 3 of 3. The earlier tests had simply used too few server starts.
+
+**One shulker makes the next.** A comparator that reads a CCE shulker throws an error on every update, so it suppresses without filling the stack. In the simulator and in the game, a comparator and a jukebox next to one CCE shulker made another one. A machine is needed only once.
+
+**Fewer shots.** Putting the disc in before the shots, without a comparator there, does not work. The disc then really goes in, which makes the jukebox forget its block type, so breaking it no longer updates the comparator. All three kinds of shot are needed, and the disc and jukebox shots must be in the same session.
+
+**Firing right after a restart.** Java first runs code in a slow form with much larger stack frames. Machines were loaded, saved, and fired in a new Java process with the default 1 MB stack:
+
+| Shot after the start | Nested updates needed |
+|---|---|
+| First | 800 to 1,200 |
+| Second, 0.5 to 8 s later | mostly 800 to 1,700, at most 2,311 in 64 tries with the 9 and 19 block nets. But the 13 block net, which gives 2,300, missed 5 of 11 |
+| After loading again in the same session | the 9 and 13 block nets missed 10 of 10 |
+
+So the 9 x 9 x 9 net is enough for a first shot. For two shots in one session there must be two loaded comparators, which gave the two-comparator machine.
+
+**What makes the second shot harder.** All misses came after a first shot that had run more than about 21,000 updates in total. The north net was therefore searched for reaching its depth with few updates. That went from about 24,000 to 16,000, and the simulated misses went from 3 of 29 to none in 29.
+
+| Net | Size | Block shot | Comparator shot | Dust |
+|---|---|---|---|---|
+| South, fires second | 11 x 11 x 9 | 2,588 | 2,255 | 389 |
+| North, fires first | 11 x 9 x 9 | 1,570 | 1,366 | 251 |
+
+The real server is less forgiving than the simulator for second shots, so the recipe floats only one comparator per restart.
+
+**A crash in survival.** One jukebox shot crashed the test server. The block had been broken with a fast tool while the PC was busy. The click ended too early for the server, so `PlayerInteractionManager.updateBlockRemoving` finished the block later in the server tick, where an error is fatal. Breaking by hand leaves about a second of slack.

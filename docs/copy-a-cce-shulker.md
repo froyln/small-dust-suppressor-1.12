@@ -2,9 +2,7 @@
 
 **You need the big machine only once.** A comparator that reads a CCE shulker throws an error on every update. That error suppresses updates just like the overflow does, so one CCE shulker can make the next one.
 
-```
-[CCE shulker] [comparator] [jukebox]      side view, all on solid blocks
-```
+![CCE shulker, comparator, jukebox](../images/copier.png)
 
 | | |
 |---|---|

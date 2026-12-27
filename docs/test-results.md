@@ -18,7 +18,30 @@ The failure was type 3 at `1208 155 10062`, in the first recipe after a fresh st
 
 An earlier type 5 net also worked 1 of 1 in the real game and 72 of 72 simulated.
 
+## Two-comparator machine, normal server
+
+Survival mode, by hand, on a copy of a real Carpet 1.12.2 server, with the default 1 MB stack and no crash-fix rules, at `2000 60 2000`.
+
+| Test | Worked |
+|---|---|
+| First shot after a restart, this machine and the 9 x 9 x 9 one | 18 of 18 |
+| Disc shot, jukebox shot and shulker in one session, broken by hand | 9 of 9 |
+| Same, with a fast tool while the PC was busy | the shots worked, but the server crashed |
+| Floating both comparators in one session | 2 of 4, so the guide uses one restart per side |
+| Loading both sides by hand from the corridor | yes |
+| CCE shulker still there after a restart | yes |
+| Copying it with one comparator, nothing used up | 1 of 1 |
+
+| Simulated | Worked |
+|---|---|
+| Both sides, or disc and jukebox, each in a new Java start | 29 of 29. 11 more ran out of time on a busy PC, and 4 of those were repeated and worked |
+| Full recipe at 6 random positions | 6 of 6 |
+| Full recipe on vanilla code | 1 of 1 |
+| Copying three times in a row, vanilla and Carpet code | 6 of 6 |
+
 ## 19 x 19 x 19 version, normal Java settings
+
+**Not reliable.** Later tests on the server copy missed 3 of 3 disc shots in one start, and 3 of 3 first shots in another. The table shows the earlier tests, which used too few starts.
 
 All with the default 1 MB stack.
 
@@ -66,6 +89,5 @@ Both failures were type 3 at `-29017 224 4628`. In the one that was logged, it w
 - Size 9 types 0, 1, 2, 3, 6 and 7, and size 13 types 0, 2, 3, 4, 6 and 7, in the real game
 - The Overworld and the Nether in the real game
 - The current versions in a modded game
-- Survival mode and multiplayer servers
+- The two-comparator machine on other servers, with other mods, or with more than one player online
 - Windows and macOS
-- Removing the Java settings after the shulker is made
