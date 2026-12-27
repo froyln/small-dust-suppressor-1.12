@@ -50,7 +50,13 @@ Survival mode, by hand, on a copy of a real Carpet 1.12.2 server, with the defau
 | 0, 2, 3, 6, 7, 8 | 24 of 24 | 36 of 36, 6 each |
 | 1 and 4 | 8 of 8 | 20 of 20, 10 each |
 
-The first version of type 0 failed: its north comparator fell in 2 of 2 tries. The table is for the final files.
+**All schematics of the 9 x 9 x 17 size**, tested the same way:
+
+| Type | Comparators floated | CCE shulker |
+|---|---|---|
+| 0, 1, 2, 3, 4, 6, 7, 8 | 32 of 32 | 48 of 48, 6 each |
+
+The first versions of type 0 in the big size and type 4 in the small one failed: one comparator fell in 2 of 2 tries. The tables are for the final files.
 
 The world was quiet. Redstone dust that runs elsewhere between the restart and the shot, like a clock or a farm, also counts towards Java's limit. That was not tested.
 

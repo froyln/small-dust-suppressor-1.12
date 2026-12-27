@@ -52,7 +52,15 @@ It has its own set of nine schematics. Each half of the machine needs its own or
 | Dust calls at depth 1,000, disc shot | 3657 | 3988 | 4201 | 3927 | 3509 | 3915 | 4330 | 4389 | 3514 |
 | Jukebox shot | 1815 | 2242 | 2139 | 1946 | 1670 | 2365 | 2048 | 2024 | 1888 |
 
-Type 5 is the first one, made for `2000 60 2000`. Type 8 covers the rest of its strips. In 500 random positions the script always found a spot, 5 blocks away at the middle of the results and 13 at most.
+The 9 x 9 x 17 size has the same nine types:
+
+| Type | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| Disc shot | 1239 | 1275 | 1290 | 1249 | 1281 | 1262 | 1222 | 1222 | 1206 |
+| Dust calls at depth 1,000, disc shot | 3899 | 4128 | 4524 | 4324 | 4282 | 3884 | 4585 | 4610 | 4178 |
+| Jukebox shot | 1352 | 1603 | 1502 | 1402 | 1464 | 1569 | 1401 | 1440 | 1417 |
+
+Type 5 is the first one, made for `2000 60 2000`. Type 8 covers the rest of its strips. In 500 random positions the script always found a spot, 5 blocks away at the middle of the results and 14 at most.
 
 ## Dimensions
 

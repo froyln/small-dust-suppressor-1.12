@@ -266,10 +266,12 @@ This does not prove that 9 x 9 x 17 is the smallest possible, only that this sea
 
 ## 19. One schematic per kind of position
 
-The two-comparator machine had one schematic, for one strip in 16, so the closest spot could be 550 blocks away. Now there are nine and the closest one is at most about 13 blocks away.
+The two-comparator machine had one schematic, for one strip in 16, so the closest spot could be 550 blocks away. Now there are nine and the closest one is at most about 14 blocks away.
 
 **Two strips for the price of one.** Bucket numbers are `number XOR strip`. Moving 8 strips further and adding 8 to the number gives the same order in a set of 16 buckets, and a slightly different one in a set of 32. Moving 16 further and adding 16 gives the same order in both. So the search now measures a net in its strip and in the one 8 further (`TWIN=1`), and eight nets cover all 32 strips.
 
 **Search.** Random nets of half the 9 x 9 x 17 size at 8 values of the lowest bits per type, then longer rounds with the best ones, then grown into the 11 x 11 x 21 size. About an hour on 12 threads.
 
 **What the server test taught.** The first type 0 had a north side with a depth of 1,323 for the block shot, and its comparator fell without an overflow in both strips. A north side with 1,371 worked. Dust calls also matter for that shot: type 0 needed 8,127 to reach a depth of 1,000. The search had only counted them for the disc shot. With `BOTHT=1` it counts both, and the new north sides reach 1,550 to 1,820.
+
+The small type 4 failed in the same way with a south side of 1,253. Four more search rounds at the same value of the lowest bits did not improve it. A fresh search at 11 other values did in one round, and the final one has 1,662. So when a type gets stuck, change the column first.

@@ -5,8 +5,7 @@ usage: find_spot.py X Y Z [13|19|pair|pair9]     (where you want the comparator,
 
 It uses the 9x9x9 machine. Add 13 for the 13x13x13 one, which has more reserve.
 Add pair for the two-comparator machine, which needs no special Java settings.
-pair9 is a smaller version of it, 9x9x17, with less reserve. It works in fewer places:
-the closest one can be about 550 blocks away in Z.
+pair9 is a smaller version of it, 9x9x17, with less reserve.
 19 is the older 19x19x19 machine, which pair replaces.
 
 Redstone dust updates its neighbours in an order that comes from a hash of the
@@ -51,13 +50,13 @@ GOOD_PAIR = {  # type 5 is the first one, for 2000 60 2000. Type 8 covers the re
     7: {7: [14, 30], 15: [22], 23: [14, 30], 31: [6]},
     8: {5: [4], 13: [12], 21: [20], 29: [28]},
 }
-GOOD_PAIR9 = {5: GOOD_PAIR[5]}
+GOOD_PAIR9 = GOOD_PAIR | {4: {4: [15, 31], 12: [23], 20: [15, 31], 28: [7]}}
 # size -> (table, lowest corner of the schematic relative to the comparator, how far to look in Z, size in blocks)
 SIZES = {9: (GOOD_9, (-3, -5, -4), 24, (9,)*3),
          13: (GOOD_13, (-5, -7, -6), 24, (13,)*3),
          19: (GOOD_19, (-8, -10, -9), 600, (19,)*3),
          'pair': (GOOD_PAIR, (-4, -6, -12), 24, (11, 11, 21)),
-         'pair9': (GOOD_PAIR9, (-3, -5, -10), 600, (9, 9, 17))}
+         'pair9': (GOOD_PAIR9, (-3, -5, -10), 24, (9, 9, 17))}
 REACH = 24
 
 

@@ -33,11 +33,11 @@ Loading a machine already warms the code up. So this one is loaded **before** th
 python3 tools/find_spot.py 2000 60 2000 pair
 ```
 
-**Smaller version, 9 x 9 x 17:** write `pair9` instead of `pair`. It has 373 dust, 255 terracotta and 181 slabs, and the same steps and positions. It has less reserve: it worked in 23 of 24 singleplayer starts, and this one in 31 of 31. On a dedicated server both worked in 15 of 15. A miss costs you the three restarts again.
+**Smaller version, 9 x 9 x 17:** write `pair9` instead of `pair`. It has 366 to 394 dust, and the same steps and positions. It has less reserve: it worked in 23 of 24 singleplayer starts, and this one in 31 of 31, both with the first schematic. On a dedicated server all schematics of both sizes worked every time, see the [test results](test-results.md). A miss costs you the three restarts again.
 
 ![Both machines at the same scale](../images/both_machines.png)
 
-There are nine schematics of the big size, one for each kind of position. **Use the one the script names.** The closest spot was at most 13 blocks away in 500 random positions. The small size has one schematic so far, and its closest spot can be about 550 blocks away in Z.
+There are nine schematics of each size, one for each kind of position. **Use the one the script names.** The closest spot was at most 14 blocks away in 500 random positions.
 
 Paste it at the **lowest corner** the script prints, with no rotation or mirror.
 

@@ -40,7 +40,20 @@ Needs no Java settings. The script picks it when you add `pair`. See [the guide]
 | [size_pair/type6.schematic](size_pair/type6.schematic) | 664 | 396 | 354 |
 | [size_pair/type7.schematic](size_pair/type7.schematic) | 616 | 401 | 304 |
 | [size_pair/type8.schematic](size_pair/type8.schematic) | 639 | 427 | 304 |
-| [size_pair9/type5.schematic](size_pair9/type5.schematic), only 9 x 9 x 17, less reserve | 373 | 255 | 181 |
+
+The same at 9 x 9 x 17, with less reserve. The script picks it when you add `pair9`.
+
+| File | Dust | Cyan terracotta | Stone slabs (top half) |
+|---|---|---|---|
+| [size_pair9/type0.schematic](size_pair9/type0.schematic) | 369 | 255 | 182 |
+| [size_pair9/type1.schematic](size_pair9/type1.schematic) | 390 | 273 | 180 |
+| [size_pair9/type2.schematic](size_pair9/type2.schematic) | 388 | 259 | 196 |
+| [size_pair9/type3.schematic](size_pair9/type3.schematic) | 368 | 253 | 179 |
+| [size_pair9/type4.schematic](size_pair9/type4.schematic) | 376 | 271 | 166 |
+| [size_pair9/type5.schematic](size_pair9/type5.schematic) | 373 | 255 | 181 |
+| [size_pair9/type6.schematic](size_pair9/type6.schematic) | 389 | 255 | 199 |
+| [size_pair9/type7.schematic](size_pair9/type7.schematic) | 366 | 242 | 186 |
+| [size_pair9/type8.schematic](size_pair9/type8.schematic) | 394 | 258 | 205 |
 
 ## Replaced: 19 x 19 x 19
 
