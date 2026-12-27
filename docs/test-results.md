@@ -32,7 +32,7 @@ Survival mode, by hand, on a copy of a real Carpet 1.12.2 server, with the defau
 | CCE shulker still there after a restart | yes |
 | Copying it with one comparator, nothing used up | 1 of 1 |
 
-In singleplayer with mods and `-Xss320k`, a machine that was already loaded made the CCE shulker on the first try.
+In singleplayer with mods, a machine that was already loaded made the CCE shulker on the first try, once with the default Java settings and once with `-Xss320k`.
 
 | Simulated | Worked |
 |---|---|
