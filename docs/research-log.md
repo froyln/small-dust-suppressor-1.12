@@ -266,7 +266,7 @@ This does not prove that 9 x 9 x 17 is the smallest possible, only that this sea
 
 ## 19. One schematic per kind of position
 
-The two-comparator machine had one schematic, for one strip in 16, so the closest spot could be 550 blocks away. Now there are nine and the closest one is at most about 14 blocks away.
+The two-comparator machine had one schematic, for one strip in 16, so the closest spot could be 550 blocks away. Now there are nine and the closest one is at most about 15 blocks away.
 
 **Two strips for the price of one.** Bucket numbers are `number XOR strip`. Moving 8 strips further and adding 8 to the number gives the same order in a set of 16 buckets, and a slightly different one in a set of 32. Moving 16 further and adding 16 gives the same order in both. So the search now measures a net in its strip and in the one 8 further (`TWIN=1`), and eight nets cover all 32 strips.
 

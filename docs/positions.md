@@ -60,7 +60,7 @@ The 9 x 9 x 17 size has the same nine types:
 | Dust calls at depth 1,000, disc shot | 3899 | 4128 | 4524 | 4324 | 4282 | 3884 | 4585 | 4610 | 4178 |
 | Jukebox shot | 1352 | 1603 | 1502 | 1402 | 1464 | 1569 | 1401 | 1440 | 1417 |
 
-Type 5 is the first one, made for `2000 60 2000`. Type 8 covers the rest of its strips. In 500 random positions the script always found a spot, 5 blocks away at the middle of the results and 14 at most.
+Type 5 is the first one, made for `2000 60 2000`. Type 8 covers the rest of its strips. In 5,000 random positions the script always found a spot, 5 blocks away at the middle of the results and 15 at most.
 
 ## Dimensions
 

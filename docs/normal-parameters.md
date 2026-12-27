@@ -37,7 +37,7 @@ python3 tools/find_spot.py 2000 60 2000 pair
 
 ![Both machines at the same scale](../images/both_machines.png)
 
-There are nine schematics of each size, one for each kind of position. **Use the one the script names.** The closest spot was at most 14 blocks away in 500 random positions.
+There are nine schematics of each size, one for each kind of position. **Use the one the script names.** The closest spot was at most 15 blocks away in 5,000 random positions.
 
 Paste it at the **lowest corner** the script prints, with no rotation or mirror.
 
