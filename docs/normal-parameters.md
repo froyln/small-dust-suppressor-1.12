@@ -23,7 +23,7 @@ Java starts by running code in a slow form that uses a lot of stack. After some 
 
 The nets give 1,415 for the disc and 2,365 for the jukebox.
 
-**The disc side is made to stay under Java's limit.** Java fully optimises a method after about 5,000 calls. The disc shot overflows at a depth of about 1,000, and there this net has asked the dust to update about 3,900 times. The dust code stays slow, so the jukebox shot behaves like a first shot. An older disc side needed about 5,800 calls and the jukebox missed in 1 of 3 game starts. The current one worked in 23 of 23, see the [research log](research-log.md#17-why-the-jukebox-missed-and-the-fix).
+**The disc side is made to stay under Java's limit.** Java fully optimises a method after about 5,000 calls. The disc shot overflows at a depth of about 1,000, and there this net has asked the dust to update about 3,900 times. The dust code stays slow, so the jukebox shot behaves like a first shot. An older disc side needed about 5,800 calls and the jukebox missed in 1 of 3 game starts. The current one worked in 31 of 31, see the [research log](research-log.md#17-why-the-jukebox-missed-and-the-fix).
 
 Loading a machine already warms the code up. So this one is loaded **before** the restart and fired after it. The disc shot and the jukebox shot must happen in the same session, so there are two comparators, one for each.
 

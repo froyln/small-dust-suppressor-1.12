@@ -231,6 +231,7 @@ Modded singleplayer, one fresh game start per run, jukebox broken by hand, on a 
 | Old, alternating with the new one | 5,788 | 5 of 8 |
 | New, alternating with the old one | 3,915 | 11 of 11 |
 | New, earlier batch | 3,915 | 12 of 12 |
+| New, with LiteOptimizer 1.2.13 instead of 1.2.12 | 3,915 | 8 of 8 |
 
 Three of the new runs had the compiler log on. The dust methods stayed slow until the jukebox shot in all three.
 
