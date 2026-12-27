@@ -14,7 +14,7 @@ map<array<int,3>,int> F={{{0,0,0},0},{{0,-1,0},0},{{1,-1,0},0},{{0,0,1},2},{{0,-
 extern int EN;bool WK=getenv("WK")!=0;bool walk(int x,int y,int z){return x>=1&&z==-1&&y>=0&&y<=1;}
 bool open_(int x,int y,int z){z=lz(z);return z<=0&&y>=0&&y<=1&&x>=0&&x<=1;}
 bool noDust(int x,int y,int z){z=lz(z);return man(x,y,z,0,0,0)<=2||link(x,y,z,0,0,1)||man(x,y,z,0,0,-1)==1||man(x,y,z,0,1,-1)==1||man(x,y,z,0,-1,0)==1||man(x,y,z,0,0,-2)==1;}
-vector<u8> sb_,sc_,dst;vector<int> tg[2];struct Q{int nb[8],n,b[2],rb[16],m;};vector<u8> un;vector<Q> q_;vector<int> pw,lst,tb,tw;long tot,t12;const int TD=getenv("TD")?atoi(getenv("TD")):1150;int on;int dep,mx;long st;bool over;
+vector<u8> sb_,sc_,dst;vector<int> tg[2];struct Q{int nb[8],n,b[2],rb[16],m;};vector<u8> un;vector<Q> q_;vector<int> pw,lst,tb,tw;long tot,t12,vis;const int DP[]={800,1000,1200,1400,1600,1800,2000,2200};long at_[8];inline long met(){return max(vis,tot/6);}const int TD=getenv("TD")?atoi(getenv("TD")):1150;int on;int dep,mx;long st;bool over;
 struct Dz{size_t n=0;size_t size()const{return n;}} d;
 inline u8 T(int x,int y,int z){return in(x,y,z)?ty[id(x,y,z)]:0;}
 inline int DI(int x,int y,int z){if(!in(x,y,z))return -1;int i=id(x,y,z);return dst[i]?i:-1;}
@@ -26,9 +26,9 @@ void build(bool m32,bool full){if(full){lst.clear();for(int y=Y0,i=0;y<=Y1;y++)f
 bool a32,hold;
 inline int nx(int i){const Q&q=q_[i];int own=pw[i],l=0;for(int k=0;k<q.n;k++)if(pw[q.nb[k]]>l)l=pw[q.nb[k]];int k=((on==1&&sb_[i])||((on==2)&&sc_[i]))||(sc_[i]&&hold)?15:0;int j=own;if(k>0&&k>j-1)j=k;if(l>j)j=l-1;else if(j>0)--j;if(k>j-1)j=k;return j;}
 // un[i]: an update would change dust i. Updates that change nothing are only counted for depth.
-void nc(int i){if(++dep>mx){mx=dep;if(mx==TD)t12=tot;}if(un[i]){if(over||++st>400000||dep>20000){over=true;dep--;return;}pw[i]=nx(i);const Q&q=q_[i];un[i]=nx(i)!=pw[i];for(int k=0;k<q.m;k++){int c=q.rb[k];un[c]=nx(c)!=pw[c];}const int*p=&tb[q.b[a32]];if(*p>=0&&dep+1>mx){mx=dep+1;if(mx==TD)t12=tot;}int k=0;const int*w=&tw[p-&tb[0]];for(;*p>=0;p++,w++){tot+=*w+1-k;k=*w+1;if(un[*p])nc(*p);}tot+=42-k;}dep--;}
+void nc(int i){if(++dep>mx){mx=dep;if(mx==TD)t12=met();if(mx%200==0&&mx>=800&&mx<=2200)at_[mx/200-4]=met();}if(un[i]){if(over||++st>400000||dep>20000){over=true;dep--;return;}pw[i]=nx(i);const Q&q=q_[i];un[i]=nx(i)!=pw[i];for(int k=0;k<q.m;k++){int c=q.rb[k];un[c]=nx(c)!=pw[c];}const int*p=&tb[q.b[a32]];if(*p>=0&&dep+1>mx){mx=dep+1;if(mx==TD)t12=met();if(mx%200==0&&mx>=800&&mx<=2200)at_[mx/200-4]=met();}int k=0;const int*w=&tw[p-&tb[0]];for(;*p>=0;p++,w++){vis++;tot+=*w+1-k;k=*w+1;if(un[*p])nc(*p);}tot+=42-k;}dep--;}
 void at(int x,int y,int z){int j=DI(x,y,z);if(j>=0)nc(j);}
-void rs(){dep=mx=0;tot=0;t12=99999;st=0;over=false;}
+void rs(){dep=mx=0;tot=0;vis=0;fill(at_,at_+8,0);t12=99999;st=0;over=false;}
 void ru(){for(int c:lst)un[c]=nx(c)!=pw[c];}
 int res[4],up,sumB,sumC;long tt[4];double PT=getenv("PT")?atof(getenv("PT")):0;int CB=getenv("CB")?atoi(getenv("CB")):99999;
 int EN=getenv("EN")?atoi(getenv("EN")):1;void qs(int v){ty[id(1,0,zf(1))]=v;if(EN>1)ty[id(0,0,2)]=v;if(EN>2)ty[id(-1,0,1)]=v;}
@@ -39,7 +39,7 @@ void hsh(int A,int r_,int salt){for(int c:lst)uf[c]=c;for(int c:lst){Q&q=q_[c];f
  // cells reached by any source; everything else never changes power
  static vector<char> live;live.assign(P,0);live[fnd(A)]=live[fnd(r_)]=1;if(EN>1&&DI(0,-1,2)>=0)live[fnd(DI(0,-1,2))]=1;if(EN>2&&DI(-1,-1,1)>=0)live[fnd(DI(-1,-1,1))]=1;for(int c:lst)if(sb_[c])live[fnd(c)]=1;
  for(int c:lst)if(live[fnd(c)]){unsigned long long h=c*8+salt+1;Q&q=q_[c];for(int k=0;k<q.n;k++)h=mixh(h)+q.nb[k]+1;hs+=mixh(h);}}
-double LA=getenv("LA")?atof(getenv("LA")):0;double curS=1e9;double WB=getenv("WB")?atof(getenv("WB")):1,WC=getenv("WC")?atof(getenv("WC")):1;double score(){return WB*min(CB,min(res[0],res[1]))+WC*min(CB,min(res[2],res[3]))+LA*sumB-PT*(max(tt[0],tt[1])+max(tt[2],tt[3]))/1000.;}
+double LA=getenv("LA")?atof(getenv("LA")):0;double curS=1e9;double WB=getenv("WB")?atof(getenv("WB")):1,WC=getenv("WC")?atof(getenv("WC")):1;double score(){return WB*min(CB,min(res[0],res[1]))+WC*min(CB,min(res[2],res[3]))+LA*sumB-PT*(getenv("BOTHT")?max(tt[0],tt[1])+max(tt[2],tt[3]):max(tt[2],tt[3]))/1000.;}
 double run(){static int UL=getenv("UP")?atoi(getenv("UP")):900;hs=0;qs(1);build(both||S2,true);int A=DI(0,0,zf(1)),r_=DI(1,-1,zf(1));if(A<0||r_<0)return 0;uf.resize(P);if(!both)hsh(A,r_,1);
  qs(0);build(false,false);if(!both){hsh(A,r_,3);if(hs==chs)return -1;}
  hold=true;pw[A]=15;rs();a32=false;on=0;ru();nc(r_);if(EN>1)at(0,-1,2);if(EN>2)at(-1,-1,1);if(over)return 0;up=mx;if(up>UL)return 0;vector<int> s=pw;sumC=0;for(int p:s)sumC+=p;hold=false;for(int m=0;m<=(both||S2);m++){pw=s;a32=m;rs();ru();nc(A);if(over)return 0;res[2+m]=mx;tt[2+m]=t12;}if(!both&&!S2){res[3]=res[2];tt[3]=tt[2];}
@@ -55,6 +55,7 @@ int main(int c,char**a){X0=atoi(a[1]);X1=atoi(a[2]);Y0=atoi(a[3]);Y1=atoi(a[4]);
   auto good=[&]{double v=run();qs(0);return v>0&&min(res[0],res[1])>=b0&&min(res[2],res[3])>=c0&&up<=u0;};auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
   vector<int> o(P);iota(o.begin(),o.end(),0);bool ch=true;while(ch&&el()<secs){ch=false;shuffle(o.begin(),o.end(),r);for(int t=0;t<2;t++)for(int q:o){if(el()>secs)break;if(fx[q]||!ty[q]||(t==0)!=(ty[q]==2))continue;if(ty[q]!=2&&q+W*L<P&&ty[q+W*L]==2)continue;u8 old=ty[q];ty[q]=0;if(good())ch=true;else ty[q]=old;}}
   bool g=good();printf("after %.0fs %s: block %d comparator %d up %d | full %d dust %d slab %d%s\n",el(),g?"ok":"BAD",min(res[0],res[1]),min(res[2],res[3]),up,cnt(1),cnt(2),cnt(3),ch?" (time ran out)":"");ofstream f("pr_"+to_string(sd));f<<X0<<" "<<X1<<" "<<Y0<<" "<<Y1<<" "<<R<<"\n";for(int q=0;q<P;q++)f<<char('0'+ty[q]);f<<"\n";return 0;}
+ if(getenv("SHOW")){both=1;thr=-1e18;run();printf("%s comparator %d/%d block %d/%d | calls when depth reached (comparator, low bits 32):",a[10],res[2],res[3],res[0],res[1]);qs(1);build(true,true);int A=DI(0,0,zf(1)),r_=DI(1,-1,zf(1));for(int m=0;m<2;m++){qs(0);build(false,false);fill(pw.begin(),pw.end(),0);hold=true;pw[A]=15;rs();a32=false;on=0;ru();nc(r_);hold=false;a32=m;rs();ru();nc(A);printf("\n  m%d ",m);for(int k=0;k<8;k++)printf(" %d:%ld",DP[k],at_[k]);}puts("");return 0;}
  if(getenv("CLS")){both=1;thr=-1e18;for(int k=0;k<32;k++)for(int lo=0;lo<32;lo++){int x=2000;long z=((long)k*65536+32768-x-OY*31L)/961;while(((x+OY*31+z*961)&31)!=lo)x++;OX=x;OZ=z-(S<0?4:0)-ZC;init();fill(res,res+4,0);tt[0]=tt[1]=tt[2]=tt[3]=0;if(run()>0)printf("%d %d %d %d %ld %ld\n",k,lo,min(res[0],res[1]),min(res[2],res[3]),max(tt[0],tt[1]),max(tt[2],tt[3]));}return 0;}
  vector<u8> best=ty;double bs=cur,T0=atof(getenv("T0"));auto t0=chrono::steady_clock::now();long ev=0,neu=0;chs=hs;curB=res[0];curS=sumB;double el=0;
  while(true){if(ev%8==0){el=chrono::duration<double>(chrono::steady_clock::now()-t0).count();if(el>secs)break;}ev++;double TT=T0*pow(.04,el/secs);int n=1+r()%4;int ix[4];u8 ol[4];int m=0;int bx=r()%P;for(int k=0;k<n;k++){int i=k?bx+((int[]){1,-1,W,-W,W*L,-W*L})[r()%6]:bx;if(i<0||i>=P||fx[i]==1)continue;ix[m]=i;ol[m]=ty[i];m++;int q=r()%10;u8 v=q<4?2:q<7?1:q<9?3:0;if(v==2&&fx[i]==2)v=0;if(fx[i]==3)v=ty[i]==1?3:1;ty[i]=v;}

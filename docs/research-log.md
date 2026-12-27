@@ -203,3 +203,37 @@ Every miss was the jukebox shot, the second one of the session. Most misses came
 **The disc side is solved, the jukebox side is not.** The difference between the two sizes is too small to count with this few runs. Breaking the jukebox faster did not clearly help in survival either, so breaking it by hand stays the recipe. The simulator is too kind here: it missed only 1 of 40 with the small machine and 0 of 40 with the big one, and its worst case (`-XX:-BackgroundCompilation`) needs only 1,883 for the jukebox.
 
 What would really fix it is a recipe with only one shot per session.
+
+## 17. Why the jukebox missed, and the fix
+
+**Is there a recipe with one shot per session?** Probably not in survival. The break code asks the jukebox which block it is after the block is already gone, so only the disc insert can make it remember. That insert updates every comparator next to the jukebox, or behind a full block next to it. A normal insert would need something between them that turns into a full block without sending updates, or a comparator that loses its support without an update. In the 1.12.2 code:
+
+| Idea | Result |
+|---|---|
+| Piston under the comparator | the base stops being solid when it extends, but it also updates the comparator |
+| Huge mushroom or normal tree as the block between | they send updates when they grow |
+| 2 x 2 spruce tree | grows silently, but needs 5 x 5 free space and always covers the jukebox or the comparator |
+| Replacing the jukebox with another block | only the End platform, a stronghold portal, a nether portal or the dragon do that |
+
+**What Java does.** A compiler log (`-XX:+PrintCompilation`) of one good and one missed start showed the difference. The recursion runs through three dust methods. Java gives a method its final, small form after about 5,000 calls.
+
+- Good start: the three methods were still in the slow form after the disc shot, and were optimised during the jukebox shot.
+- Missed start: they were optimised during the disc shot, so the jukebox shot used far less stack.
+
+The disc shot overflows at a depth of about 1,000. The old disc side reached that depth after 5,788 calls, right around the limit. That explains why it was random and why a busy PC helped: Java's compiler was late.
+
+**The fix.** `search_half_net.cpp` now counts how often dust is asked to update. The new disc side needs 3,915 calls for a depth of 1,000, in the same 11 x 11 box.
+
+Modded singleplayer, one fresh game start per run, jukebox broken by hand, on a calm PC (load 2 to 6 on 12 threads):
+
+| Disc side | Calls at depth 1,000 | CCE shulker |
+|---|---|---|
+| Old, alternating with the new one | 5,788 | 5 of 8 |
+| New, alternating with the old one | 3,915 | 11 of 11 |
+| New, earlier batch | 3,915 | 12 of 12 |
+
+Three of the new runs had the compiler log on. The dust methods stayed slow until the jukebox shot in all three.
+
+**Being fast is not a fix.** With the old disc side, a disc in the off hand and an Efficiency V axe with Haste II worked in 12 of 12 starts with a gap of 0.05 seconds between the clicks, but only in 7 of 10 with a human gap of 0.25 seconds. Without Haste II the server crashed in at least 1 of 8 starts, as described in [always break by hand](copy-a-cce-shulker.md#always-break-by-hand).
+
+**Not solved:** with `-XX:-BackgroundCompilation`, where Java optimises without any delay, the simulated jukebox shot missed 3 of 3 with this disc side. No real game start behaved like that. The new disc side was not tested on a dedicated server.

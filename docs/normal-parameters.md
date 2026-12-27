@@ -5,9 +5,9 @@ This machine needs **no Java settings and no game rules**. It has a corridor you
 | | |
 |---|---|
 | Size | 11 x 11 x 21 |
-| Redstone dust | 762 |
-| Cyan terracotta | 531 |
-| Stone slabs, top half | 349 |
+| Redstone dust | 636 |
+| Cyan terracotta | 438 |
+| Stone slabs, top half | 298 |
 | Also | 2 comparators, 4 levers, 4 wooden planks, 1 jukebox, 1 music disc, 1 shulker box |
 | Server restarts | 3 |
 
@@ -18,12 +18,12 @@ Java starts by running code in a slow form that uses a lot of stack. After some 
 | When | Nested updates needed at the default 1 MB |
 |---|---|
 | First shot after a restart | 800 to 1,200, up to 1,800 when Java optimises very fast |
-| Second shot | usually 800 to 1,600, in some game starts more than 2,843 |
+| Second shot | about the same if the first shot asked the dust to update fewer than 5,000 times, otherwise more than 2,843 in some game starts |
 | Any time later | up to more than 7,600 |
 
-The nets give 1,946 for the disc and 2,365 for the jukebox.
+The nets give 1,415 for the disc and 2,365 for the jukebox.
 
-**Expect about 1 miss in 4 at the jukebox** in modded singleplayer on a calm PC. A miss costs you the three restarts again, nothing else. A bigger machine of 15 x 13 x 25 missed about as often, see the [research log](research-log.md#16-back-to-11-x-11-x-21).
+**The disc side is made to stay under Java's limit.** Java fully optimises a method after about 5,000 calls. The disc shot overflows at a depth of about 1,000, and there this net has asked the dust to update about 3,900 times. The dust code stays slow, so the jukebox shot behaves like a first shot. An older disc side needed about 5,800 calls and the jukebox missed in 1 of 3 game starts. The current one worked in 23 of 23, see the [research log](research-log.md#17-why-the-jukebox-missed-and-the-fix).
 
 Loading a machine already warms the code up. So this one is loaded **before** the restart and fired after it. The disc shot and the jukebox shot must happen in the same session, so there are two comparators, one for each.
 

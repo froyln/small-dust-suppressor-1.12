@@ -46,12 +46,12 @@ UP=3000 CLS=1 T0=1 ./big -8 10 -10 8 9 2000 2000 1 1 nets/size_19/type5.txt
 
 ## Nets for the two-comparator machine
 
-`search_half_net.cpp` is the same program for a net whose comparator sits on its edge. `S=1` makes the south net and `S=-1` the north one, and `Z` is the position of that comparator. `WB` and `WC` weigh the block and the comparator shot. `PT` rewards reaching a depth of `TD` with few updates, which keeps Java's code slow for the second shot, and `CB` is the depth above which more gives no reward.
+`search_half_net.cpp` is the same program for a net whose comparator sits on its edge. `S=1` makes the south net and `S=-1` the north one, and `Z` is the position of that comparator. `WB` and `WC` weigh the block and the comparator shot. `PT` rewards reaching a depth of `TD` in the comparator shot with few calls to the dust code, which keeps Java's code slow for the second shot. `SHOW=1` prints those calls for a net instead of searching. `CB` is the depth above which more gives no reward.
 
 ```bash
 g++ -O3 -march=native -o half tools/search/search_half_net.cpp
-UP=4000 BOTH=1 PT=10 TD=1900 CB=3500 T0=5 WB=.25 S=1 ./half -4 6 -6 4 4 2000 2000 1 85 nets/size_pair/type5_south.txt
-UP=4000 BOTH=1 PT=10 TD=1300 CB=2600 T0=4 WB=.25 S=-1 ./half -4 6 -6 4 4 2000 1996 1 85 nets/size_pair/type5_north.txt
+UP=4000 BOTH=1 CB=3500 T0=5 WB=.25 S=1 ./half -4 6 -6 4 4 2000 2000 1 85 nets/size_pair/type5_south.txt
+UP=4000 BOTH=1 PT=300 TD=1000 CB=1650 T0=8 WB=.05 S=-1 ./half -4 6 -6 4 4 2000 1996 1 85 nets/size_pair/type5_north.txt
 ```
 
 ## Remove unneeded blocks
