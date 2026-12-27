@@ -40,6 +40,8 @@ Survival mode, by hand, on a copy of a real Carpet 1.12.2 server, with the defau
 |---|---|---|---|
 | 11 x 11 x 21 | 15 of 15 | 15 of 15 | 0 |
 | 9 x 9 x 17 | 15 of 15 | 15 of 15 | 0 |
+| 11 x 11 x 21, built from the schematic without any extra block | 15 of 15 | 15 of 15 | 0 |
+| Both sizes, at 5009 68 5255 and -7801 90 6359 (within 2 blocks) | 16 of 16 | 16 of 16 | 0 |
 
 The world was quiet. Redstone dust that runs elsewhere between the restart and the shot, like a clock or a farm, also counts towards Java's limit. That was not tested.
 

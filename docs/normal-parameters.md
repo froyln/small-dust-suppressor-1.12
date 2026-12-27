@@ -35,6 +35,8 @@ python3 tools/find_spot.py 2000 60 2000 pair
 
 **Smaller version, 9 x 9 x 17:** write `pair9` instead of `pair`. It has 373 dust, 255 terracotta and 181 slabs, and the same steps and positions. It has less reserve: it worked in 23 of 24 singleplayer starts, and this one in 31 of 31. On a dedicated server both worked in 15 of 15. A miss costs you the three restarts again.
 
+![Both machines at the same scale](../images/both_machines.png)
+
 Paste `schematics/size_pair/type5.schematic` (or `size_pair9`) at the **lowest corner** it prints, with no rotation or mirror. The closest spot can be up to about 550 blocks away in Z.
 
 The positions below are for `2000 60 2000`. The corridor opens to the east.
