@@ -36,3 +36,9 @@ Both values should appear.
 - **`GLIBC_TUNABLES`** stops Linux from giving the server thread a recycled stack. In a modded game the server thread had a 1016 KB stack although `-Xss320k` was set and most other threads had 308 KB. With the variable set, it had 308 KB and the machine worked. This was only studied on Linux.
 
 The finished CCE shulker does not use the stack. It was tested on a server without these settings, also after a restart.
+
+## Turn off redstone optimisers
+
+Every machine here needs vanilla redstone dust, where each update calls the next one. Mods that replace the dust with a network solver (Alternate Current, or anything "Alternate Current-style") have no such recursion, so nothing can overflow. The comparator simply pops off when its block is broken, and the log shows no `StackOverflowError`.
+
+Known case: LiteOptimizer 1.2.10 for LiteLoader, option `fast_redstone` in `liteconfig/common/liteoptimizer.json`. In singleplayer it also changes the integrated server. With `true` the comparator fell. With `false`, and nothing else changed, two full rounds worked, the second one after `cce:reset` and a restart. On a multiplayer server only the mods of the server matter.
