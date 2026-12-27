@@ -63,6 +63,8 @@ Jukebox: 2000 60 1998.
 
 That is the CCE shulker. Now [make more with one comparator](copy-a-cce-shulker.md).
 
+**Do not use `-Xss320k` with this machine.** With that setting of the older machines, loading it by hand right after a start overflowed in 4 of 4 simulated starts, so the net is not charged properly. With the default stack it was 0 of 4. The shots themselves work with both.
+
 In singleplayer, "restart the server" means closing the whole game and starting it again.
 
 ## If a shot misses
