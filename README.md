@@ -34,6 +34,8 @@ Try it in a copy of your world first.
 
 ## Documentation
 
+**[Watch the video](video/how-it-works.mp4)**: how the two-comparator machine works and the full recipe in game, 4 and a half minutes with captions
+
 - [Setup](docs/setup.md): the Java settings and why they are needed
 - [Make one on a normal server](docs/normal-parameters.md): bigger, but nothing to change, and made for survival
 - [Copy a CCE shulker](docs/copy-a-cce-shulker.md): one comparator, no machine

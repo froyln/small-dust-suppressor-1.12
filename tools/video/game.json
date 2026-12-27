@@ -1,0 +1,12 @@
+{
+ "intro": {"file": "hero", "pairs": [[0, 2.0], [12.9, 14.9]], "labels": []},
+ "g_load": {"file": "load", "pairs": [[0, 1.0], [7.2, 10.0]], "labels": [[0.6, 2.6, 960, 130, "South side: loaded"], [3.4, 5.4, 960, 130, "North side: loaded"], [5.9, 7.2, 960, 130, "Restart 1"]]},
+ "g_south": {"file": "south", "pairs": [[0, 2.0], [2.8, 6.1], [6.5, 9.6]], "labels": [[0.2, 2.4, 960, 130, "South block 1"], [3.2, 6.3, 960, 130, "It floats"]]},
+ "g_switch": {"file": "south", "pairs": [[0, 9.7], [2.8, 13.9], [5.0, 16.4]], "labels": [[0.2, 2.5, 960, 130, "South switch block"], [3.3, 5, 960, 130, "Restart 2"]]},
+ "g_north": {"file": "north", "pairs": [[0, 2.0], [2.8, 6.05], [6.5, 9.6]], "labels": [[0.2, 2.4, 960, 130, "North block 1"], [3.2, 6.3, 960, 130, "It floats too"]]},
+ "g_nswitch": {"file": "north", "pairs": [[0, 9.7], [2.8, 13.5], [5.0, 16.2]], "labels": [[0.2, 2.5, 960, 130, "North switch block"], [3.4, 5, 960, 130, "Restart 3"]]},
+ "g_disc": {"file": "shot", "pairs": [[0, 1.6], [2.1, 3.7], [6.5, 6.4]], "blur": [1130, 100, 1920, 282], "labels": [[0.3, 1.8, 960, 130, "Disc in"], [2.6, 6.3, 1560, 420, "has_record: false"]]},
+ "g_juke": {"file": "shot", "pairs": [[0, 7.2], [3.6, 10.9], [6.0, 12.4]], "labels": [[0.2, 3.2, 960, 130, "Break it by hand"], [3.9, 5.8, 960, 130, "Second overflow"]]},
+ "g_box": {"file": "shot", "pairs": [[0, 12.6], [1.1, 13.7], [4.5, 15.9]], "labels": [[1.6, 4.3, 960, 130, "CCE shulker"]]},
+ "demo": {"file": "demo", "pairs": [[0, 1.2], [5.0, 4.6], [7.5, 6.6], [17.6, 15.6]], "labels": [[0.5, 4.4, 470, 80, "The comparator reads the shulker"], [8.0, 12, 960, 130, "The torch floats"]]}
+}

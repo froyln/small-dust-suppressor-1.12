@@ -11,6 +11,7 @@
 | `search/measure_classes.cpp` | Measures a net in all 1,024 position classes |
 | `search/prune_net.cpp` | Removes blocks and dust that a net does not need |
 | `server_test.py` | Repeats the two-comparator recipe on a copy of a real server, with real restarts |
+| `video/` | Makes [the video](../video/how-it-works.mp4) |
 | `harness/` | Runs the full CCE recipe on the real 1.12.2 block code |
 
 The Python tools need only Python 3.
@@ -47,7 +48,7 @@ UP=3000 CLS=1 T0=1 ./big -8 10 -10 8 9 2000 2000 1 1 nets/size_19/type5.txt
 
 ## Nets for the two-comparator machine
 
-`search_half_net.cpp` is the same program for a net whose comparator sits on its edge. `S=1` makes the south net and `S=-1` the north one, and `Z` is the position of that comparator. `WB` and `WC` weigh the block and the comparator shot. `PT` rewards reaching a depth of `TD` in the comparator shot with few calls to the dust code, which keeps Java's code slow for the second shot. `BOTHT=1` counts the calls of the block shot too. `TWIN=1` also measures the net 8 strips further, so one net works in both. `SHOW=1` prints those calls for a net instead of searching. `CB` is the depth above which more gives no reward.
+`search_half_net.cpp` is the same program for a net whose comparator sits on its edge. `S=1` makes the south net and `S=-1` the north one, and `Z` is the position of that comparator. `WB` and `WC` weigh the block and the comparator shot. `PT` rewards reaching a depth of `TD` in the comparator shot with few calls to the dust code, which keeps Java's code slow for the second shot. `BOTHT=1` counts the calls of the block shot too. `TWIN=1` also measures the net 8 strips further, so one net works in both. `SHOW=1` prints those calls for a net instead of searching. `TRACE=1` prints every dust change of the block shot, in order, instead of searching. `CB` is the depth above which more gives no reward.
 
 ```bash
 g++ -O3 -march=native -o half tools/search/search_half_net.cpp
@@ -85,4 +86,22 @@ java -cp "out:$CP" D2 0 state 1024 nets/size_pair/type5_south.txt nets/size_pair
 java -cp "out:$CP" D2 1 state 1024
 java -cp "out:$CP" D2 2 state 1024
 java -cp "out:$CP" CP3
+```
+
+## Video
+
+The animations use the real nets, and `south_trace.txt` is the real order of the dust changes. It comes from the search program:
+
+```bash
+UP=4000 BOTH=1 S=1 TRACE=1 ./half -4 6 -6 4 4 2000 2000 1 1 nets/size_pair/type5_south.txt > tools/video/south_trace.txt
+```
+
+`voice.py` needs `kokoro_onnx` and its two model files. `make_video.py` needs Pillow, numpy, ffmpeg and the 1.12.2 client jar for the textures. The game recordings are not included, `game.json` says which part of each one is used.
+
+```bash
+export MC_JAR=path/to/minecraft-1.12.2-client.jar
+python3 tools/video/voice.py WORK KOKORO_DIR
+python3 tools/video/make_video.py WORK turn 0 1
+python3 tools/video/make_video.py WORK part
+python3 tools/video/make_video.py WORK join video/how-it-works.mp4
 ```
