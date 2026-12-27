@@ -160,6 +160,7 @@ def recipe(v, b):
     h = v.so(); b.slot(1); time.sleep(.3); b.use(J, 5); time.sleep(.6); disc = v.so() - h; b.slot(0); time.sleep(.2); h = v.so(); b.dig(J); time.sleep(1); juke = v.so() - h
     if v.pr.poll() is not None: return f'disc {disc} jukebox {juke} SERVER CRASHED'
     gone = v.block(J, 'air'); b.slot(2); time.sleep(.2); b.use((2000, 59, 1998), 1); time.sleep(.6)
+    if not v.block(J, 'purple_shulker_box -1'): print('clicked again', end=' '); b.use((2000, 59, 1998), 1); time.sleep(.6)
     m = v.cmd(f'execute {NAME} ~ ~ ~ blockdata {" ".join(map(str, at(J)))} {{}}', r'data tag did not change.*|not a data.*|Failed.*|updated.*'); box = v.block(J, 'purple_shulker_box -1')
     return f'disc {disc} jukebox {juke} gone {gone} box {box} ' + ('CCE' if m and 'minecraft:jukebox' in m[0] and box else 'normal ' + (m[0][:90] if m else '?'))
 
@@ -172,7 +173,7 @@ def main():
     shutil.copytree(src + '/lib', d + '/lib', dirs_exist_ok=True); shutil.copy(src + '/world/carpet.conf', d)
     open(d + '/server.properties', 'w').write(f'server-ip=127.0.0.1\nserver-port={PORT}\nonline-mode=false\nview-distance=6\nspawn-protection=0\ngamemode=0\n')
     for n, w in names.items():
-        if os.path.exists(f'{d}/float_{n}'): continue
+        shutil.rmtree(f'{d}/float_{n}', ignore_errors=True)  # never test an older machine by accident
         move(w); world(d, w.split('@')[0])
         for z, sw in ((2000, 2001), (1996, 1995)):
             v, b = session(d); print(n, 'south' if z == 2000 else 'north', side(v, b, z, sw), flush=True); v.stop()

@@ -31,7 +31,15 @@ Needs no Java settings. The script picks it when you add `pair`. See [the guide]
 
 | File | Dust | Cyan terracotta | Stone slabs (top half) |
 |---|---|---|---|
+| [size_pair/type0.schematic](size_pair/type0.schematic) | 581 | 416 | 243 |
+| [size_pair/type1.schematic](size_pair/type1.schematic) | 589 | 395 | 266 |
+| [size_pair/type2.schematic](size_pair/type2.schematic) | 658 | 436 | 313 |
+| [size_pair/type3.schematic](size_pair/type3.schematic) | 651 | 427 | 319 |
+| [size_pair/type4.schematic](size_pair/type4.schematic) | 626 | 448 | 268 |
 | [size_pair/type5.schematic](size_pair/type5.schematic) | 636 | 438 | 298 |
+| [size_pair/type6.schematic](size_pair/type6.schematic) | 664 | 396 | 354 |
+| [size_pair/type7.schematic](size_pair/type7.schematic) | 616 | 401 | 304 |
+| [size_pair/type8.schematic](size_pair/type8.schematic) | 639 | 427 | 304 |
 | [size_pair9/type5.schematic](size_pair9/type5.schematic), only 9 x 9 x 17, less reserve | 373 | 255 | 181 |
 
 ## Replaced: 19 x 19 x 19

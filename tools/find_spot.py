@@ -5,15 +5,16 @@ usage: find_spot.py X Y Z [13|19|pair|pair9]     (where you want the comparator,
 
 It uses the 9x9x9 machine. Add 13 for the 13x13x13 one, which has more reserve.
 Add pair for the two-comparator machine, which needs no special Java settings.
-It works in fewer places: the closest one can be about 550 blocks away in Z.
-pair9 is a smaller version of it, 9x9x17, with less reserve.
+pair9 is a smaller version of it, 9x9x17, with less reserve. It works in fewer places:
+the closest one can be about 550 blocks away in Z.
 19 is the older 19x19x19 machine, which pair replaces.
 
 Redstone dust updates its neighbours in an order that comes from a hash of the
 coordinates, x + 31*y + 961*z. Two parts of that number matter: the lowest 5
 bits, and the 5 bits above bit 16. The tables list the values where the simulator
 measured enough nested updates for both shots: 1600 for size 9, 2100 for size 13,
-7400 (block shot) and 4000 (comparator shot) for size 19.
+7400 (block shot) and 4000 (comparator shot) for size 19. See docs/positions.md
+for the two-comparator machine.
 """
 import sys
 
@@ -39,13 +40,24 @@ GOOD_13 = {
     7: {7: [28], 15: [4, 20], 23: [12], 31: [4, 20]},
 }
 GOOD_19 = {5: {13: [20], 29: [4]}}
-GOOD_PAIR = {5: {13: [20], 29: [4]}}
+GOOD_PAIR = {  # type 5 is the first one, for 2000 60 2000. Type 8 covers the rest of its strips
+    0: {0: [3], 8: [11], 16: [19], 24: [27]},
+    1: {1: [4], 9: [12], 17: [20], 25: [28]},
+    2: {2: [3], 10: [11], 18: [19], 26: [27]},
+    3: {3: [4], 11: [12], 19: [20], 27: [28]},
+    4: {4: [12], 12: [20], 20: [28], 28: [4]},
+    5: {13: [20], 29: [4]},
+    6: {6: [12], 14: [20], 22: [28], 30: [4]},
+    7: {7: [14, 30], 15: [22], 23: [14, 30], 31: [6]},
+    8: {5: [4], 13: [12], 21: [20], 29: [28]},
+}
+GOOD_PAIR9 = {5: GOOD_PAIR[5]}
 # size -> (table, lowest corner of the schematic relative to the comparator, how far to look in Z, size in blocks)
 SIZES = {9: (GOOD_9, (-3, -5, -4), 24, (9,)*3),
          13: (GOOD_13, (-5, -7, -6), 24, (13,)*3),
          19: (GOOD_19, (-8, -10, -9), 600, (19,)*3),
-         'pair': (GOOD_PAIR, (-4, -6, -12), 600, (11, 11, 21)),
-         'pair9': (GOOD_PAIR, (-3, -5, -10), 600, (9, 9, 17))}
+         'pair': (GOOD_PAIR, (-4, -6, -12), 24, (11, 11, 21)),
+         'pair9': (GOOD_PAIR9, (-3, -5, -10), 600, (9, 9, 17))}
 REACH = 24
 
 

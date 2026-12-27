@@ -41,6 +41,19 @@ The weaker of the two shots, measured by the simulator in the weakest strip of e
 
 These numbers are for the best spot in the strip. The finder accepts 1,600 or more for size 9, and 2,100 or more for size 13.
 
+## The two-comparator machine
+
+It has its own set of nine schematics. Each half of the machine needs its own order, so a schematic works at one value of the lowest 5 bits per strip (type 7 at two in some strips).
+
+| Type | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| Strips, repeating every 16 | 0, 8 | 1, 9 | 2, 10 | 3, 11 | 4, 12 | 13 | 6, 14 | 7, 15 | 5, 13 |
+| Disc shot | 1392 | 1458 | 1643 | 1589 | 1650 | 1415 | 1610 | 1469 | 1645 |
+| Dust calls at depth 1,000, disc shot | 3657 | 3988 | 4201 | 3927 | 3509 | 3915 | 4330 | 4389 | 3514 |
+| Jukebox shot | 1815 | 2242 | 2139 | 1946 | 1670 | 2365 | 2048 | 2024 | 1888 |
+
+Type 5 is the first one, made for `2000 60 2000`. Type 8 covers the rest of its strips. In 500 random positions the script always found a spot, 5 blocks away at the middle of the results and 13 at most.
+
 ## Dimensions
 
 The dimension does not change the number, so the same coordinates work in the Overworld, the Nether and the End. In the Nether, do not divide the coordinates by 8. Clear the area first, and keep water and lava away.

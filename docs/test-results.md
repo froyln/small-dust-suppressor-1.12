@@ -43,6 +43,15 @@ Survival mode, by hand, on a copy of a real Carpet 1.12.2 server, with the defau
 | 11 x 11 x 21, built from the schematic without any extra block | 15 of 15 | 15 of 15 | 0 |
 | Both sizes, at 5009 68 5255 and -7801 90 6359 (within 2 blocks) | 16 of 16 | 16 of 16 | 0 |
 
+**All schematics of the 11 x 11 x 21 size.** Each new one was built from its file at two random far positions, one in each of its two strips, between 3,000 and 20,000 blocks from the centre. Same method as above.
+
+| Type | Comparators floated | CCE shulker |
+|---|---|---|
+| 0, 2, 3, 6, 7, 8 | 24 of 24 | 36 of 36, 6 each |
+| 1 and 4 | 8 of 8 | 20 of 20, 10 each |
+
+The first version of type 0 failed: its north comparator fell in 2 of 2 tries. The table is for the final files.
+
 The world was quiet. Redstone dust that runs elsewhere between the restart and the shot, like a clock or a farm, also counts towards Java's limit. That was not tested.
 
 In singleplayer with mods, a machine that was already loaded made the CCE shulker on the first try, once with the default Java settings and once with `-Xss320k`.

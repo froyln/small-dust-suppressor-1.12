@@ -59,9 +59,15 @@ python3 tools/find_spot.py -1200 64 -350 13
 
 Then clear 13 blocks in each direction instead of 9.
 
-### Normal Java settings
+### Normal server, no Java settings
 
-Add `19` for the machine that needs no special Java settings. It works in fewer places, so the answer can be up to about 550 blocks away in Z. Clear 19 blocks in each direction. See [the guide](normal-parameters.md).
+Add `pair` for the two-comparator machine:
+
+```bash
+python3 tools/find_spot.py 5000 70 5000 pair
+```
+
+The answer has the parts of both sides, south and north. Clear 11 blocks in X and Y and 21 in Z. See [the guide](normal-parameters.md).
 
 ## 4. Paste it with Litematica
 
@@ -87,7 +93,7 @@ If all three match, the machine is in the right place. Restart the game, make su
 |---|---|
 | `No spot found` | Y is too low or too high. Use 8 to 249 |
 | `invalid literal for int()` | Use whole numbers, without commas or decimals |
-| It prints the help text | Write exactly three numbers, or three numbers and `13` |
+| It prints the help text | Write exactly three numbers, or three numbers and `13` or `pair` |
 | `can't open file` | Open the terminal in the `dust-suppressor` folder |
 | The comparator drops when you break block 1 | Check the paste corner and the Java settings, then load and fire again |
 

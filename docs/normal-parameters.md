@@ -5,9 +5,9 @@ This machine needs **no Java settings and no game rules**. It has a corridor you
 | | |
 |---|---|
 | Size | 11 x 11 x 21 |
-| Redstone dust | 636 |
-| Cyan terracotta | 438 |
-| Stone slabs, top half | 298 |
+| Redstone dust | 581 to 664, depends on the schematic |
+| Cyan terracotta | 395 to 448 |
+| Stone slabs, top half | 243 to 354 |
 | Also | 2 comparators, 4 levers, 4 wooden planks, 1 jukebox, 1 music disc, 1 shulker box |
 | Server restarts | 3 |
 
@@ -37,7 +37,9 @@ python3 tools/find_spot.py 2000 60 2000 pair
 
 ![Both machines at the same scale](../images/both_machines.png)
 
-Paste `schematics/size_pair/type5.schematic` (or `size_pair9`) at the **lowest corner** it prints, with no rotation or mirror. The closest spot can be up to about 550 blocks away in Z.
+There are nine schematics of the big size, one for each kind of position. **Use the one the script names.** The closest spot was at most 13 blocks away in 500 random positions. The small size has one schematic so far, and its closest spot can be about 550 blocks away in Z.
+
+Paste it at the **lowest corner** the script prints, with no rotation or mirror.
 
 The positions below are for `2000 60 2000`. The corridor opens to the east.
 
