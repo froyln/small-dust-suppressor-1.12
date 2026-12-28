@@ -1,29 +1,41 @@
 # Small Suppressor mod
 
-A LiteLoader mod for Minecraft 1.12.2. One command finds the closest place that works, picks the right schematic and puts it in **Litematica**. It does the same as [the script](../docs/use-the-script.md), without leaving the game.
+A client mod for Minecraft 1.12.2, for **LiteLoader, Forge and Ornithe**. One command finds the closest place that works, picks the right schematic and puts it in **Litematica**. It does the same as [the script](../docs/use-the-script.md), without leaving the game.
 
 ![The placement in Litematica](../images/mod_in_litematica.png)
 
 ## Install
 
-Put [small-suppressor-liteloader-1.12.2-1.0.0.litemod](small-suppressor-liteloader-1.12.2-1.0.0.litemod) in `mods/1.12.2`, next to these, and restart the game:
+**[Download it from the releases](https://github.com/froyln/small-dust-suppressor-1.12/releases/latest).** Take the one file for your loader, put it next to Litematica and MaLiLib, and restart the game.
 
-- [LiteLoader](https://www.liteloader.com/) for 1.12.2
-- [Litematica and MaLiLib](https://masa.dy.fi/mcmods/client_mods/) for LiteLoader 1.12.2. Tested with Litematica 0.31.4 and MaLiLib 0.54.0.
+| Loader | File | Folder | Tested with |
+|---|---|---|---|
+| LiteLoader | `small-suppressor-liteloader-1.12.2-1.1.0.litemod` | `mods/1.12.2` | Litematica 0.31.4, MaLiLib 0.54.0 |
+| Forge | `small-suppressor-forge-1.12.2-1.1.0.jar` | `mods` | Forge 14.23.5.2859, Litematica 0.0.0-dev.20191217.195055, MaLiLib 0.10.0-dev.23 |
+| Ornithe | `small-suppressor-ornithe-1.12.2-1.1.0.jar` | `mods` | Fabric Loader 0.19.3, Litematica 0.40.1, MaLiLib 0.60.2, the modules of OSL 0.16.3 |
 
-Only your game needs it. The server needs nothing and never sees the command.
+[Litematica](https://masa.dy.fi/mcmods/litematica/) and [MaLiLib](https://masa.dy.fi/mcmods/malilib/) have one file for each loader. Use the ones with the name of your loader.
+
+**Ornithe:** Litematica 0.40.1 is made for Ornithe **generation 1**, so the instance must be generation 1 too, not "Gen2". It also needs OSL, the Ornithe Standard Libraries.
+
+Only your game needs the mod. The server needs nothing and never sees the command.
 
 ## Use
 
-```
-/small-suppressor 5000 70 5000
-```
+| Command | What it does |
+|---|---|
+| `/small-suppressor` | the CCE shulker goes where you stand |
+| `/small-suppressor 5000 70 5000` | the CCE shulker goes near these coordinates |
+| `/small-suppressor 9x9x17` | where you stand, with the smaller suppressor |
+| `/small-suppressor 5000 70 5000 9x9x17` | near these coordinates, with the smaller one |
 
-- The coordinates are where you want the comparator. `~ ~ ~` is your own position.
-- It uses the 11 x 11 x 21 size. Add `9x9x17` at the end for the smaller one, which has less reserve.
-- The machine appears up to 15 blocks away, because only some places work. The chat shows the exact positions.
+- The position is where the **CCE shulker** will be placed. That is the jukebox, in the middle of the machine. The script asks for the comparator instead, 2 blocks further south.
+- `~` works too, like `/small-suppressor ~ ~5 ~`.
+- Without a size it uses 11 x 11 x 21. The 9 x 9 x 17 one has less reserve.
+- The machine can be up to 15 blocks away, because only some places work. The chat shows the exact positions.
+- With a mistake in the command, the chat shows how to use it.
 - **Do not move, rotate or mirror the placement.**
-- Typing the same command again puts it back in place, without a second copy.
+- The same command again puts it back in place, without a second copy.
 
 The placement stays in Litematica after you leave the world. The schematics are saved in `schematics/small-suppressor`.
 
@@ -31,11 +43,17 @@ Then build it and follow [the guide](../docs/normal-parameters.md).
 
 ## Build it yourself
 
-Needs JDK 8 (8u302 works, some newer ones fail in ForgeGradle 2.3). Put Litematica's `litematica-liteloader-1.12.2-0.31.4.litemod` in `mod/libs`, then:
+The code that all three share is in `common`. Each result is in `build/libs` of its folder.
+
+| Folder | Java for Gradle | Before you build |
+|---|---|---|
+| `liteloader` | 8 | put `litematica-liteloader-1.12.2-0.31.4.litemod` in `liteloader/libs` |
+| `forge` | 8 | nothing |
+| `ornithe` | 25 | nothing |
 
 ```bash
-cd mod
+cd mod/forge
 ./gradlew build
 ```
 
-The result is in `mod/build/libs`. `python3 check_spots.py` checks that the mod and the script give the same places.
+For Java 8, 8u302 works and some newer ones fail in ForgeGradle 2.3. `python3 mod/check_spots.py` checks that the mod and the script give the same places.

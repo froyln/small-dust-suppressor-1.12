@@ -124,16 +124,19 @@ Both failures were type 3 at `-29017 224 4628`. In the one that was logged, it w
 
 ## The Litematica mod
 
-Version 1.0.0 in a real 1.12.2 game with LiteLoader, Litematica 0.31.4 and MaLiLib 0.54.0, singleplayer, in the End.
+Version 1.1.0 in real 1.12.2 games, one for each loader, with only Litematica and what it needs. Singleplayer, in the End.
 
-| Test | Result |
-|---|---|
-| Same places as `tools/find_spot.py`, 402 positions, both sizes | all the same |
-| 11 x 11 x 21 near `2000 60 2000`, over a machine already built there | lines up with it |
-| 9 x 9 x 17 near `5000 70 5000` | placed at the corner the script names, no rotation |
-| `~ ~5 ~-3` | works |
-| Wrong text, wrong size or impossible height | red message, nothing placed |
-| Same command three times | one placement |
-| Leave the world and join again | the placement is still there |
+| Test | LiteLoader | Forge | Ornithe |
+|---|---|---|---|
+| No coordinates: the place for the player's block, both sizes | same as the script | same | same |
+| Coordinates, both sizes, and `~ ~2 ~-13.5` | same as the script | same | same |
+| Over a machine already built at `2000 60 2000` | lines up | lines up | lines up |
+| Missing number, wrong number, wrong size, impossible height | error and how to use it | same | same |
+| Same command two times | one placement | one | one |
+| Leave the world and join again | still there | still there | still there |
 
-Not tested: a multiplayer server, and other versions of Litematica or MaLiLib.
+`mod/check_spots.py` compares the shared code with `tools/find_spot.py` at 402 positions for both sizes: all the same.
+
+Litematica for Forge cannot place `.schematic` files, so the mod lets it convert them. The four converted files of this test were compared with the originals: every block is equal.
+
+Not tested: a multiplayer server, the mod together with many other mods, and other versions of Litematica or MaLiLib.

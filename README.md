@@ -17,11 +17,14 @@ A small **Minecraft 1.12.2** update suppressor made of redstone dust that **rese
 
 ## Quick start with the mod
 
-With LiteLoader and Litematica, [the mod](mod/README.md) does the first two steps below for you:
+With Litematica on LiteLoader, Forge or Ornithe, [the mod](mod/README.md) does the first two steps below for you. **[Download](https://github.com/froyln/small-dust-suppressor-1.12/releases/latest)**
 
 ```
+/small-suppressor
 /small-suppressor 5000 70 5000
 ```
+
+Without coordinates, the CCE shulker goes where you stand.
 
 ## Quick start without the mod
 
@@ -56,7 +59,7 @@ The 9 x 9 x 9 machine also recharges by itself and works near any coordinates, b
 - [How it works](docs/how-it-works.md): update suppression, the dust net and the self reset
 - [Why it works, in Minecraft's code](docs/minecraft-code.md): the same, step by step through the 1.12.2 code
 - [Schematics](schematics/README.md): every file, with its blocks
-- [The Litematica mod](mod/README.md): the command `/small-suppressor`, with the download
+- [The Litematica mod](mod/README.md): the command `/small-suppressor`, for LiteLoader, Forge and Ornithe
 - [Use the position script](docs/use-the-script.md): get the right schematic for your coordinates
 - [Positions](docs/positions.md): how to build it anywhere, and why coordinates matter
 - [Test results](docs/test-results.md): what was tested, and what was not
