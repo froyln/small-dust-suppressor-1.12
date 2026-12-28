@@ -45,27 +45,30 @@ void show(const B&b,const char*t){load(b);printf("%s n=%d trigger=%d |",t,b.n,b.
 
 
 
-// evolve builds whose detector turns keep feeding themselves. args: v13 seed sec maxn iters seedfile|-
-int main(int c,char**a){V13=atoi(a[1]);mt19937_64 R(atoll(a[2])+5);double sec=atof(a[3]);int MAXN=atoi(a[4]);long IT=atol(a[5]);auto r=[&](int m){return (int)(R()%m);};auto U=[&]{return (R()>>11)*0x1p-53;};auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
-  B sd;sd.n=0;if(a[6][0]!='-'){FILE*f=fopen(a[6],"r");fscanf(f,"%d %d",&sd.n,&sd.trg);for(int i=0;i<sd.n;i++){int x,y,z,k,s,p;fscanf(f,"%d%d%d%d%d%d",&x,&y,&z,&k,&s,&p);sd.pos[i]=P{(int8_t)x,(int8_t)y,(int8_t)z};sd.kind[i]=k;sd.sh[i]=s;sd.pw[i]=p;}}
-  long ev=0,rs=0,loops=0;int small=99;B bl,bt;double top=-1;map<int,int> ends;int lsh[52],ltr;
-  auto fit=[&](const B&b)->double{if(!load(b))return -1;ev++;int L[52],l=0;for(int i=0;i<n;i++)if(!kind[i]){int ad=0;for(int d=0;d<4;d++)ad+=Rail::find(o(pos[i],d))>=0;if(ad==3)L[l++]=i;}if(l<2)return 0;
-    
-    
-    ASY=true;auto step=[&](int i){dep=tot=mx=0;nt=0;hit=0;nc(i);return nt;};auto quiet=[&](int K){long t=0;for(int k=0;k<K;k++){bn=0;t+=step(L[r(l)]);}bn=0;return t;};
-    if(!quiet(10*l)){ASY=false;return 0;}dtc=0;quiet(25*l);if(!dtc){ASY=false;return .2;}dtc=0;quiet(30*l);if(!dtc){ASY=false;return .3;}
-    memset(dl,0,sizeof dl);long ns=0,fo=0,sum=0,ss=0;int big=0;int K=60*l;for(int k=0;k<K;k++){int i0=L[r(l)];
-      if(k%4==0){int o1[52];memcpy(o1,sh,n*4);ASY=false;step(i0);bool h=hit||tot>4000;ASY=true;if(h){memcpy(lsh,o1,sizeof lsh);ltr=i0;ASY=false;return 1e6;}memcpy(sh,o1,n*4);}
-      bn=0;long d0=dtc;step(i0);if(dtc==d0){bn=0;continue;}ns++;int st=0;while(bn&&st<60){int j=r(bn),m=bag[j];bag[j]=bag[--bn];if(step(m))st++;}bn=0;fo+=st>0;sum+=st;ss+=st*st;big=max(big,st);}
-    ASY=false;hit=0;if(!ns)return .4;int nd=0;for(int i=0;i<n;i++)nd+=dl[i]>0;
-    return 3+min(nd,5)*.5+10.*fo/ns+6*log(1+5.*ss/ns)+3*log(1+big)-n*.04;};
-  while(el()<sec){rs++;B b;if(sd.n)b=sd;else{b.n=1;b.pos[0]=P{4,4,4};b.kind[0]=0;b.sh[0]=0;b.pw[0]=1;b.trg=0;}double cur=fit(b);
-    for(long it=0;it<IT&&((it&63)||el()<sec);it++){double T=2.*pow(.1,(double)it/IT);B q=b;for(int e=0,E=1+r(3);e<E;e++){int m=r(12);
+
+#include <unordered_map>
+// exact: explore (shapes, set of waiting pokes) from every long-run state; longest self-fed chain, or a cycle. Then try real order in all visited states.
+struct G{int l;int L[52];int slot[52];};
+int REST=10;bool quietp=false;int cyc,lng;long nodes;unordered_map<string,int> memo;vector<int> Lx;int sl[52];
+int dfs(const string&key,int cap){ // returns longest number of turns; -1 while on stack
+  auto it=memo.find(key);if(it!=memo.end()){if(it->second==-1){cyc=1;return 0;}return it->second;}if((long)memo.size()>cap||cyc)return 0;memo[key]=-1;int best=0;unsigned bag0=(unsigned char)key[n]|((unsigned char)key[n+1]<<8)|((unsigned char)key[n+2]<<16);
+  for(int j=0;j<(int)Lx.size();j++)if(bag0>>j&1){for(int i=0;i<n;i++)sh[i]=key[i];bn=0;dep=tot=mx=0;nt=0;hit=0;ASY=true;nc(Lx[j]);int turned=nt>0;unsigned nb=bag0&~(1u<<j);for(int k=0;k<bn;k++)if(sl[bag[k]]>=0)nb|=1u<<sl[bag[k]];string k2(n+3,0);for(int i=0;i<n;i++)k2[i]=sh[i];k2[n]=nb&255;k2[n+1]=nb>>8&255;k2[n+2]=nb>>16&255;if(!nb){best=max(best,turned);continue;}best=max(best,turned+dfs(k2,cap));if(cyc)return best;}
+  memo[key]=best;return best;}
+double exact(const B&b,mt19937_64&R,int cap,int&real){real=0;if(!load(b))return -1;auto r=[&](int m){return (int)(R()%m);};Lx.clear();memset(sl,-1,sizeof sl);for(int i=0;i<n;i++)if(!kind[i]){int ad=0;for(int d=0;d<4;d++)ad+=Rail::find(o(pos[i],d))>=0;if(ad==3){sl[i]=Lx.size();Lx.push_back(i);}}int l=Lx.size();if(l<2||l>24)return 0;memo.clear();cyc=0;int best=0;
+  int cur[52];for(int rs=0;rs<REST&&!cyc;rs++){load(b);if(rs){for(int i=0;i<n;i++)if(r(2)){Rail q(i);int t=r(kind[i]?2:6);if(t>=2)t+=4;sh[i]=q.asc(t);}}ASY=true;int len=rs?r(6*l):0;for(int k=0;k<len;k++){bn=0;dep=0;tot=0;hit=0;nc(Lx[r(l)]);}
+   for(int j=0;j<l&&!cyc;j++){int c0[52];memcpy(c0,sh,sizeof c0);
+    ASY=false;dep=tot=mx=0;hit=0;nc(Lx[j]);if(hit||tot>4000){real=1;B z=b;memcpy(z.sh,c0,sizeof c0);memcpy(sh,c0,sizeof c0);z.trg=Lx[j];if(!quietp){printf("REAL LOOP rule %d ",V13);show(z,"");}return 1e6;}ASY=true;memcpy(sh,c0,sizeof c0);
+    string key(n+3,0);for(int i=0;i<n;i++)key[i]=c0[i];unsigned w=1u<<j;key[n]=w&255;key[n+1]=w>>8&255;key[n+2]=w>>16&255;best=max(best,dfs(key,cap));memcpy(sh,c0,sizeof c0);}}
+  ASY=false;return cyc?1000:best;}
+int main(int c,char**a){V13=atoi(a[1]);mt19937_64 R(atoll(a[2])+5);double sec=atof(a[3]);int MAXN=atoi(a[4]);long IT=atol(a[5]);B sd;FILE*f=fopen(a[6],"r");fscanf(f,"%d %d",&sd.n,&sd.trg);for(int i=0;i<sd.n;i++){int x,y,z,k,s,p;fscanf(f,"%d%d%d%d%d%d",&x,&y,&z,&k,&s,&p);sd.pos[i]=P{(int8_t)x,(int8_t)y,(int8_t)z};sd.kind[i]=k;sd.sh[i]=s;sd.pw[i]=p;}
+  int real;REST=200;double s0=exact(sd,R,200000,real);printf("start: longest self-fed chain %.0f%s states %zu\n",s0,cyc?" (CYCLE)":"",memo.size());if(sec<1)return 0;REST=6;
+  auto r=[&](int m){return (int)(R()%m);};auto U=[&]{return (R()>>11)*0x1p-53;};auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
+  long ev=0,cycles=0,reals=0;double top=0;B bt=sd,bc;int cn=99,rn=99;map<int,int> ends;
+  while(el()<sec){B b=sd;double cur=s0>=1000?20:s0;for(long it=0;it<IT&&el()<sec;it++){double T=1.2*pow(.2,(double)it/IT);B q=b;for(int e=0,E=1+r(3);e<E;e++){int m=r(12);
       if(m<4&&q.n<MAXN){P z=q.pos[r(q.n)];if(r(3)==0)z.y+=r(2)?2:-2;else z=o(z,r(4),r(3)-1);q.pos[q.n]=z;q.kind[q.n]=r(2)?0:r(5)?1:2;q.sh[q.n]=r(2);q.pw[q.n]=r(2);q.n++;}
-      else if(m==4&&q.n>1){int i=r(q.n);q.n--;q.pos[i]=q.pos[q.n];q.kind[i]=q.kind[q.n];q.sh[i]=q.sh[q.n];q.pw[i]=q.pw[q.n];}
-      else if(m==5){int i=r(q.n);q.kind[i]=r(3);if(q.kind[i]&&q.sh[i]>5)q.sh[i]=0;} else if(m==6)q.pw[r(q.n)]^=1; else if(m<9){int i=r(q.n);int s=r(q.kind[i]?2:6);q.sh[i]=s<2?s:s+4;} else if(m==9)q.pos[r(q.n)].y+=r(2)*2-1; else {int i=r(q.n);q.pos[i]=o(q.pos[r(q.n)],r(4),r(3)-1);}}
-      for(int i=0;i<q.n;i++)if(q.kind[i])q.pw[i]=0;
-      double s=fit(q);if(s<0)continue;if(s>=1e6){loops++;B z=q;memcpy(z.sh,lsh,sizeof lsh);z.trg=ltr;if(q.n<small){small=q.n;bl=z;show(bl,V13?"  1.13 LOOP":"  1.12 LOOP");fflush(stdout);}cur=999;break;}
-      if(s>=cur||U()<exp((s-cur)/T)){b=q;cur=s;if(s>top){top=s;bt=q;}}}
-    ends[min(99,(int)cur)]++;}
-  printf("%s seed %s restarts %ld evals %ldk LOOPS %ld best %.1f ends:",V13?"1.13":"1.12",a[6],rs,ev/1000,loops,top);for(auto&e:ends)printf(" %d:%d",e.first,e.second);puts("");show(bt,"  best");}
+      else if(m<6&&q.n>1){int i=r(q.n);q.n--;q.pos[i]=q.pos[q.n];q.kind[i]=q.kind[q.n];q.sh[i]=q.sh[q.n];q.pw[i]=q.pw[q.n];}
+      else if(m==6){int i=r(q.n);q.kind[i]=r(3);if(q.kind[i]&&q.sh[i]>5)q.sh[i]=0;} else if(m==7)q.pw[r(q.n)]^=1; else if(m==8){int i=r(q.n);int s=r(q.kind[i]?2:6);q.sh[i]=s<2?s:s+4;} else if(m==9)q.pos[r(q.n)].y+=r(2)*2-1; else {int i=r(q.n);q.pos[i]=o(q.pos[r(q.n)],r(4),r(3)-1);}}
+      for(int i=0;i<q.n;i++)if(q.kind[i])q.pw[i]=0;double s=exact(q,R,4000,real);if(s<0)continue;ev++;if(real){reals++;fflush(stdout);if(q.n<rn){rn=q.n;}quietp=reals>=2;cur=30;break;}
+      if(s>=1000){cycles++;if(q.n<cn){cn=q.n;bc=q;}s=24;}s-=q.n*.03;if(s>=cur||U()<exp((s-cur)/T)){b=q;cur=s;if(s>top){top=s;bt=q;}}}
+    ends[(int)cur]++;}
+  printf("%s %s evals %ldk any-order cycles %ld REAL loops %ld (%d rails) best %.1f ends:",V13?"1.13":"1.12",a[6],ev/1000,cycles,reals,rn,top);for(auto&e:ends)printf(" %d:%d",e.first,e.second);puts("");if(cn<99)show(bc,"  smallest with a cycle");else show(bt,"  best");}

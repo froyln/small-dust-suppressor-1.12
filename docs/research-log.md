@@ -303,4 +303,28 @@ In 1.12 the same code is in `breakBlock`, which is only called when the block be
 
 With the change, the other three rotations never overflowed. In 1.12, random clicks, replaced rails and redstone blocks on both layouts never passed 44 nested updates. Nothing was tested in the real game, in either version.
 
-**Another rail loop in 1.12?** Unknown. About 657,000 random small rail builds gave none, but the same search also found none with the 1.13 change, where loops do exist. So it proves little.
+**Another rail loop in 1.12?** See the next section.
+
+## 22. Searching for a small rail loop in 1.12
+
+None was found, and there is now good evidence that no small one exists. It is not a proof.
+
+**A fast simulator.** The rail turning code was copied to C++. It gave the same result as the real 1.12.2 classes in 40,000 of 40,000 random builds, and it loops with both 1.13 schematics when the 1.13 rule is on. It only knows rails and redstone blocks. From reading the code, no other 1.12 block seems able to feed a rail loop within the same tick.
+
+**What 1.12 allows**
+
+- A normal rail only turns after an update from a power source block, and only if it has exactly 3 rails around it.
+- The only rail that sends such an update when it turns is the detector rail, and in 1.12 it only reaches rails directly beside it at the same height.
+- Two normal rails, one powered and one not, can undo each other forever, with as few as 6 rails. But each turn needs a new update from outside.
+- In 7,660 single layer builds that never settled, no detector rail kept turning. With rails stacked in the same column some do, and they can make another normal rail turn, but the updates run out.
+
+**Exact search.** For each build, the program follows every possible order of the updates that the detector rails send, up to a limit of a few thousand states, and looks for a cycle. It also tries the real order.
+
+| Rule | Builds checked | Builds with a cycle | Longest chain without a cycle |
+|---|---|---|---|
+| 1.12 | 44.7 million | 0 | about 11 turns |
+| 1.12 with the 1.13 update | 2.5 million | 539 | more than 40 turns |
+
+Both rules used the same method, partly from the same starting builds, with up to 26 rails. The builds are small changes of each other, so they are not independent.
+
+Earlier attempts in this search proved little, because they did not find the 1.13 loops either.
