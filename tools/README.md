@@ -5,12 +5,14 @@
 | `find_spot.py` | Gives the closest working position and which schematic to paste |
 | `make_schematic.py` | Turns a net of any size from `nets/` into a schematic |
 | `make_pair_schematic.py` | Joins a south and a north net into the two-comparator machine |
+| `make_cascade_schematic.py` | Makes the large machine that works at any position |
 | `search/search_net.cpp` | Searches for a strong dust net with random changes |
 | `search/search_big_net.cpp` | Faster search for big nets. Also prunes and lists positions |
 | `search/search_half_net.cpp` | Searches the two halves of the two-comparator machine |
 | `search/measure_classes.cpp` | Measures a net in all 1,024 position classes |
 | `search/prune_net.cpp` | Removes blocks and dust that a net does not need |
 | `server_test.py` | Repeats the two-comparator recipe on a copy of a real server, with real restarts |
+| `cascade_test.py` | Repeats the recipe of the large machine on a copy of a real server, without restarts |
 | `video/` | Makes [the video](../video/how-it-works.mp4) |
 | `harness/` | Runs the full CCE recipe on the real 1.12.2 block code |
 
@@ -87,6 +89,20 @@ java -cp "out:$CP" D2 1 state 1024
 java -cp "out:$CP" D2 2 state 1024
 java -cp "out:$CP" CP3
 ```
+
+`SC` runs the recipe of the large machine from its schematic file, at any lowest corner. The last number repeats it in the same Java session.
+
+```bash
+java -cp "out:$CP" SC schematics/large/any_position.schematic 5000 100 5000 12
+```
+
+## Large machine
+
+```bash
+python3 tools/make_cascade_schematic.py 100 24 schematics/large/any_position.schematic
+```
+
+The numbers are the stages and the stages per lane. `cascade_test.py` needs a work folder that `server_test.py` made. It opens every trapdoor and breaks every block with the same packets as a hand, and only uses commands to put back what popped.
 
 ## Video
 
