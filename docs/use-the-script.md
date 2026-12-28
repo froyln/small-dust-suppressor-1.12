@@ -84,7 +84,7 @@ The answer has the parts of both sides, south and north. Clear 11 blocks in X an
 Look at these blocks with F3 and compare them with the answer:
 
 - the **jukebox**
-- the **switch block**, a stone block
+- the **switch block**, wooden planks
 - the **lever that stays ON**
 
 If all three match, the machine is in the right place. Restart the game, make sure the [Java settings](setup.md) are active, and continue with [make a CCE shulker](make-a-cce-shulker.md). Use the positions from your answer instead of the ones in that guide.

@@ -8,7 +8,7 @@ Adds the jukebox, the lever that stays ON and the switch block.
 import gzip, struct, sys
 
 IDS = {'0': (0, 0), '1': (159, 9), '2': (55, 0), '3': (44, 8)}  # air, cyan terracotta, dust, top stone slab
-FIXED = {(0, 0, -2): (84, 0), (0, 1, -1): (69, 13), (1, 0, 1): (1, 0)}  # jukebox, lever, switch block
+FIXED = {(0, 0, -2): (84, 0), (0, 1, -1): (69, 13), (1, 0, 1): (5, 0)}  # jukebox, lever, switch block
 
 
 def tag(kind, name, data):

@@ -21,7 +21,7 @@ Positions for `schematics/size_9/type5.schematic` pasted at `1997 55 1996`. For 
 
 ## Load
 
-1. The switch block must be in place. The schematic includes the first one, made of stone. By hand it takes 7 seconds, so you can swap it for planks.
+1. The switch block must be in place. The schematic includes the first one.
 2. Place block 1.
 3. Place the lever on the side of block 1 and **turn it on**.
 4. **Only then** place the comparator on top while looking south.
