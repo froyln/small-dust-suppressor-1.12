@@ -55,6 +55,16 @@ The same at 9 x 9 x 17, with less reserve. The script picks it when you add `pai
 | [size_pair9/type7.schematic](size_pair9/type7.schematic) | 366 | 242 | 186 |
 | [size_pair9/type8.schematic](size_pair9/type8.schematic) | 394 | 258 | 205 |
 
+## Large: any position, 43 x 3 x 81
+
+Needs no script, no Java settings and no restarts, but you load it by hand before every shot. See [the guide](../docs/large-machine.md).
+
+![The large machine](../images/large_overview.png)
+
+| File | Dust | Powered rails | Trapdoors | Snow layers | Torches | Cyan terracotta |
+|---|---|---|---|---|---|---|
+| [large/any_position.schematic](large/any_position.schematic) | 600 | 200 | 102 | 816 | 100 | 911 |
+
 ## Replaced: 19 x 19 x 19
 
 Made for normal Java settings, but it misses every shot in some server starts. Use the one above.
