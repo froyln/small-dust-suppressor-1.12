@@ -54,6 +54,8 @@ The `java` suppressor only works when the **server** starts with these two, and 
 | Java argument | `-Xss320k` |
 | Environment variable (Linux) | `GLIBC_TUNABLES=glibc.pthread.stack_cache_size=0` |
 
+**Place the lever and turn it ON before you place the comparator.** The other order can crash the server, see [the guide](../docs/make-a-cce-shulker.md#load).
+
 In singleplayer they go in the settings of your instance. The mod only shows them, it cannot change them. They were only tested on Linux. [How to set them](../docs/setup.md).
 
 ## Build it yourself

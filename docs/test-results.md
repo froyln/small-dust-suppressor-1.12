@@ -23,6 +23,8 @@ The failure was type 3 at `1208 155 10062`, in the first recipe after a fresh st
 | 0, 1, 2, 4, 5, 6, 7 | 42 of 42, 6 each | 0 |
 | 3 | 6 of 6 | 1, fixed by loading again |
 
+The switch block in these files was stone. The current files have planks, and made the CCE shulker in 16 of 16 starts, one at each position, without a miss.
+
 **The order of loading matters.** These 48 used the lever before the comparator. With the old order, comparator first, 34 of 35 worked and the server crashed once, with type 3, while the parts were placed again after the disc shot. That run stopped there, so it covers types 4 to 7 at one position only. The two orders in the simulator, with 25 rounds of loading, shooting and the disc for each type:
 
 | Order | Most nested updates in the server tick | Crashes |
@@ -140,7 +142,7 @@ Both failures were type 3 at `-29017 224 4628`. In the one that was logged, it w
 
 ## The Litematica mod
 
-Versions 1.1.0 and 1.2.0 in real 1.12.2 games, one for each loader, with only Litematica and what it needs. Singleplayer, in the End.
+Versions 1.1.0, 1.2.0 and 1.2.1 in real 1.12.2 games, one for each loader, with only Litematica and what it needs. Singleplayer, in the End.
 
 | Test | LiteLoader | Forge | Ornithe |
 |---|---|---|---|
@@ -148,6 +150,7 @@ Versions 1.1.0 and 1.2.0 in real 1.12.2 games, one for each loader, with only Li
 | Coordinates, both sizes, and `~ ~2 ~-13.5` | same as the script | same | same |
 | 1.2.0: `java`, the 9 x 9 x 9 one, with and without coordinates | same as the script | same | same |
 | 1.2.0: colors stay on wrapped lines, and the `java` message fits in the closed chat | yes | yes | yes |
+| 1.2.1: the same commands, with the new loading order in the `java` message | same as the script | same | same |
 | Over a machine already built at `2000 60 2000` | lines up | lines up | lines up |
 | Missing number, wrong number, wrong size, impossible height | error and how to use it | same | same |
 | Same command two times | one placement | one | one |
@@ -155,7 +158,7 @@ Versions 1.1.0 and 1.2.0 in real 1.12.2 games, one for each loader, with only Li
 
 `mod/check_spots.py` compares the shared code with `tools/find_spot.py` at 352 positions for the three sizes: all the same.
 
-Litematica for Forge cannot place `.schematic` files, so the mod lets it convert them. The six converted files of these tests were compared with the originals: every block is equal.
+Litematica for Forge cannot place `.schematic` files, so the mod lets it convert them. The converted files of these tests were compared with the originals: every block is equal.
 
 These tests check the command and the placement. The suppressors themselves have their own tests above.
 
