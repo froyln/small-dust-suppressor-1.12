@@ -1,0 +1,81 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public' }
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle.liteloader'
+
+group = 'dev.froyln.smallsuppressor'
+version = '1.0.0'
+sourceCompatibility = targetCompatibility = 1.8
+compileJava.options.encoding = 'UTF-8'
+
+minecraft {
+    version = '1.12.2'
+    mappings = 'stable_39'
+    makeObfSourceJar = false
+    replaceIn 'LiteModSmallSuppressor.java'
+    replace '@VERSION@', project.version
+}
+
+repositories {
+    maven { url 'https://masa.dy.fi/maven' }
+    mavenCentral()
+}
+
+configurations { specialSource }
+
+dependencies {
+    deobfCompile 'fi.dy.masa.malilib:malilib-liteloader-1.12.2:0.53.0:deobf'
+    specialSource 'net.md-5:SpecialSource:1.8.3:shaded'
+}
+
+// Litematica is not in a Maven repository and uses Minecraft's obfuscated names, so give it readable ones first.
+def litematica = file('libs/litematica-liteloader-1.12.2-0.31.4.litemod')
+def readable = file("$buildDir/remapped/litematica.jar")
+
+task remapLitematica(type: JavaExec, dependsOn: genSrgs) {
+    inputs.file litematica
+    outputs.file readable
+    doFirst { readable.parentFile.mkdirs() }
+    classpath = configurations.specialSource
+    main = 'net.md_5.specialsource.SpecialSource'
+    args = ['-i', litematica, '-o', readable, '-m',
+            new File(gradle.gradleUserHomeDir, 'caches/minecraft/de/oceanlabs/mcp/mcp_stable/39/1.12.2/srgs/notch-mcp.srg'),
+            '--kill-lvt', '--kill-generics', '--kill-source']
+}
+
+compileJava.dependsOn remapLitematica
+afterEvaluate {
+    sourceSets.main.compileClasspath = sourceSets.main.compileClasspath.filter { !it.name.endsWith('.litemod') } + files(readable)
+}
+
+// The schematics are the ones of the repository
+processResources {
+    from('../schematics') {
+        include 'size_pair/*.schematic', 'size_pair9/*.schematic'
+        into 'schematics'
+    }
+}
+
+litemod {
+    json {
+        name = 'smallsuppressor'
+        displayName = 'Small Suppressor'
+        mcversion = '1.12.2'
+        version = project.version
+        author = 'froyln'
+        dependsOn = ['malilib', 'litematica']
+    }
+}
+
+jar {
+    baseName = 'small-suppressor-liteloader-1.12.2'
+    classifier = ''
+    from litemod.outputs
+}
