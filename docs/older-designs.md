@@ -16,7 +16,7 @@ These work differently from the current machine and need manual re-arming. They 
 
 ## Notes
 
-- **Snow cascade.** Opening a trapdoor by hand sends no block updates, so snow and a torch on it stay floating. When one pops, the next one follows.
+- **Snow cascade.** Replaced by the folded [large machine](large-machine.md). It is so long that loading the far end unloads the jukebox, and then you get a normal shulker. Opening a trapdoor by hand sends no block updates, so snow and a torch on it stay floating. When one pops, the next one follows.
 - **Flat dust.** A shape of 73 dust reaches a depth of about 587. Modules are chained with rails, snow and torches.
 - **End crystal tower.** Placing the 4th crystal rebuilds the exit portal and clears a column above it without block updates, which leaves dust budded and comparators floating. It is only for portal blocks at Y 60.
 - **Compact.** Paste corner `8 54 -8`, or `1994 60 2172`. The order matters when re-arming: close trapdoors, snow and torches, redstone block, comparator, and open the trapdoors **last**. Opening them earlier failed 18 of 18 simulated tries.

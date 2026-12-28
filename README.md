@@ -16,6 +16,8 @@ A small **Minecraft 1.12.2** update suppressor made of redstone dust that **rese
 
 **Survival, or a normal server?** Use the [two-comparator machine](docs/normal-parameters.md). It needs no Java settings and no game rules, and has a corridor to walk in.
 
+**Exact coordinates, or no server restarts?** Use the [large machine](docs/large-machine.md). One schematic works at any position, without the script, but it is 43 x 3 x 81 and you load it by hand.
+
 **Already have one CCE shulker?** You never need a machine again: [copy it](docs/copy-a-cce-shulker.md) with one comparator and one jukebox, for free.
 
 ## Quick start
@@ -38,6 +40,7 @@ Try it in a copy of your world first.
 
 - [Setup](docs/setup.md): the Java settings and why they are needed
 - [Make one on a normal server](docs/normal-parameters.md): bigger, but nothing to change, and made for survival
+- [The large machine](docs/large-machine.md): any coordinates, no script and no restarts, but more work
 - [Copy a CCE shulker](docs/copy-a-cce-shulker.md): one comparator, no machine
 - [Make a CCE shulker](docs/make-a-cce-shulker.md): step by step, with a picture
 - [How it works](docs/how-it-works.md): update suppression, the dust net and the self reset

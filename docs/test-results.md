@@ -1,6 +1,6 @@
 # Test results
 
-"Simulated" means the decompiled 1.12 block code running in a test program with a 320 KB stack. "Real game" means Minecraft 1.12.2.
+"Simulated" means the decompiled 1.12 block code running in a test program with a 320 KB stack, unless a table says otherwise. "Real game" means Minecraft 1.12.2.
 
 ## 9 x 9 x 9 versions
 
@@ -68,6 +68,25 @@ In singleplayer with mods, a machine that was already loaded made the CCE shulke
 | Full recipe at 6 random positions | 6 of 6 |
 | Full recipe on vanilla code | 1 of 1 |
 | Copying three times in a row, vanilla and Carpet code | 6 of 6 |
+
+## Large machine, any position
+
+The folded 100-stage machine, with the default 1 MB stack and no game rules. Each recipe is 4 shots.
+
+| Test | CCE shulker |
+|---|---|
+| Simulated, 60 random positions, a new Java start each, Y 5 to 240 | 60 of 60 |
+| Simulated, 12 recipes in one Java session, 3 positions | 36 of 36 |
+| Carpet 1.12.2 server, 3 far positions in the End, first recipe after a start | 6 of 6 |
+| Same server, more recipes in the same session, without a restart | 5 of 5 |
+
+On the server a script joins as a player in survival. It opens all 102 trapdoors and breaks the blocks at empty-hand speed, with the same packets as a real client. Commands put back the snow and torches. See `tools/cascade_test.py`.
+
+A first version of this test cleared the machine with `fill` while it was loaded. That overflowed inside the command and left dead dust behind, so 3 of 4 second recipes missed. Those are not in the table.
+
+The straight version in `schematics/older` missed 1 of 120 simulated recipes. On the server all 4 shots worked at three positions, but the shulker was a normal one, because walking to the far end unloaded the jukebox.
+
+Not tested: hand-placed snow and torches, other rotations, the Overworld and the Nether, and a real client.
 
 ## 19 x 19 x 19 version, normal Java settings
 
