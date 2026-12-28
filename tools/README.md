@@ -11,6 +11,8 @@
 | `search/measure_classes.cpp` | Measures a net in all 1,024 position classes |
 | `search/prune_net.cpp` | Removes blocks and dust that a net does not need |
 | `server_test.py` | Repeats the two-comparator recipe on a copy of a real server, with real restarts |
+| `server_test_9.py` | Runs the whole 9 x 9 x 9 recipe on a copy of a real server that starts with the two Java settings |
+| `harness/LO.java` | Measures how deep the dust goes in the server tick while loading again, for both orders |
 | `video/` | Makes [the video](../video/how-it-works.mp4) |
 | `harness/` | Runs the full CCE recipe on the real 1.12.2 block code |
 

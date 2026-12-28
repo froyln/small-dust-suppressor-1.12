@@ -8,9 +8,11 @@ A small client joins as a player and sends the same packets as a hand: the jukeb
 """
 import gzip, hashlib, os, re, shutil, socket, struct, subprocess, sys, threading, time, uuid, zlib
 
-PORT, NAME, J = 25599, 'CCETest', (2000, 60, 1998)
+PORT, NAME, J = int(os.environ.get('PORT', 25599)), 'CCETest', (2000, 60, 1998)
 O = [0, 0, 0]  # how far the machine is from 2000 60 2000
 JAVA = '/usr/lib/jvm/java-8-openjdk/bin/java'
+ARGS = []  # more Java arguments
+STAND = (2002.5, 60, 1998.5)
 
 
 def vi(n):
@@ -88,16 +90,16 @@ class Bot:
     slot = lambda s, n: s.send(0x1A, struct.pack('>h', n))
     use = lambda s, b, face: s.send(0x1F, pos(*at(b)) + vi(face) + vi(0) + struct.pack('>3f', .5, .5, .5))
 
-    def dig(s, b, face=5):  # empty hand, hardness 2: 60 ticks
+    def dig(s, b, face=5, swings=16):  # empty hand, hardness 2: 60 ticks
         s.send(0x14, vi(0) + pos(*at(b)) + bytes([face]))
-        for _ in range(16): s.send(0x1D, vi(0)); time.sleep(.2)
+        for _ in range(swings): s.send(0x1D, vi(0)); time.sleep(.2)
         s.send(0x14, vi(2) + pos(*at(b)) + bytes([face]))
 
 
 class Server:
     def __init__(s, d):
         s.log = open(d + '/out.log', 'w+', errors='replace')
-        s.pr = subprocess.Popen([JAVA, '-Xmx1500m', '-cp', 'Kisde-Carpet.jar:lib/worldedit/*', 'net.minecraft.server.MinecraftServer', 'nogui'],
+        s.pr = subprocess.Popen([JAVA, *ARGS, '-Xmx1500m', '-cp', 'Kisde-Carpet.jar:lib/worldedit/*', 'net.minecraft.server.MinecraftServer', 'nogui'],
                                 cwd=d, stdin=subprocess.PIPE, stdout=s.log, stderr=subprocess.STDOUT, text=True)
         s.path = d + '/out.log'; s.wait(r'Done \(', 60)
 
@@ -128,7 +130,7 @@ class Server:
 
 def player():
     t = lambda k, n, v: bytes([k]) + struct.pack('>H', len(n)) + n.encode() + v
-    d = t(10, '', t(9, 'Pos', b'\6' + struct.pack('>i3d', 3, *at((2002.5, 60, 1998.5)))) + t(3, 'Dimension', struct.pack('>i', 1))
+    d = t(10, '', t(9, 'Pos', b'\6' + struct.pack('>i3d', 3, *at(STAND))) + t(3, 'Dimension', struct.pack('>i', 1))
           + t(3, 'playerGameType', struct.pack('>i', 0)) + t(1, 'OnGround', b'\1') + t(5, 'Health', struct.pack('>f', 20)) + b'\0')
     return gzip.compress(d)
 
@@ -165,13 +167,17 @@ def recipe(v, b):
     return f'disc {disc} jukebox {juke} gone {gone} box {box} ' + ('CCE' if m and 'minecraft:jukebox' in m[0] and box else 'normal ' + (m[0][:90] if m else '?'))
 
 
-def main():
-    src, d, runs = sys.argv[1], os.path.abspath(sys.argv[2]), int(sys.argv[3]); names = dict(a.split('=', 1) for a in sys.argv[4:])
-    move = lambda w: O.__setitem__(slice(3), map(int, w.split('@')[1].split(',')) if '@' in w else (0, 0, 0))
+def setup(src, d):
     os.makedirs(d, exist_ok=True)
     for f in ('Kisde-Carpet.jar', 'eula.txt'): shutil.copy(f'{src}/{f}', d)
     shutil.copytree(src + '/lib', d + '/lib', dirs_exist_ok=True); shutil.copy(src + '/world/carpet.conf', d)
-    open(d + '/server.properties', 'w').write(f'server-ip=127.0.0.1\nserver-port={PORT}\nonline-mode=false\nview-distance=6\nspawn-protection=0\ngamemode=0\n')
+    open(d + '/server.properties', 'w').write(f'server-ip=127.0.0.1\nserver-port={PORT}\nonline-mode=false\nview-distance=6\nspawn-protection=0\ngamemode=0\nallow-flight=true\n')
+
+
+def main():
+    src, d, runs = sys.argv[1], os.path.abspath(sys.argv[2]), int(sys.argv[3]); names = dict(a.split('=', 1) for a in sys.argv[4:])
+    move = lambda w: O.__setitem__(slice(3), map(int, w.split('@')[1].split(',')) if '@' in w else (0, 0, 0))
+    setup(src, d)
     for n, w in names.items():
         shutil.rmtree(f'{d}/float_{n}', ignore_errors=True)  # never test an older machine by accident
         move(w); world(d, w.split('@')[0])

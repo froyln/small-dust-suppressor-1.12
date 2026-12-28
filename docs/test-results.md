@@ -12,9 +12,25 @@
 | Same server without the settings | 0 of 1, the second shot missed |
 | Simulated, 32 random positions, all eight types | 95 of 96 |
 
-Type 4 is the weakest of the eight. The real game tests were in the End, singleplayer, creative, with the Java settings from [setup](setup.md), in one game start.
+Type 4 is the weakest of the eight. The first two real game tests were in the End, singleplayer, creative, with the Java settings from [setup](setup.md), in one game start.
 
 The failure was type 3 at `1208 155 10062`, in the first recipe after a fresh start: the disc shot did not overflow. Java needs more depth on some starts, and this size has less reserve. In that case, take the disc out and try again.
+
+**All eight schematics on a dedicated server.** A private copy of a Carpet 1.12.2 server, started with the two settings. Each schematic was built from its file at two random far positions, between 3,000 and 20,000 blocks from the centre, with three fresh server starts per position. A script plays the whole recipe in one session at empty-hand speed, see `tools/server_test_9.py`.
+
+| Type | CCE shulker | Shots that missed |
+|---|---|---|
+| 0, 1, 2, 4, 5, 6, 7 | 42 of 42, 6 each | 0 |
+| 3 | 6 of 6 | 1, fixed by loading again |
+
+**The order of loading matters.** These 48 used the lever before the comparator. With the old order, comparator first, 34 of 35 worked and the server crashed once, with type 3, while the parts were placed again after the disc shot. That run stopped there, so it covers types 4 to 7 at one position only. The two orders in the simulator, with 25 rounds of loading, shooting and the disc for each type:
+
+| Order | Most nested updates in the server tick | Crashes |
+|---|---|---|
+| Comparator, then lever | 483 | 4 of 200 rounds, types 3, 4, 5 and 6 |
+| Lever on, then comparator | 2 | 0 of 200 rounds |
+
+On the server, 63 more rounds with each order had no crash and no miss, so the crash is rare.
 
 An earlier type 5 net also worked 1 of 1 in the real game and 72 of 72 simulated.
 
@@ -116,7 +132,7 @@ Both failures were type 3 at `-29017 224 4628`. In the one that was logged, it w
 
 ## Not tested
 
-- Size 9 types 0, 1, 2, 3, 6 and 7, and size 13 types 0, 2, 3, 4, 6 and 7, in the real game
+- Size 13 types 0, 2, 3, 4, 6 and 7, in the real game
 - The Overworld and the Nether in the real game
 - The current versions in a modded game
 - The two-comparator machine on other servers, with other mods, or with more than one player online

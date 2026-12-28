@@ -21,11 +21,15 @@ Positions for `schematics/size_9/type5.schematic` pasted at `1997 55 1996`. For 
 
 ## Load
 
-1. The switch block must be in place. The schematic includes the first one.
+1. The switch block must be in place. The schematic includes the first one, made of stone. By hand it takes 7 seconds, so you can swap it for planks.
 2. Place block 1.
-3. Place the comparator on top while looking south.
-4. Place the lever on the side of block 1 and turn it on.
+3. Place the lever on the side of block 1 and **turn it on**.
+4. **Only then** place the comparator on top while looking south.
 5. Wait until the comparator is lit.
+
+> **Warning:** always the lever before the comparator. After a shot, the dust is left half charged. With the lever first, it settles during your click, where an overflow is harmless. With the comparator first, it can settle in the server's own tick, and **that crashed the server** in 1 of 35 tests. An error in the log while you place the switch block or the lever is normal.
+
+Stand on a block while you break things, do not jump or fly. In the air you dig five times slower, and a break that the server finishes late can also crash it.
 
 ## Fire
 

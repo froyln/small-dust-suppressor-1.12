@@ -275,3 +275,13 @@ The two-comparator machine had one schematic, for one strip in 16, so the closes
 **What the server test taught.** The first type 0 had a north side with a depth of 1,323 for the block shot, and its comparator fell without an overflow in both strips. A north side with 1,371 worked. Dust calls also matter for that shot: type 0 needed 8,127 to reach a depth of 1,000. The search had only counted them for the disc shot. With `BOTHT=1` it counts both, and the new north sides reach 1,550 to 1,820.
 
 The small type 4 failed in the same way with a south side of 1,253. Four more search rounds at the same value of the lowest bits did not improve it. A fresh search at 11 other values did in one round, and the final one has 1,662. So when a type gets stuck, change the column first.
+
+## 20. A crash while loading the 9 x 9 x 9 machine
+
+A server test of all eight 9 x 9 x 9 schematics crashed once in 35 starts. The disc shot stops in the middle of the dust, so some of it stays charged. Putting the switch block back then often overflows again, which is harmless in a click but leaves the rest unsettled. When the comparator is placed next, it lights up two ticks later in the server's own tick, and its update can set off what is left. An overflow there reaches `MinecraftServer.run`.
+
+With the lever first, the dust settles during the clicks on block 1 and the lever. The comparator's tick then found only 2 nested updates in 200 of 200 simulated rounds, against up to 483 with the old order. `tools/harness/LO.java` measures it.
+
+Two other crashes came from the test itself: the player floated in the corridor, where digging is five times slower, so the server finished the jukebox late. This is the known crash of a break that ends in the server tick.
+
+The two-comparator machine still uses the comparator first. It is loaded from settled dust the first time. Loading it again after a miss was not checked for this.
