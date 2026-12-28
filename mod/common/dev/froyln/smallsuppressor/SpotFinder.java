@@ -265,7 +265,8 @@ public enum SpotFinder
                 line("You add on each side", add), fixed);
         }
 
-        return paint(title, shulker, line("Comparator", south), line("You add", add), fixed,
+        return paint(title, shulker, line("Comparator", south),
+            line("You add in this order", WARNING + "1 wooden plank, 2 lever on its east side, turned ON, 3 comparator on top"), fixed,
             TITLE + "The server (or your instance) must start with:",
             line("Java argument", TYPE_THIS + "-Xss320k"),
             line("Linux variable", TYPE_THIS + "GLIBC_TUNABLES=glibc.pthread.stack_cache_size=0"));
