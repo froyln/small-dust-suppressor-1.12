@@ -6,47 +6,81 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
- * The same calculation as tools/find_spot.py, for the two-comparator machines, and everything else that
- * the LiteLoader, Forge and Ornithe versions share. No Minecraft classes here, because their names differ.
+ * The same calculation as tools/find_spot.py, for the suppressors that the command offers, and everything else
+ * that the LiteLoader, Forge and Ornithe versions share. No Minecraft classes here, because their names differ.
  * mod/check_spots.py checks that the mod and the script give the same answers.
  */
 public enum SpotFinder
 {
-    BIG("11x11x21", "size_pair", -4, -6, -12, 11, 11, 21, new int[] {4, 12, 12, 20, 20, 28, 28, 4}),
-    SMALL("9x9x17", "size_pair9", -3, -5, -10, 9, 9, 17, new int[] {4, 15, 4, 31, 12, 23, 20, 15, 20, 31, 28, 7});
+    BIG("11x11x21", "11x11x21", "size_pair", -4, -6, -12, 11, 11, 21, Good.PAIR),
+    SMALL("9x9x17", "9x9x17", "size_pair9", -3, -5, -10, 9, 9, 17, Good.PAIR9),
+    /** The smallest one. It has one comparator and only works with two Java settings on the server. */
+    JAVA("java", "9x9x9", "size_9", -3, -5, -4, 9, 9, 9, Good.SIZE9);
 
-    /** For every schematic type, pairs of (5 bits above bit 16, lowest 5 bits) where it works. Type 4 depends on the size. */
-    private static final int[][] GOOD = {
-        {0, 3, 8, 11, 16, 19, 24, 27},
-        {1, 4, 9, 12, 17, 20, 25, 28},
-        {2, 3, 10, 11, 18, 19, 26, 27},
-        {3, 4, 11, 12, 19, 20, 27, 28},
-        null,
-        {13, 20, 29, 4},
-        {6, 12, 14, 20, 22, 28, 30, 4},
-        {7, 14, 7, 30, 15, 22, 23, 14, 23, 30, 31, 6},
-        {5, 4, 13, 12, 21, 20, 29, 28}
-    };
+    /** For every schematic type, pairs of (5 bits above bit 16, lowest 5 bits) where it works. */
+    private static class Good
+    {
+        static final int[][] PAIR = {
+            {0, 3, 8, 11, 16, 19, 24, 27},
+            {1, 4, 9, 12, 17, 20, 25, 28},
+            {2, 3, 10, 11, 18, 19, 26, 27},
+            {3, 4, 11, 12, 19, 20, 27, 28},
+            {4, 12, 12, 20, 20, 28, 28, 4},
+            {13, 20, 29, 4},
+            {6, 12, 14, 20, 22, 28, 30, 4},
+            {7, 14, 7, 30, 15, 22, 23, 14, 23, 30, 31, 6},
+            {5, 4, 13, 12, 21, 20, 29, 28}
+        };
+        static final int[][] PAIR9 = PAIR.clone();
+        static final int[][] SIZE9 = {
+            {0, 30, 8, 6, 8, 22, 16, 14, 24, 6, 24, 22},
+            {1, 2, 9, 10, 17, 18, 25, 26},
+            {2, 23, 10, 15, 18, 7, 26, 31},
+            {3, 27, 11, 19, 19, 11, 27, 3},
+            {4, 31, 12, 7, 12, 23, 20, 15, 28, 7, 28, 23},
+            {5, 28, 13, 20, 21, 12, 29, 4},
+            {6, 23, 14, 15, 22, 7, 30, 31},
+            {7, 27, 7, 28, 15, 4, 15, 19, 15, 20, 23, 11, 23, 12, 31, 3, 31, 4, 31, 20}
+        };
+
+        static
+        {
+            PAIR9[4] = new int[] {4, 15, 4, 31, 12, 23, 20, 15, 20, 31, 28, 7};
+        }
+    }
+
     private static final int REACH = 24;
 
     public static final String COMMAND = "small-suppressor";
-    public static final String USAGE = "/" + COMMAND + " [<x> <y> <z>] [" + BIG.label + "|" + SMALL.label + "]";
     public static final String WRONG = "Wrong command.";
     public static final String NO_PLACE = "No place found. Keep Y between 8 and 240.";
     public static final String NOT_SAVED = "Could not save the schematic: ";
     public static final String NOT_LOADED = "Litematica could not load the schematic.";
 
-    public final String label, folder;
+    // Colors of the chat
+    private static final Pattern CODES = Pattern.compile("(\u00a7.)+");
+    private static final String TITLE = "\u00a76\u00a7l", TEXT = "\u00a77", POSITION = "\u00a7b", SHULKER = "\u00a7d",
+            TYPE_THIS = "\u00a7a", WARNING = "\u00a7e", BULLET = "\u00a78 \u00bb ";
+
+    public static final String USAGE = TYPE_THIS + "/" + COMMAND + " " + WARNING + "[" + BIG.word + "|" + SMALL.word + "|" + JAVA.word + "] "
+            + POSITION + "[<x> <y> <z>]";
+
+    /** What the player types to choose this suppressor. */
+    private final String word;
+    private final String size, folder;
     /** Lowest corner of the schematic, counted from the south comparator. */
     public final int cornerX, cornerY, cornerZ;
     private final int sizeX, sizeY, sizeZ;
-    private final int[] type4;
+    private final int[][] good;
 
-    SpotFinder(String label, String folder, int cornerX, int cornerY, int cornerZ, int sizeX, int sizeY, int sizeZ, int[] type4)
+    SpotFinder(String word, String size, String folder, int cornerX, int cornerY, int cornerZ, int sizeX, int sizeY, int sizeZ, int[][] good)
     {
-        this.label = label;
+        this.word = word;
+        this.size = size;
         this.folder = folder;
         this.cornerX = cornerX;
         this.cornerY = cornerY;
@@ -54,7 +88,7 @@ public enum SpotFinder
         this.sizeX = sizeX;
         this.sizeY = sizeY;
         this.sizeZ = sizeZ;
-        this.type4 = type4;
+        this.good = good;
     }
 
     /** The number Minecraft makes from a position. It decides the order in which redstone dust updates. */
@@ -73,13 +107,13 @@ public enum SpotFinder
 
         int low = number(x, y, z) & 31;
 
-        for (int type = 0; type < GOOD.length; ++type)
+        for (int type = 0; type < this.good.length; ++type)
         {
-            int[] good = type == 4 ? this.type4 : GOOD[type];
+            int[] pairs = this.good[type];
 
-            for (int i = 0; i < good.length; i += 2)
+            for (int i = 0; i < pairs.length; i += 2)
             {
-                if (good[i] == (first & 31) && good[i + 1] == low) return type;
+                if (pairs[i] == (first & 31) && pairs[i + 1] == low) return type;
             }
         }
 
@@ -120,14 +154,25 @@ public enum SpotFinder
         return best;
     }
 
-    /** The size for the words after the command, or null when they are wrong. The coordinates and the size are optional. */
+    /**
+     * The suppressor for the words after the command, or null when they are wrong.
+     * Its name and the coordinates are optional, and the name can be before or after the coordinates.
+     */
     public static SpotFinder fromArguments(String[] args)
     {
-        if (args.length == 0 || args.length == 3) return BIG;
+        if (args.length == 0) return BIG;
+        if (args.length == 3) return named(args[0]) == null && named(args[2]) == null ? BIG : null; // a name leaves too few numbers
+        if (args.length != 1 && args.length != 4) return null;
 
-        for (SpotFinder size : values())
+        SpotFinder first = named(args[0]);
+        return first != null ? first : named(args[args.length - 1]);
+    }
+
+    private static SpotFinder named(String word)
+    {
+        for (SpotFinder suppressor : values())
         {
-            if ((args.length == 1 || args.length == 4) && size.label.equalsIgnoreCase(args[args.length - 1])) return size;
+            if (suppressor.word.equalsIgnoreCase(word) || suppressor.size.equalsIgnoreCase(word)) return suppressor;
         }
 
         return null;
@@ -139,7 +184,8 @@ public enum SpotFinder
      */
     public static String[] coordinates(String[] args, double... player)
     {
-        String[] words = args.length < 3 ? new String[] {"~", "~", "~"} : args.clone();
+        String[] words = new String[] {"~", "~", "~"};
+        if (args.length >= 3) System.arraycopy(args, args.length == 4 && named(args[0]) != null ? 1 : 0, words, 0, 3);
 
         for (int i = 0; i < 3; ++i)
         {
@@ -162,12 +208,18 @@ public enum SpotFinder
     /** The chat lines after an error: how to use the command. */
     public static String[] help()
     {
-        return new String[] {
-            "\u00a7eHow to use it: " + USAGE,
-            "/" + COMMAND + "  - the CCE shulker goes where you stand",
-            "/" + COMMAND + " 5000 70 5000  - the CCE shulker goes near these coordinates",
-            "/" + COMMAND + " 5000 70 5000 " + SMALL.label + "  - the same with the smaller suppressor"
-        };
+        return paint(
+            TITLE + "How to use it: " + USAGE,
+            example("", "where you stand"),
+            example(" 5000 70 5000", "near these coordinates"),
+            example(" " + SMALL.word + " 5000 70 5000", "smaller, less reserve"),
+            example(" " + JAVA.word + " 5000 70 5000", "smallest, needs Java arguments")
+        );
+    }
+
+    private static String example(String words, String meaning)
+    {
+        return BULLET + TYPE_THIS + "/" + COMMAND + words + TEXT + "  " + meaning;
     }
 
     /** The same as find(), but for the place where the CCE shulker goes. That is the jukebox, between the comparators. */
@@ -179,7 +231,7 @@ public enum SpotFinder
     /** Copies the schematic out of the mod, because Litematica loads files and saves their path with the placement. */
     public Path save(Path schematics, int type) throws IOException
     {
-        Path file = schematics.resolve(COMMAND).resolve(this.label).resolve("type" + type + ".schematic");
+        Path file = schematics.resolve(COMMAND).resolve(this.size).resolve("type" + type + ".schematic");
         Files.createDirectories(file.getParent());
 
         try (InputStream in = SpotFinder.class.getResourceAsStream("/schematics/" + this.folder + "/type" + type + ".schematic"))
@@ -194,20 +246,55 @@ public enum SpotFinder
     /** The name of the placement for a spot from find(). */
     public String nameOf(int[] spot)
     {
-        return "Suppressor " + this.label + " at " + text(spot, 0, 0, 0);
+        return "Suppressor " + this.size + " at " + text(spot, 0, 0, 0);
     }
 
-    /** The chat lines for a spot from find(). */
+    /** The chat lines for a spot from find(). At most 10 with the wrapped ones, because the closed chat shows no more. */
     public String[] report(int[] spot)
     {
-        return new String[] {
-            "\u00a7aSuppressor " + this.label + " (type " + spot[0] + ") is in Litematica.",
-            "South comparator: " + text(spot, 0, 0, 0) + ", north comparator: " + text(spot, 0, 0, -4),
-            "Jukebox, where the CCE shulker goes: " + text(spot, 0, 0, -2),
-            "Lowest corner: " + text(spot, this.cornerX, this.cornerY, this.cornerZ),
-            "Missing on each side: a wooden plank under the comparator, the comparator, and a lever on the plank's east side.",
-            "\u00a7eDo not move, rotate or mirror it. It only works in this exact place."
-        };
+        String title = TITLE + "Suppressor " + this.size + TYPE_THIS + " is in Litematica " + TEXT + "(type " + spot[0] + ")";
+        String shulker = line("CCE shulker and jukebox", SHULKER + text(spot, 0, 0, -2));
+        String south = POSITION + text(spot, 0, 0, 0);
+        String add = WARNING + "a wooden plank, the comparator on it, and a lever on the plank's east side";
+        String fixed = "\u00a7cDo not move, rotate or mirror it.";
+
+        if (this != JAVA)
+        {
+            return paint(title, shulker,
+                line("Comparators", south + TEXT + " (south) and " + POSITION + text(spot, 0, 0, -4) + TEXT + " (north)"),
+                line("You add on each side", add), fixed);
+        }
+
+        return paint(title, shulker, line("Comparator", south), line("You add", add), fixed,
+            TITLE + "The server (or your instance) must start with:",
+            line("Java argument", TYPE_THIS + "-Xss320k"),
+            line("Linux variable", TYPE_THIS + "GLIBC_TUNABLES=glibc.pthread.stack_cache_size=0"));
+    }
+
+    /** Repeats the color before every word, because the chat forgets it when it wraps a line. */
+    private static String[] paint(String... lines)
+    {
+        for (int i = 0; i < lines.length; ++i)
+        {
+            StringBuilder painted = new StringBuilder();
+            String color = "";
+
+            for (String word : lines[i].split("(?<= )"))
+            {
+                painted.append(color).append(word);
+                Matcher codes = CODES.matcher(word);
+                while (codes.find()) color = codes.group();
+            }
+
+            lines[i] = painted.toString();
+        }
+
+        return lines;
+    }
+
+    private static String line(String name, String value)
+    {
+        return BULLET + TEXT + name + ": " + value;
     }
 
     private static String text(int[] spot, int x, int y, int z)
@@ -215,7 +302,7 @@ public enum SpotFinder
         return (spot[1] + x) + " " + (spot[2] + y) + " " + (spot[3] + z);
     }
 
-    /** For check_spots.py: reads "x y z" lines and prints the answers of both sizes. */
+    /** For check_spots.py: reads "x y z" lines and prints the answers of every size. */
     public static void main(String[] args)
     {
         Scanner in = new Scanner(System.in);
