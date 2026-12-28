@@ -2,44 +2,49 @@
 
 A small **Minecraft 1.12.2** update suppressor made of redstone dust that **resets its own redstone**. It was made to create a CCE (ClassCastException) shulker box, without a huge rail suppressor.
 
-![The machine](images/self_reset_overview.png)
+![Both sizes](images/both_machines.png)
 
-| | |
-|---|---|
-| Size | 9 x 9 x 9 |
-| Position | any, within about 12 blocks, in any dimension |
-| Redstone dust | 224 to 253, depending on the version |
-| Blocks | 141 to 183 cyan terracotta, 99 to 136 stone slabs |
-| Snow, torches, pistons, rails | none |
-| Put back after each shot | 1 block, 1 comparator, 1 lever, 1 "switch" block |
-| Needs | two Java launch settings, see [setup](docs/setup.md) |
+| | [11 x 11 x 21](schematics/size_pair) | [9 x 9 x 17](schematics/size_pair9) |
+|---|---|---|
+| Position | near any coordinates, in any dimension | same |
+| Closest spot | 5 blocks away in the middle case, 15 at most | 4 in the middle case, 14 at most |
+| Redstone dust | 581 to 664 | 366 to 394 |
+| Reserve | more, **start with this one** | less |
+| Snow, torches, pistons, rails | none | none |
+| Java settings, game rules | none | none |
 
-**Survival, or a normal server?** Use the [two-comparator machine](docs/normal-parameters.md). It needs no Java settings and no game rules, and has a corridor to walk in.
-
-**Already have one CCE shulker?** You never need a machine again: [copy it](docs/copy-a-cce-shulker.md) with one comparator and one jukebox, for free.
+**The dust net recharges by itself.** For each side you put back a block, a comparator, a lever and a "switch" block.
 
 ## Quick start
 
-1. Set the two Java settings in [docs/setup.md](docs/setup.md). Without them this machine is too small to work.
-2. Choose where you want it and ask for the closest working spot, for example near `5000 70 5000`:
+1. Choose where you want it and ask for the closest spot, for example near `5000 70 5000`:
    ```bash
-   python3 tools/find_spot.py 5000 70 5000
+   python3 tools/find_spot.py 5000 70 5000 pair
    ```
-   Paste the schematic it names at the corner it gives, no rotation or mirror. See [docs/positions.md](docs/positions.md).
-   If it misses often, add `13` to the command for a 13 x 13 x 13 machine with more reserve.
-3. Restart the game.
-4. Follow [docs/make-a-cce-shulker.md](docs/make-a-cce-shulker.md).
+   Write `pair9` instead of `pair` for the smaller size.
+2. Paste the schematic it names at the lowest corner it prints. Do not rotate or mirror it.
+3. Follow [the guide](docs/normal-parameters.md). It needs 3 server restarts.
+
+**Why nine schematics?** Redstone dust updates in an order that depends on its coordinates, so one file cannot work everywhere. The nine together cover the whole world, and the script picks the right one. See [positions](docs/positions.md).
+
+**Already have one CCE shulker?** You never need a machine again: [copy it](docs/copy-a-cce-shulker.md) with one comparator and one jukebox, for free.
 
 Try it in a copy of your world first.
+
+## Even smaller, with Java settings
+
+![The 9 x 9 x 9 machine](images/self_reset_overview.png)
+
+The 9 x 9 x 9 machine also recharges by itself and works near any coordinates, but only with two [Java launch settings](docs/setup.md). Run the script without `pair` and follow [this guide](docs/make-a-cce-shulker.md). If it misses often, add `13` for the 13 x 13 x 13 one with more reserve.
 
 ## Documentation
 
 **[Watch the video](video/how-it-works.mp4)**: how the two-comparator machine works and the full recipe in game, 4 and a half minutes with captions
 
-- [Setup](docs/setup.md): the Java settings and why they are needed
-- [Make one on a normal server](docs/normal-parameters.md): bigger, but nothing to change, and made for survival
+- [Make a CCE shulker with the main machine](docs/normal-parameters.md): normal server, survival, nothing to change
 - [Copy a CCE shulker](docs/copy-a-cce-shulker.md): one comparator, no machine
-- [Make a CCE shulker](docs/make-a-cce-shulker.md): step by step, with a picture
+- [Make a CCE shulker with the 9 x 9 x 9 machine](docs/make-a-cce-shulker.md): step by step, with a picture
+- [Setup](docs/setup.md): the Java settings for the 9 x 9 x 9 machine and why they are needed
 - [How it works](docs/how-it-works.md): update suppression, the dust net and the self reset
 - [Why it works, in Minecraft's code](docs/minecraft-code.md): the same, step by step through the 1.12.2 code
 - [Schematics](schematics/README.md): every file, with its blocks
