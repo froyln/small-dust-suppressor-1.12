@@ -9,7 +9,7 @@ n = int(sys.argv[1]) if len(sys.argv) > 1 else 500
 far = lambda: random.randint(-10**random.randint(1, 7), 10**random.randint(1, 7))
 spots = [(2000, 60, 2000), (5000, 70, 5000)] + [(far(), random.randint(0, 256), far()) for _ in range(n)]
 with tempfile.TemporaryDirectory() as out:
-    subprocess.run(['javac', '-d', out, here / 'src/main/java/dev/froyln/smallsuppressor/SpotFinder.java'], check=True)
+    subprocess.run(['javac', '-d', out, here / 'common/dev/froyln/smallsuppressor/SpotFinder.java'], check=True)
     java = subprocess.run(['java', '-cp', out, 'dev.froyln.smallsuppressor.SpotFinder'], check=True, text=True,
                           input='\n'.join('%d %d %d' % s for s in spots), stdout=subprocess.PIPE).stdout.split('\n')
 wanted = [find_spot.find(*s, size) for s in spots for size in ('pair', 'pair9')]

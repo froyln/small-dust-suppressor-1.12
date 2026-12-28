@@ -1,0 +1,53 @@
+plugins {
+    id 'fabric-loom' version '1.18-SNAPSHOT'
+    id 'ploceus' version '1.18-SNAPSHOT'
+}
+
+base.archivesName = 'small-suppressor-ornithe-1.12.2'
+group = 'dev.froyln.smallsuppressor'
+version = '1.1.0'
+
+repositories {
+    // Litematica and MaLiLib are only on masa's site, not in a Maven repository
+    exclusiveContent {
+        forRepository {
+            ivy {
+                url = 'https://masa.dy.fi/mcmods'
+                patternLayout { artifact '[module]/[module]-[revision].jar' }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeGroup 'masa' }
+    }
+}
+
+// Litematica for Ornithe uses the names of generation 1
+ploceus.setIntermediaryGeneration(1)
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.12.2'
+    modImplementation 'net.fabricmc:fabric-loader:0.19.3'
+    exceptions ploceus.raven('1')
+    signatures ploceus.sparrow('1')
+    mappings ploceus.featherMappings('31')
+    ploceus.dependOsl('0.16.3')
+    modImplementation 'masa:malilib:ornithe-1.12.2-0.60.2'
+    modImplementation 'masa:litematica:ornithe-1.12.2-0.40.1'
+}
+
+sourceSets.main.java.srcDir '../common'
+
+processResources {
+    inputs.property 'version', version
+    filesMatching('fabric.mod.json') { expand 'version': version }
+    // The schematics are the ones of the repository
+    from('../../schematics') {
+        include 'size_pair/*.schematic', 'size_pair9/*.schematic'
+        into 'schematics'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "smallsuppressor",
+  "version": "${version}",
+  "name": "Small Suppressor",
+  "description": "Puts a dust suppressor that works at your coordinates in Litematica",
+  "authors": ["froyln"],
+  "contact": {
+    "sources": "https://github.com/froyln/small-dust-suppressor-1.12"
+  },
+  "environment": "client",
+  "entrypoints": {
+    "client-init": ["dev.froyln.smallsuppressor.SmallSuppressorOrnithe"]
+  },
+  "depends": {
+    "minecraft": "1.12.x",
+    "malilib": ">=0.60.2",
+    "litematica": ">=0.40.1",
+    "osl-entrypoints": "*"
+  }
+}
