@@ -10,6 +10,8 @@
 | `search/search_half_net.cpp` | Searches the two halves of the two-comparator machine |
 | `search/measure_classes.cpp` | Measures a net in all 1,024 position classes |
 | `search/prune_net.cpp` | Removes blocks and dust that a net does not need |
+| `search/sample_rail_builds.cpp` | Makes random stacked rail builds and counts how often a detector rail makes a normal rail turn |
+| `search/search_rail_loop.cpp` | Changes a rail build step by step, looking for a loop that never stops |
 | `server_test.py` | Repeats the two-comparator recipe on a copy of a real server, with real restarts |
 | `server_test_9.py` | Runs the whole 9 x 9 x 9 recipe on a copy of a real server that starts with the two Java settings |
 | `harness/LO.java` | Measures how deep the dust goes in the server tick while loading again, for both orders |
@@ -69,6 +71,22 @@ g++ -O3 -march=native -o prune_net tools/search/prune_net.cpp
 ```
 
 The arguments are the same as above, followed by the type number. It writes `pTYPE_SEED`.
+
+## Rail loops
+
+Both programs use a fast copy of the rail turning code. It covers only rails and redstone blocks. The first argument is the rule: `0` for 1.12, `1` for 1.12 with the update that 1.13 added.
+
+```bash
+g++ -O3 -march=native -w -o rails tools/search/search_rail_loop.cpp
+# RULE SEED SECONDS MAX_RAILS STEPS START
+./rails 1 1 6 14 3000 nets/rails/loop_11_1.13.txt
+./rails 0 1 50 16 15000 nets/rails/handover_11_1.12.txt
+g++ -O3 -march=native -w -o sample tools/search/sample_rail_builds.cpp
+# RULE SEED SECONDS SIZE_X SIZE_Z LEVELS MIX
+./sample 0 1 45 3 3 2 45
+```
+
+A build file starts with the number of rails and the rail to update. Each line is `x y z kind shape powered`, where kind is 0 for a normal rail, 1 for a detector rail and 2 for an activator rail, and shape is the 1.12 metadata.
 
 ## Harness
 
