@@ -2,6 +2,8 @@
 
 `tools/find_spot.py` tells you **which schematic** to paste and **where**, for the coordinates you want. It only calculates. It does not touch your game or your world.
 
+Using LiteLoader and Litematica? [The mod](../mod/README.md) does the same with one command in the game.
+
 ## 1. Get the files
 
 You need [Python 3](https://www.python.org/downloads/). Most Linux systems already have it.

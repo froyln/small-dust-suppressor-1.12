@@ -121,3 +121,19 @@ Both failures were type 3 at `-29017 224 4628`. In the one that was logged, it w
 - The current versions in a modded game
 - The two-comparator machine on other servers, with other mods, or with more than one player online
 - Windows and macOS
+
+## The Litematica mod
+
+Version 1.0.0 in a real 1.12.2 game with LiteLoader, Litematica 0.31.4 and MaLiLib 0.54.0, singleplayer, in the End.
+
+| Test | Result |
+|---|---|
+| Same places as `tools/find_spot.py`, 402 positions, both sizes | all the same |
+| 11 x 11 x 21 near `2000 60 2000`, over a machine already built there | lines up with it |
+| 9 x 9 x 17 near `5000 70 5000` | placed at the corner the script names, no rotation |
+| `~ ~5 ~-3` | works |
+| Wrong text, wrong size or impossible height | red message, nothing placed |
+| Same command three times | one placement |
+| Leave the world and join again | the placement is still there |
+
+Not tested: a multiplayer server, and other versions of Litematica or MaLiLib.

@@ -15,7 +15,15 @@ A small **Minecraft 1.12.2** update suppressor made of redstone dust that **rese
 
 **The dust net recharges by itself.** For each side you put back a block, a comparator, a lever and a "switch" block.
 
-## Quick start
+## Quick start with the mod
+
+With LiteLoader and Litematica, [the mod](mod/README.md) does the first two steps below for you:
+
+```
+/small-suppressor 5000 70 5000
+```
+
+## Quick start without the mod
 
 1. Choose where you want it and ask for the closest spot, for example near `5000 70 5000`:
    ```bash
@@ -48,6 +56,7 @@ The 9 x 9 x 9 machine also recharges by itself and works near any coordinates, b
 - [How it works](docs/how-it-works.md): update suppression, the dust net and the self reset
 - [Why it works, in Minecraft's code](docs/minecraft-code.md): the same, step by step through the 1.12.2 code
 - [Schematics](schematics/README.md): every file, with its blocks
+- [The Litematica mod](mod/README.md): the command `/small-suppressor`, with the download
 - [Use the position script](docs/use-the-script.md): get the right schematic for your coordinates
 - [Positions](docs/positions.md): how to build it anywhere, and why coordinates matter
 - [Test results](docs/test-results.md): what was tested, and what was not
