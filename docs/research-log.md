@@ -285,3 +285,22 @@ With the lever first, the dust settles during the clicks on block 1 and the leve
 Two other crashes came from the test itself: the player floated in the corridor, where digging is five times slower, so the server finished the jukebox late. This is the known crash of a break that ends in the server tick.
 
 The two-comparator machine still uses the comparator first. It is loaded from settled dust the first time. Loading it again after a miss was not checked for this.
+
+## 21. The small rail suppressor from 1.13
+
+[This video](https://www.youtube.com/watch?v=IpIwZrlxls0) shows a small rail suppressor for 1.13 and newer. Two 1.13.2 schematics of the same idea, with 11 and 12 rails, were tested to see if it could work in 1.12. **It cannot.**
+
+**Why it loops in 1.13.** When a block state changes, `Chunk.setBlockState` in 1.13 always calls `onReplaced` on the old state. For detector, powered and activator rails that updates everything around the rail and around the block below it, even if the rail only turned. Such an update reaches a normal rail diagonally below, which turns, and turns the detector rail back. This never ends, so the stack overflows.
+
+In 1.12 the same code is in `breakBlock`, which is only called when the block becomes a different block. A rail that turns only updates its 6 direct neighbours, and the chain stops. The other rail code that was compared does the same in both versions. The 1.13.2 code came from unofficial copies.
+
+**Simulated**, with a 1 MB stack and the rotation of the file:
+
+| Schematic | 1.12.2 | 1.12.2 with only that 1.13 change |
+|---|---|---|
+| 11 rails | 2 nested updates, no overflow | overflows on the first click only |
+| 12 rails, resets itself | 2 nested updates, no overflow | overflows on 3 of 3 clicks |
+
+With the change, the other three rotations never overflowed. In 1.12, random clicks, replaced rails and redstone blocks on both layouts never passed 44 nested updates. Nothing was tested in the real game, in either version.
+
+**Another rail loop in 1.12?** Unknown. About 657,000 random small rail builds gave none, but the same search also found none with the 1.13 change, where loops do exist. So it proves little.
