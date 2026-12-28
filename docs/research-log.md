@@ -275,15 +275,3 @@ The two-comparator machine had one schematic, for one strip in 16, so the closes
 **What the server test taught.** The first type 0 had a north side with a depth of 1,323 for the block shot, and its comparator fell without an overflow in both strips. A north side with 1,371 worked. Dust calls also matter for that shot: type 0 needed 8,127 to reach a depth of 1,000. The search had only counted them for the disc shot. With `BOTHT=1` it counts both, and the new north sides reach 1,550 to 1,820.
 
 The small type 4 failed in the same way with a south side of 1,253. Four more search rounds at the same value of the lowest bits did not improve it. A fresh search at 11 other values did in one round, and the final one has 1,662. So when a type gets stuck, change the column first.
-
-## 20. The large machine for any position
-
-The first snow cascade was a straight line, 7 x 3 x 301. Its depth hardly depends on the coordinates, because each stage has only 6 dust. It overflows after 20 to 86 of its 100 stages, depending on the position and on how much Java has optimised.
-
-On a real server the shots worked, but the result was a normal shulker. After a suppressed disc insert the game remembers the jukebox only while its chunk stays loaded, and loading the far end by hand means walking 300 blocks away. Folding the same stages into four lanes keeps everything within 90 blocks.
-
-Three more things from the server tests:
-
-- One closed trapdoor stops the chain.
-- Breaking a block while hovering is 5 times slower. The server then finishes the break in its own tick, and an overflow there crashes it. That happened in 4 of 4 runs. So the machine has a floor to stand on.
-- Clearing a loaded machine with `fill` overflows inside the command. Close the trapdoors first, or repeat the command.

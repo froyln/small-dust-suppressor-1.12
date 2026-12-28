@@ -106,11 +106,11 @@ class Server:
     so = lambda s: s.count('Caused by: java.lang.StackOverflowError')
 
     def wait(s, r, t=8, a=0):
-        for _ in range(int(t * 100)):
+        for _ in range(int(t * 20)):
             m = re.search(r, s.text()[a:])
             if m: return m
             if s.pr.poll() is not None: break
-            time.sleep(.01)
+            time.sleep(.05)
 
     def cmd(s, c, r='.', t=8):
         a = len(s.text()); s.pr.stdin.write(c + '\n'); s.pr.stdin.flush(); return s.wait(r, t, a)
