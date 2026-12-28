@@ -10,9 +10,9 @@ A client mod for Minecraft 1.12.2, for **LiteLoader, Forge and Ornithe**. One co
 
 | Loader | File | Folder | Tested with |
 |---|---|---|---|
-| LiteLoader | `small-suppressor-liteloader-1.12.2-1.1.0.litemod` | `mods/1.12.2` | Litematica 0.31.4, MaLiLib 0.54.0 |
-| Forge | `small-suppressor-forge-1.12.2-1.1.0.jar` | `mods` | Forge 14.23.5.2859, Litematica 0.0.0-dev.20191217.195055, MaLiLib 0.10.0-dev.23 |
-| Ornithe | `small-suppressor-ornithe-1.12.2-1.1.0.jar` | `mods` | Fabric Loader 0.19.3, Litematica 0.40.1, MaLiLib 0.60.2, the modules of OSL 0.16.3 |
+| LiteLoader | `small-suppressor-liteloader-….litemod` | `mods/1.12.2` | Litematica 0.31.4, MaLiLib 0.54.0 |
+| Forge | `small-suppressor-forge-….jar` | `mods` | Forge 14.23.5.2859, Litematica 0.0.0-dev.20191217.195055, MaLiLib 0.10.0-dev.23 |
+| Ornithe | `small-suppressor-ornithe-….jar` | `mods` | Fabric Loader 0.19.3, Litematica 0.40.1, MaLiLib 0.60.2, the modules of OSL 0.16.3 |
 
 [Litematica](https://masa.dy.fi/mcmods/litematica/) and [MaLiLib](https://masa.dy.fi/mcmods/malilib/) have one file for each loader. Use the ones with the name of your loader.
 
@@ -26,12 +26,16 @@ Only your game needs the mod. The server needs nothing and never sees the comman
 |---|---|
 | `/small-suppressor` | the CCE shulker goes where you stand |
 | `/small-suppressor 5000 70 5000` | the CCE shulker goes near these coordinates |
-| `/small-suppressor 9x9x17` | where you stand, with the smaller suppressor |
-| `/small-suppressor 5000 70 5000 9x9x17` | near these coordinates, with the smaller one |
+| `/small-suppressor 9x9x17 5000 70 5000` | the smaller suppressor, with less reserve |
+| `/small-suppressor java 5000 70 5000` | the smallest one, 9 x 9 x 9, which needs Java arguments on the server |
+
+The name also works without coordinates, like `/small-suppressor java`. `java` needs version 1.2.0 or newer.
+
+![The chat after the java command](../images/mod_chat.png)
 
 - The position is where the **CCE shulker** will be placed. That is the jukebox, in the middle of the machine. The script asks for the comparator instead, 2 blocks further south.
 - `~` works too, like `/small-suppressor ~ ~5 ~`.
-- Without a size it uses 11 x 11 x 21. The 9 x 9 x 17 one has less reserve.
+- Without a name it uses 11 x 11 x 21.
 - The machine can be up to 15 blocks away, because only some places work. The chat shows the exact positions.
 - With a mistake in the command, the chat shows how to use it.
 - **Do not move, rotate or mirror the placement.**
@@ -39,7 +43,18 @@ Only your game needs the mod. The server needs nothing and never sees the comman
 
 The placement stays in Litematica after you leave the world. The schematics are saved in `schematics/small-suppressor`.
 
-Then build it and follow [the guide](../docs/normal-parameters.md).
+Then build it and follow the guide: [11 x 11 x 21 and 9 x 9 x 17](../docs/normal-parameters.md), or [9 x 9 x 9](../docs/make-a-cce-shulker.md).
+
+## The Java arguments of the smallest one
+
+The `java` suppressor only works when the **server** starts with these two, and the chat shows them each time:
+
+| Where | Value |
+|---|---|
+| Java argument | `-Xss320k` |
+| Environment variable (Linux) | `GLIBC_TUNABLES=glibc.pthread.stack_cache_size=0` |
+
+In singleplayer they go in the settings of your instance. The mod only shows them, it cannot change them. They were only tested on Linux. [How to set them](../docs/setup.md).
 
 ## Build it yourself
 

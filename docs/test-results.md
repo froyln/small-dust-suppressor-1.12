@@ -124,19 +124,23 @@ Both failures were type 3 at `-29017 224 4628`. In the one that was logged, it w
 
 ## The Litematica mod
 
-Version 1.1.0 in real 1.12.2 games, one for each loader, with only Litematica and what it needs. Singleplayer, in the End.
+Versions 1.1.0 and 1.2.0 in real 1.12.2 games, one for each loader, with only Litematica and what it needs. Singleplayer, in the End.
 
 | Test | LiteLoader | Forge | Ornithe |
 |---|---|---|---|
 | No coordinates: the place for the player's block, both sizes | same as the script | same | same |
 | Coordinates, both sizes, and `~ ~2 ~-13.5` | same as the script | same | same |
+| 1.2.0: `java`, the 9 x 9 x 9 one, with and without coordinates | same as the script | same | same |
+| 1.2.0: colors stay on wrapped lines, and the `java` message fits in the closed chat | yes | yes | yes |
 | Over a machine already built at `2000 60 2000` | lines up | lines up | lines up |
 | Missing number, wrong number, wrong size, impossible height | error and how to use it | same | same |
 | Same command two times | one placement | one | one |
 | Leave the world and join again | still there | still there | still there |
 
-`mod/check_spots.py` compares the shared code with `tools/find_spot.py` at 402 positions for both sizes: all the same.
+`mod/check_spots.py` compares the shared code with `tools/find_spot.py` at 352 positions for the three sizes: all the same.
 
-Litematica for Forge cannot place `.schematic` files, so the mod lets it convert them. The four converted files of this test were compared with the originals: every block is equal.
+Litematica for Forge cannot place `.schematic` files, so the mod lets it convert them. The six converted files of these tests were compared with the originals: every block is equal.
+
+These tests check the command and the placement. The suppressors themselves have their own tests above.
 
 Not tested: a multiplayer server, the mod together with many other mods, and other versions of Litematica or MaLiLib.

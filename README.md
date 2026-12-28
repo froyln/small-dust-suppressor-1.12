@@ -46,7 +46,7 @@ Try it in a copy of your world first.
 
 ![The 9 x 9 x 9 machine](images/self_reset_overview.png)
 
-The 9 x 9 x 9 machine also recharges by itself and works near any coordinates, but only with two [Java launch settings](docs/setup.md). Run the script without `pair` and follow [this guide](docs/make-a-cce-shulker.md). If it misses often, add `13` for the 13 x 13 x 13 one with more reserve.
+The 9 x 9 x 9 machine also recharges by itself and works near any coordinates, but only with two [Java launch settings](docs/setup.md). With the mod, use `/small-suppressor java`, and the chat shows the settings. With the script, run it without `pair`. Then follow [this guide](docs/make-a-cce-shulker.md). If it misses often, add `13` for the 13 x 13 x 13 one with more reserve.
 
 ## Documentation
 
