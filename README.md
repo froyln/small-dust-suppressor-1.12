@@ -44,7 +44,7 @@ The [chest machine](docs/chest-machine.md) is about half as big: **9 x 9 x 10, w
 python3 tools/find_spot.py 5000 70 5000 chest
 ```
 
-Write `chest7` for the smallest size: **7 x 9 x 10 or 8 x 9 x 10, depending on the position, with 155 to 174 dust**. Write `flat` for one that is only 7 blocks high: **8, 9 or 10 x 7 x 10, with 135 to 171 dust**. Both have less reserve.
+Write `chest7` for a smaller size: **7 x 9 x 10 or 8 x 9 x 10, depending on the position, with 155 to 174 dust**. Write `flat` for one that is only 7 blocks high: **8, 9 or 10 x 7 x 10, with 135 to 171 dust**. Both have less reserve. Write `mini` for the smallest one: **8, 9 or 10 x 7 x 8, with 137 to 169 dust**. You use it through a narrow opening from the north, and it is not in the mod yet.
 
 With version 1.4.0 of the mod, use `/small-suppressor chest`, `chest7` or `flat`. Version 1.3.0 only has `chest`. The machines are tested on a dedicated server, not in singleplayer yet.
 

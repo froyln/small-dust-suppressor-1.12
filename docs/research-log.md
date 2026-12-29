@@ -492,9 +492,25 @@ One position, 2000 60 2000. The sizes are for the whole machine until the shulke
 
 | Machine | Dust | Depth, block 1 / chest | Server |
 |---|---|---|---|
-| 8 x 7 x 7 | 129 | 1,258 / 1,081 | not tested, the player cannot reach the place of block 1 |
+| 8 x 7 x 7 | 129 | 1,258 / 1,081 | chest shot missed, 0 of 4 |
 | 7 x 7 x 7 | 116 | 1,124 / 987 | not tested |
 | 8 x 8 x 7 | 146 | 1,253 / 1,134 | chest shot missed, 0 of 1 |
-| **8 x 7 x 8** | 144 | 1,395 / 1,198 | **31 of 31** |
+| **8 x 7 x 8** | 144 | 1,395 / 1,198 | **31 of 31**, before trimming |
 
 Of those 31 starts, 8 ran with one server at a time, on a calmer PC (load 3 to 6). The 8 x 7 x 8 machine also did the whole guide once, 1 of 1: the shulker, the button, the normal CCE shulker, and both still threw after a restart. It is 448 blocks in volume. `flat` has 560 at this position. The button and the jukebox of the last steps go in front of it, as in the other sizes.
+
+**All position types.** All 32 alignments of the low bits were tried for the eight types, then the best ones were refined. Types 2, 4, 5 and 6 fit in 8 wide, type 3 needs 9, and types 0, 1 and 7 need 10. "Updates" is the number of dust updates to reach a depth of 1,000 in the worse shot.
+
+| Type | Depth, chest shot | Updates | Worked |
+|---|---|---|---|
+| 1, first net | 1,171 | 4,497 | **11 of 12** |
+| 6, second choice | 1,155 | 4,357 | **3 of 4** |
+| 6, first net | 1,245 | 4,767 | **21 of 22** |
+| 1, final | 1,217 | 3,949 | 20 of 20 |
+| 6, final | 1,187 | 3,743 | 20 of 20 |
+| 7, final | 1,332 | 4,536 | 28 of 28 |
+| 0, 2, 3, 4 and 5, final | 1,155 to 1,198 | 3,582 to 4,021 | 65 of 65 |
+
+This is the same rule as in section 28: about 4,000 updates or fewer, or much more depth. Starting the search from the best nets of *other* types, instead of refining the first net of the same type, is what fixed types 1 and 6. Type 7 has the most updates of the final nets, so it is the first one to suspect if a shot misses.
+
+**Size.** 448 to 560 blocks of volume, without the plank in front, against 560 to 700 for `flat` and 630 to 720 for `chest7`. The dust is about the same as in `flat`, because the depth needs it: the gain comes from using the empty space. A machine 7 long (8 x 7 x 7) reached only 1,081 and missed every shot, so with this kind of net 8 is probably close to the limit.

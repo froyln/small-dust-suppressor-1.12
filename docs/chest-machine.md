@@ -21,9 +21,11 @@ Or use `/small-suppressor chest` with [the mod](../mod/README.md), version 1.3.0
 
 **Smaller versions:** write `chest7` instead of `chest` for a machine of 7 x 9 x 10, or 8 x 9 x 10 for types 0, 1 and 4. It needs 155 to 174 dust, 88 to 134 terracotta and 65 to 101 slabs, and every step below is the same. Write `flat` for a machine that is only 7 blocks high: 8 x 7 x 10 for types 3 and 5, 10 x 7 x 10 for types 1 and 6, and 9 x 7 x 10 for the others. It needs 135 to 171 dust, 87 to 126 terracotta and 56 to 86 slabs. Each has eight schematics, and the mod has them since version 1.4.0. Both worked in every test at the positions the script gives, but they have less reserve, so use `chest` if you have the space.
 
+**The smallest version:** write `mini`. Its net also fills the space around the chest, so the machine is only 8 blocks long, plus one plank in front: 8 x 7 x 8 for types 2, 4, 5 and 6, 9 x 7 x 8 for type 3, and 10 x 7 x 8 for types 0, 1 and 7. It needs 137 to 169 dust, 66 to 114 terracotta and 60 to 99 slabs. The mod does not have it yet. The steps are the same, but **you do everything from the north side**, through an opening 1 block wide next to the chest. From there you see about 40% of the top of block 1: the corner far from you, on the side of the lever. Click there to place the comparator.
+
 There are nine schematics, one for each kind of position. **Use the one the script names**, and paste it at the **lowest corner** it prints, with no rotation or mirror. In 2,000 random positions the closest spot was 13 blocks away at most.
 
-The positions below are for `2000 60 2000`. The free side is north, and you stand east of the chest.
+The positions below are for `2000 60 2000`. The free side is north, and you stand east of the chest (north of the machine with `mini`).
 
 | Part | Position | In the schematic |
 |---|---|---|

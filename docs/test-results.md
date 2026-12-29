@@ -129,7 +129,20 @@ The same server and method, with the final eight schematics.
 
 Per type, two shots: type 0 6, type 1 20, type 2 6, type 3 26, type 4 26, type 5 6, type 6 20, type 7 11. Earlier nets for types 1 and 6 missed and were replaced, see section 28 of the [research log](research-log.md#28-a-chest-machine-7-blocks-high).
 
-Not tested for `chest7` and `flat`: singleplayer, a person building it by hand, and a server that is busy with other redstone.
+### The net around the chest, `mini`
+
+The same server and method, with the final eight schematics.
+
+| Test | Worked | Server crashes |
+|---|---|---|
+| Two shots, 41 positions, 2 or 5 tries each | 133 of 133 | 0 |
+| Every step of the guide, once with each of the eight types | 8 of 8 | 0 |
+
+Per type, two shots: types 0, 2, 3, 4 and 5 13 each, types 1 and 6 20 each, type 7 28. Earlier nets for types 1 and 6 missed and were replaced, see section 29 of the [research log](research-log.md#29-a-net-that-wraps-around-the-chest).
+
+The test program clicks blocks without checking that a player can see them. A separate calculation says that every block of the guide can be clicked from the north, but no person or real game client has done it.
+
+Not tested for `chest7`, `flat` and `mini`: singleplayer, a person building it by hand, and a server that is busy with other redstone.
 
 ## 19 x 19 x 19 version, normal Java settings
 
