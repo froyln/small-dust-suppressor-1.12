@@ -73,6 +73,7 @@ GOOD_FLAT = {  # only the best spots of each net
     6: {6: [1], 14: [9], 22: [17], 30: [25]},
     7: {7: [28], 15: [4], 23: [12], 31: [20]},
 }
+GOOD_MINI = {5: {13: [20], 29: [4]}}
 # size -> (table, lowest corner of the schematic relative to the comparator, how far to look in Z, size in blocks)
 SIZES = {9: (GOOD_9, (-3, -5, -4), 24, (9,)*3),
          13: (GOOD_13, (-5, -7, -6), 24, (13,)*3),
@@ -81,7 +82,8 @@ SIZES = {9: (GOOD_9, (-3, -5, -4), 24, (9,)*3),
          'pair9': (GOOD_PAIR9, (-3, -5, -10), 24, (9, 9, 17)),
          'chest': (GOOD_PAIR9, (-3, -5, -3), 24, (9, 9, 10)),  # the south half of pair9
          'chest7': (GOOD_CHEST7, (-2, -5, -3), 24, (8, 9, 10)),  # types 0, 1 and 4 are 8 wide, the others 7
-         'flat': (GOOD_FLAT, (-4, -4, -3), 24, (11, 7, 10))}
+         'flat': (GOOD_FLAT, (-4, -4, -3), 24, (11, 7, 10)),
+         'mini': (GOOD_MINI, (-3, -4, -2), 600, (8, 8, 8))}
 REACH = 24
 
 

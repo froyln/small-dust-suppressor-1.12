@@ -14,11 +14,12 @@ t.ARGS = []; os.environ.pop('GLIBC_TUNABLES', None)
 t.STAND = (2002.5, 60, 1998.5); n.FLOOR = (1, -1, -2); n.IDS[54] = 'chest'
 BUTTON, HOLD, KEEP, PLANK, TOP, JUKE = (2000, 61, 1998), (1999, 61, 1998), (2001, 61, 1997), (2001, 61, 1998), (2001, 62, 1998), (2001, 62, 1997)
 SIZE = os.environ.get('SIZE', 'chest')
+if SIZE == 'mini': t.STAND = (2001.5, 60, 1996.5); n.FLOOR = (1, -1, -4)  # north of the machine, its net fills the old place
 ITEMS = 'planks 16', 'comparator 16', 'lever 4', 'stone_button 4', 'purple_shulker_box 1', 'jukebox 1', 'record_13 1', 'white_shulker_box 1'
 
 
 def schematic(kind):
-    if os.environ.get('NET'): return mp.chest(os.environ['NET'])
+    if os.environ.get('NET'): return mp.chest(os.environ['NET']) if SIZE != 'mini' else mp.wrapped(os.environ['NET']) | {(1, 1, -3): (5, 0)}
     b = gzip.open(f'{os.path.dirname(os.path.abspath(__file__))}/../schematics/size_{SIZE}/type{kind}.schematic').read()
     w, h, l = (int.from_bytes(b[i:i + 2], 'big') for i in (b.index(k) + len(k) for k in (b'\2\0\5Width', b'\2\0\6Height', b'\2\0\6Length')))
     ids, data = (b[i:i + w*h*l] for i in (b.index(k) + len(k) + 4 for k in (b'\7\0\6Blocks', b'\7\0\4Data'))); low = find_spot.corner(SIZE, kind)

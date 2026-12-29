@@ -478,3 +478,23 @@ The 8 x 7 x 7 net of section 27 worked at 2000 60 2000, so the same size was sea
 So depth and updates count together. Types 4 and 6 (second net) have the same depth, but the one with 1,000 more updates missed a quarter of its shots. A net with a depth of about 1,130 needs fewer than 4,000 updates. For the search, `PT` with `BOTHT=1` is the price of an update, and 60 was too low: 100 to 150 gave the final nets of types 1 and 6.
 
 The result is 8, 9 or 10 x 7 x 10 with 135 to 171 dust. That is lower than `chest7`, but not much smaller in volume, so both stay. See the [test results](test-results.md#7-blocks-high-flat).
+
+## 29. A net that wraps around the chest
+
+**Looking for another bug first.** Two ideas were read in the code, not simulated:
+
+- *Instant tile ticks left on.* `World.immediateBlockTick` turns `scheduledUpdatesAreImmediate` on, runs one tick, and turns it off without a `finally`. A suppression inside it would leave the setting on until a restart. Only springs call it, and the End generates none. The setting is separate for each dimension, so it does not help there.
+- *Blocks that throw without any depth.* The update methods of all blocks were scanned for state reads and tile entity casts without a check, and the suspicious ones were read. All of them look at the block first, except the shulker box that this machine already uses.
+
+**The empty space.** The chest machine is 3 blocks longer than its net, because the chest stands in front of it. Those 3 layers are almost empty. With `FRONT=2` the search box starts at the chest, so the net fills the space around it. An opening 1 wide and 4 high stays free, and the player does everything through it from the north.
+
+One position, 2000 60 2000. The sizes are for the whole machine until the shulker is placed:
+
+| Machine | Dust | Depth, block 1 / chest | Server |
+|---|---|---|---|
+| 8 x 7 x 7 | 129 | 1,258 / 1,081 | not tested, the player cannot reach the place of block 1 |
+| 7 x 7 x 7 | 116 | 1,124 / 987 | not tested |
+| 8 x 8 x 7 | 146 | 1,253 / 1,134 | chest shot missed, 0 of 1 |
+| **8 x 7 x 8** | 144 | 1,395 / 1,198 | **23 of 23** |
+
+The 8 x 7 x 8 machine also did the whole guide once, 1 of 1: the shulker, the button, the normal CCE shulker, and both still threw after a restart. It is 448 blocks in volume. `flat` has 560 at this position. The button and the jukebox of the last steps go in front of it, as in the other sizes.

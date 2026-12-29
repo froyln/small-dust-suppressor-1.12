@@ -3,6 +3,7 @@
 
 usage: make_pair_schematic.py SOUTH NORTH OUT.schematic
        make_pair_schematic.py SOUTH chest OUT.schematic     (only the south half, for the chest recipe)
+       make_pair_schematic.py NET mini OUT.schematic        (a net that also fills the space around the chest)
 
 The south comparator is at (0, 0, 0), the jukebox at (0, 0, -2) and the north
 comparator at (0, 0, -4). A 3 wide corridor between the nets opens to the east.
@@ -52,6 +53,16 @@ def chest(south):
     return blocks | parts
 
 
+def wrapped(net):
+    """Return the chest machine whose net also fills the space around the chest. The net file starts at z = -2."""
+    blocks = {(x, y, z - 2): IDS[d] for (x, y, z), d in cells(net, 1) if d != '0'}
+    parts = {(0, 0, -2): (54, 5), (0, 1, -1): (69, 13), (1, 0, 1): (5, 0)}
+    assert not parts.keys() & blocks.keys(), 'the net overlaps a fixed part'
+    # you load, break and place everything through this opening, from the north
+    assert not {(1, y, z) for y in (-1, 0, 1, 2) for z in (-2, -1)} & blocks.keys(), 'the opening is blocked'
+    return blocks | parts | {(-1, 1, -2): (5, 0)}  # the plank holds the button above the shulker
+
+
 def schematic(blocks):
     """Return (schematic bytes, lowest corner relative to the south comparator)."""
     low = [min(p[k] for p in blocks) for k in range(3)]
@@ -74,7 +85,8 @@ def schematic(blocks):
 if __name__ == '__main__':
     if len(sys.argv) != 4:
         sys.exit(__doc__)
-    blocks = chest(sys.argv[1]) if sys.argv[2] == 'chest' else pair(*sys.argv[1:3])
+    one = {'chest': chest, 'mini': wrapped}.get(sys.argv[2])
+    blocks = one(sys.argv[1]) if one else pair(*sys.argv[1:3])
     data, low, size = schematic(blocks)
     with open(sys.argv[3], 'wb') as f:
         f.write(gzip.compress(data, mtime=0))
