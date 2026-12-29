@@ -44,6 +44,8 @@ The [chest machine](docs/chest-machine.md) is about half as big: **9 x 9 x 10, w
 python3 tools/find_spot.py 5000 70 5000 chest
 ```
 
+Write `chest7` for the smallest size: **7 x 9 x 10 or 8 x 9 x 10, depending on the position, with 155 to 174 dust**. It has less reserve. It is not in the mod yet.
+
 With version 1.3.0 of the mod, use `/small-suppressor chest`. The machine is tested on a dedicated server, not in singleplayer yet.
 
 **Why nine schematics?** Redstone dust updates in an order that depends on its coordinates, so one file cannot work everywhere. The nine together cover the whole world, and the script picks the right one. See [positions](docs/positions.md).

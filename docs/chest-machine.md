@@ -19,6 +19,8 @@ python3 tools/find_spot.py 2000 60 2000 chest
 
 Or use `/small-suppressor chest` with [the mod](../mod/README.md), version 1.3.0 or newer.
 
+**Smaller version:** write `chest7` instead of `chest` for a machine of 7 x 9 x 10, or 8 x 9 x 10 for types 0, 1 and 4. It needs 155 to 174 dust, 88 to 134 terracotta and 65 to 101 slabs, and every step below is the same. It has eight schematics and is not in the mod yet. It worked in every test at the positions the script gives, but it has less reserve, so use `chest` if you have the space.
+
 There are nine schematics, one for each kind of position. **Use the one the script names**, and paste it at the **lowest corner** it prints, with no rotation or mirror. In 2,000 random positions the closest spot was 13 blocks away at most.
 
 The positions below are for `2000 60 2000`. The free side is north, and you stand east of the chest.

@@ -62,7 +62,7 @@ The 9 x 9 x 17 size has the same nine types:
 
 Type 5 is the first one, made for `2000 60 2000`. Type 8 covers the rest of its strips. In 5,000 random positions the script always found a spot, 5 blocks away at the middle of the results and 15 at most.
 
-The [chest machine](chest-machine.md) is the south half of the 9 x 9 x 17 one. It uses the same nine types at the same comparator positions.
+The [chest machine](chest-machine.md) is the south half of the 9 x 9 x 17 one. It uses the same nine types at the same comparator positions. The smaller `chest7` has eight types and its own table, because its nets are different.
 
 ## Dimensions
 

@@ -106,6 +106,20 @@ The comparator floated in 30 of 30 tries. Three of those tries went no further, 
 
 Not tested: singleplayer, and a person building it by hand.
 
+### Smaller version, `chest7`
+
+The same server and method, with its own eight schematics. "Two shots" stops after placing the shulker box and checks that it has the data of the chest. The button is not tested there.
+
+| Test | Worked | Server crashes |
+|---|---|---|
+| Two shots, 28 positions, 3 or 4 tries each | 96 of 96 | 0 |
+| Every step of the guide, once with each of the eight types | 8 of 8 | 0 |
+| Two shots at `-10455 88 -15735`, type 1, a spot with less depth | **0 of 3** | 0 |
+
+The script no longer gives that last kind of spot. In some runs that worked the log showed no stack overflow although the shot was suppressed. The reason is not known.
+
+Not tested: singleplayer, a person building it by hand, and a server that is busy with other redstone.
+
 ## 19 x 19 x 19 version, normal Java settings
 
 **Not reliable.** Later tests on the server copy missed 3 of 3 disc shots in one start, and 3 of 3 first shots in another. The table shows the earlier tests, which used too few starts.

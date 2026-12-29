@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Find where to paste the self-resetting suppressor near a position.
 
-usage: find_spot.py X Y Z [chest|13|19|pair|pair9]     (where you want the comparator, in any dimension)
+usage: find_spot.py X Y Z [chest7|chest|13|19|pair|pair9]     (where you want the comparator, in any dimension)
 
 It uses the 9x9x9 machine. Add 13 for the 13x13x13 one, which has more reserve.
-Add chest for the smallest machine that needs no special Java settings.
+Add chest for the smallest machine that needs no special Java settings. chest7 is
+a smaller version of it, 7x9x10 or 8x9x10, with less reserve.
 Add pair for the older two-comparator machine, which needs no special Java settings.
 pair9 is a smaller version of it, 9x9x17, with less reserve.
 19 is the older 19x19x19 machine, which pair replaces.
@@ -52,13 +53,24 @@ GOOD_PAIR = {  # type 5 is the first one, for 2000 60 2000. Type 8 covers the re
     8: {5: [4], 13: [12], 21: [20], 29: [28]},
 }
 GOOD_PAIR9 = GOOD_PAIR | {4: {4: [15, 31], 12: [23], 20: [15, 31], 28: [7]}}
+GOOD_CHEST7 = {  # both shots 1180 or more
+    0: {0: [4, 20], 8: [12], 16: [4, 20], 24: [28]},
+    1: {1: [0], 9: [8], 17: [16], 25: [24]},  # the other spots of 1200 need too many dust updates: 0 of 3
+    2: {2: [24], 10: [0, 16], 18: [8], 26: [0, 16]},
+    3: {3: [20], 11: [12], 19: [4], 27: [28]},
+    4: {4: [31], 12: [7], 20: [15], 28: [23]},
+    5: {5: [28], 13: [4, 20], 21: [12], 29: [4, 20]},
+    6: {6: [4, 12, 20, 26, 28], 14: [2, 4, 12, 18, 20, 28], 22: [4, 10, 12, 20, 28], 30: [2, 4, 12, 18, 20, 28]},
+    7: {7: [30], 15: [6], 23: [14], 31: [22]},
+}
 # size -> (table, lowest corner of the schematic relative to the comparator, how far to look in Z, size in blocks)
 SIZES = {9: (GOOD_9, (-3, -5, -4), 24, (9,)*3),
          13: (GOOD_13, (-5, -7, -6), 24, (13,)*3),
          19: (GOOD_19, (-8, -10, -9), 600, (19,)*3),
          'pair': (GOOD_PAIR, (-4, -6, -12), 24, (11, 11, 21)),
          'pair9': (GOOD_PAIR9, (-3, -5, -10), 24, (9, 9, 17)),
-         'chest': (GOOD_PAIR9, (-3, -5, -3), 24, (9, 9, 10))}  # the south half of pair9
+         'chest': (GOOD_PAIR9, (-3, -5, -3), 24, (9, 9, 10)),  # the south half of pair9
+         'chest7': (GOOD_CHEST7, (-2, -5, -3), 24, (8, 9, 10))}  # types 0, 1 and 4 are 8 wide, the others 7
 REACH = 24
 
 
@@ -100,7 +112,7 @@ def check():
 
 if __name__ == '__main__':
     check()
-    if len(sys.argv) not in (4, 5) or sys.argv[4:] not in ([], ['9'], ['13'], ['19'], ['pair'], ['pair9'], ['chest']):
+    if len(sys.argv) not in (4, 5) or sys.argv[4:] not in ([], ['9'], ['13'], ['19'], ['pair'], ['pair9'], ['chest'], ['chest7']):
         sys.exit(__doc__)
     size = (sys.argv[4:] or ['9'])[0]
     size = int(size) if size.isdigit() else size
@@ -114,7 +126,7 @@ if __name__ == '__main__':
     if size in ('pair', 'pair9'):
         parts[1:] = [(f'{side} {name}', a, b, -4 - c if side == 'north' else c)
                      for side in ('south', 'north') for name, a, b, c in parts[1:] if name != 'jukebox'] + [('jukebox', 0, 0, -2)]
-    if size == 'chest':
+    if size in ('chest', 'chest7'):
         parts[5] = ('chest', 0, 0, -2)
         parts += [('button', 0, 1, -2), ('second plank', 1, 1, -2), ('second comparator', 1, 2, -2), ('jukebox', 1, 2, -3)]
     for name, a, b, c in parts:

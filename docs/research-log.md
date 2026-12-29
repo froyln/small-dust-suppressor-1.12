@@ -434,3 +434,26 @@ So on a normal server both restarts are needed: one after loading, one after flo
 
 - A comparator removes its own tile entity before it updates anything.
 - No block was found that silently stops holding a comparator. Trapdoors never hold one.
+
+## 27. A smaller chest machine
+
+The chest machine needs only two shots, and each one is the first shot after a restart. So the net does not need the reserve of the two-comparator machine. `search_half_net` ran on smaller boxes, starting from the 9 x 9 x 7 net. The table shows one position, 2000 60 2000. The machine is 3 blocks longer than the net.
+
+| Net | Dust | Depth, block 1 / chest | Two shots on the server |
+|---|---|---|---|
+| 9 x 9 x 7, `chest` | 207 | 1,723 / 1,571 | see section 26 |
+| 7 x 9 x 7 | 156 | 1,463 / 1,269 | 5 of 5 |
+| 8 x 7 x 7 | 135 | 1,251 / 1,137 | 3 of 3 |
+| 7 x 7 x 7, two nets | 121 and 131 | 1,142 / 1,002 and 1,200 / 1,052 | 0 of 5, the chest shot misses |
+| 9 x 9 x 5 | 148 | 1,442 / 1,208 | not tested |
+| 7 x 9 x 5 | 111 | 1,101 / 906 | not tested |
+
+The 8 x 7 x 7 net is promising, but it was only tried at this one position, which is the easiest one.
+
+**Position types.** At first the other types reached only 1,040 to 1,270 for the chest shot. Trying all 32 alignments of the low bits helped some, and types 0, 1 and 4 also needed a net 8 wide. The final eight nets reach 1,187 to 1,305.
+
+**Depth alone is not enough.** A type 1 spot with a depth of 1,205 failed 3 of 3 chest shots, while type 7 with 1,187 never failed. The type 1 spot needs 8,300 dust updates to reach a depth of 1,200. The likely reason is that Java compiles the code during the shot, and compiled code uses less stack. That spot was removed. The best type 1 spot reaches 1,243 and worked in all its tests. See the [test results](test-results.md#smaller-version-chest7).
+
+**Trimming.** `PRUNE` must run at a position the net was made for, and with `TWIN` only if the net also works in the twin strip. Otherwise it removes blocks that are needed.
+
+**Nether portals, read in the code only.** A portal block that finds its frame broken removes itself and updates its neighbours at once, so a portal collapses in one nested chain without dust. One full portal reaches only 244 (section 4). Two crossing portals would share a column, but the game lights a portal only if there are no portal blocks inside its frame yet, so the second one cannot be lit. No other way to join them was found, and it was not simulated.
