@@ -358,3 +358,29 @@ Three more rounds started from these builds, with up to 24 rails. One of them al
 - Blocks that break or explode send an update only once.
 
 This was read, not tested in the game. It is still not a proof that no loop exists.
+
+## 24. Every rail build up to 9 rails
+
+No connected build of normal, detector and activator rails with up to 9 rails was found that loops in 1.12. With the 1.13 rule, 9 rails are enough. This search does not sample builds. It goes through all of them, with every choice of rail kind and power that matters.
+
+| Rails | Shapes | Builds tested | Builds where a detector rail can keep turning | Builds with a cycle |
+|---|---|---|---|---|
+| 2 to 5 | 8,128 | 36,392 | 0 | 0 |
+| 6 | 92,241 | 1,372,640 | 0 | 0 |
+| 7 | 1,188,414 | 47,948,544 | 0 | 0 |
+| 8 | 15,743,089 | 9,320,832 | 0 | 0 |
+| 9 | 213,074,015 | 117,211,664 | 1,150 | 0 |
+
+**Builds that were skipped.** For 8 and 9 rails, builds that cannot loop were left out first. In a fixed build a detector rail has only two shapes, one for each axis. So to keep turning it needs a normal rail that keeps turning on each axis. That normal rail needs exactly 3 rails around it and a turning detector rail directly beside it. Rails too far from these to matter were left out too. The 7 rail builds were checked with and without this step, and both found nothing.
+
+**How each build is tested.** From 20 random starting shapes, the program follows every order of updates and looks for a way back to an earlier state where a detector rail turned. Then it checks if the updates of the detector rails alone can keep that going.
+
+**Controls**
+
+- An independent program counted the same number of shapes for 2 to 5 rails.
+- With the 1.13 rule, the program finds the cycle in two 9 rail builds when it gets only their positions (one is `nets/rails/cycle_9_1.13.txt`). With the 1.12 rule the same positions give none.
+- Four known 1.13 builds were tested 1,000 times each. The cycle was seen in 96% to 100% of the tries.
+
+A first version of the test missed three of those four builds, because it updated the rails at random and they came to rest. It was replaced before these results.
+
+**What this does not cover.** The 20 starting shapes are random, so one build could be missed by bad luck. Bigger builds are only covered by the searches in sections 22 and 23. The test uses the rail simulator, not the game.

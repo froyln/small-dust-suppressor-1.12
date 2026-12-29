@@ -12,6 +12,7 @@
 | `search/prune_net.cpp` | Removes blocks and dust that a net does not need |
 | `search/sample_rail_builds.cpp` | Makes random stacked rail builds and counts how often a detector rail makes a normal rail turn |
 | `search/search_rail_loop.cpp` | Changes a rail build step by step, and checks each one exactly for a loop that never stops |
+| `search/check_every_rail_build.cpp` | Goes through every connected rail build of a given size and looks for a loop |
 | `search/count_missing_updates.cpp` | Finds rail loops with the 1.13 rule and counts how many of their updates 1.12 does not send |
 | `server_test.py` | Repeats the two-comparator recipe on a copy of a real server, with real restarts |
 | `server_test_9.py` | Runs the whole 9 x 9 x 9 recipe on a copy of a real server that starts with the two Java settings |
@@ -89,9 +90,15 @@ g++ -O3 -march=native -w -o sample tools/search/sample_rail_builds.cpp
 g++ -O3 -march=native -w -o missing tools/search/count_missing_updates.cpp
 # RULE (always 1) SEED SECONDS MAX_RAILS STEPS START
 ./missing 1 1 20 14 6000 nets/rails/near_loop_10_needs_2.txt
+g++ -O3 -march=native -w -o every tools/search/check_every_rail_build.cpp
+# RULE RAILS PART PARTS STARTS, or RULE 0 0 1 STARTS FILE any for the positions of one file
+./every 0 7 0 1 20
+./every 1 0 0 1 20 nets/rails/cycle_9_1.13.txt any
 ```
 
 The first command must print `REAL LOOP`, the second must find cycles, and the third finds none. A cycle means that the updates never run out in at least one order. A real loop also works in the order the game uses.
+
+For 9 rails, run parts 0 to 7 of 8 at the same time. This takes about 15 minutes.
 
 A build file starts with the number of rails and the rail to update. Each line is `x y z kind shape powered`, where kind is 0 for a normal rail, 1 for a detector rail and 2 for an activator rail, and shape is the 1.12 metadata.
 
