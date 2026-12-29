@@ -60,7 +60,8 @@ def wrapped(net):
     assert not parts.keys() & blocks.keys(), 'the net overlaps a fixed part'
     # you load, break and place everything through this opening, from the north
     assert not {(1, y, z) for y in (-1, 0, 1, 2) for z in (-2, -1)} & blocks.keys(), 'the opening is blocked'
-    return blocks | parts | {(-1, 1, -2): (5, 0)}  # the plank holds the button above the shulker
+    # planks that hold the button above the shulker, and the jukebox and second plank
+    return blocks | parts | {(-1, 1, -2): (5, 0), (1, 1, -3): (5, 0)}
 
 
 def schematic(blocks):

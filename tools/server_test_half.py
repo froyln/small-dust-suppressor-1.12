@@ -4,7 +4,7 @@
 usage: server_test_half.py SERVER_DIR WORK_DIR WORLD_DIR RUNS X,Y,Z...   (X,Y,Z: the comparator, from find_spot.py X Y Z chest)
 Only the schematic is built by command. Load, restart, float the comparator, restart, break the chest, place the shulker and
 the button, use them to make a normal CCE shulker, restart, and check that both still throw. SHOTS=1 repeats only the part after floating.
-SIZE=chest7 or SIZE=flat tests a smaller version. NET=file tests a south net that has no schematic yet. ONLY=1 stops after the shulker in the chest's place, to test the two shots faster.
+SIZE=chest7, SIZE=flat or SIZE=mini tests a smaller version. NET=file tests a south net that has no schematic yet. ONLY=1 stops after the shulker in the chest's place, to test the two shots faster.
 """
 import gzip, os, shutil, sys, time
 import find_spot, make_pair_schematic as mp, server_test as t, server_test_9 as n
@@ -19,7 +19,7 @@ ITEMS = 'planks 16', 'comparator 16', 'lever 4', 'stone_button 4', 'purple_shulk
 
 
 def schematic(kind):
-    if os.environ.get('NET'): return mp.chest(os.environ['NET']) if SIZE != 'mini' else mp.wrapped(os.environ['NET']) | {(1, 1, -3): (5, 0)}
+    if os.environ.get('NET'): return mp.chest(os.environ['NET']) if SIZE != 'mini' else mp.wrapped(os.environ['NET'])
     b = gzip.open(f'{os.path.dirname(os.path.abspath(__file__))}/../schematics/size_{SIZE}/type{kind}.schematic').read()
     w, h, l = (int.from_bytes(b[i:i + 2], 'big') for i in (b.index(k) + len(k) for k in (b'\2\0\5Width', b'\2\0\6Height', b'\2\0\6Length')))
     ids, data = (b[i:i + w*h*l] for i in (b.index(k) + len(k) + 4 for k in (b'\7\0\6Blocks', b'\7\0\4Data'))); low = find_spot.corner(SIZE, kind)

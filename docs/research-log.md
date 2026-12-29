@@ -495,6 +495,6 @@ One position, 2000 60 2000. The sizes are for the whole machine until the shulke
 | 8 x 7 x 7 | 129 | 1,258 / 1,081 | not tested, the player cannot reach the place of block 1 |
 | 7 x 7 x 7 | 116 | 1,124 / 987 | not tested |
 | 8 x 8 x 7 | 146 | 1,253 / 1,134 | chest shot missed, 0 of 1 |
-| **8 x 7 x 8** | 144 | 1,395 / 1,198 | **23 of 23** |
+| **8 x 7 x 8** | 144 | 1,395 / 1,198 | **31 of 31** |
 
-The 8 x 7 x 8 machine also did the whole guide once, 1 of 1: the shulker, the button, the normal CCE shulker, and both still threw after a restart. It is 448 blocks in volume. `flat` has 560 at this position. The button and the jukebox of the last steps go in front of it, as in the other sizes.
+Of those 31 starts, 8 ran with one server at a time, on a calmer PC (load 3 to 6). The 8 x 7 x 8 machine also did the whole guide once, 1 of 1: the shulker, the button, the normal CCE shulker, and both still threw after a restart. It is 448 blocks in volume. `flat` has 560 at this position. The button and the jukebox of the last steps go in front of it, as in the other sizes.

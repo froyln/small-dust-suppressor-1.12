@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Find where to paste the self-resetting suppressor near a position.
 
-usage: find_spot.py X Y Z [flat|chest7|chest|13|19|pair|pair9]     (where you want the comparator, in any dimension)
+usage: find_spot.py X Y Z [mini|flat|chest7|chest|13|19|pair|pair9]     (where you want the comparator, in any dimension)
 
 It uses the 9x9x9 machine. Add 13 for the 13x13x13 one, which has more reserve.
 Add chest for the smallest machine that needs no special Java settings. chest7 is
 a smaller version of it, 7x9x10 or 8x9x10, with less reserve. flat is 7 high, 8 to 10x7x10.
+mini is the smallest, 8 to 10x7x8 plus one plank: its net also fills the space around the chest.
 Add pair for the older two-comparator machine, which needs no special Java settings.
 pair9 is a smaller version of it, 9x9x17, with less reserve.
 19 is the older 19x19x19 machine, which pair replaces.
@@ -73,7 +74,16 @@ GOOD_FLAT = {  # only the best spots of each net
     6: {6: [1], 14: [9], 22: [17], 30: [25]},
     7: {7: [28], 15: [4], 23: [12], 31: [20]},
 }
-GOOD_MINI = {5: {13: [20], 29: [4]}}
+GOOD_MINI = {  # only the best spots of each net
+    0: {0: [26], 8: [2, 18], 16: [10], 24: [2, 18]},
+    1: {1: [25], 9: [1, 17], 17: [9], 25: [1, 17]},
+    2: {2: [1], 10: [9], 18: [17], 26: [25]},
+    3: {3: [6, 22], 11: [14], 19: [6, 22], 27: [30]},
+    4: {4: [30], 12: [6], 20: [14], 28: [22]},
+    5: {5: [28], 13: [20], 21: [12], 29: [4]},
+    6: {6: [27], 14: [3, 19], 22: [11], 30: [3, 19]},
+    7: {7: [29], 15: [5], 23: [13], 31: [21]},
+}
 # size -> (table, lowest corner of the schematic relative to the comparator, how far to look in Z, size in blocks)
 SIZES = {9: (GOOD_9, (-3, -5, -4), 24, (9,)*3),
          13: (GOOD_13, (-5, -7, -6), 24, (13,)*3),
@@ -83,14 +93,18 @@ SIZES = {9: (GOOD_9, (-3, -5, -4), 24, (9,)*3),
          'chest': (GOOD_PAIR9, (-3, -5, -3), 24, (9, 9, 10)),  # the south half of pair9
          'chest7': (GOOD_CHEST7, (-2, -5, -3), 24, (8, 9, 10)),  # types 0, 1 and 4 are 8 wide, the others 7
          'flat': (GOOD_FLAT, (-4, -4, -3), 24, (11, 7, 10)),
-         'mini': (GOOD_MINI, (-3, -4, -2), 600, (8, 8, 8))}
+         'mini': (GOOD_MINI, (-4, -4, -3), 24, (10, 7, 9))}  # 8 long, plus one plank in front
 REACH = 24
 
 
 def corner(size, kind):
     """Return the lowest corner of this schematic relative to the comparator."""
     x, y, z = SIZES[size][1]
-    return ({1: -4, 3: -2}.get(kind, -3) if size == 'flat' else x, y, z)  # these nets differ in width
+    if size == 'flat':  # these nets differ in width
+        x = {1: -4, 3: -2}.get(kind, -3)
+    if size == 'mini' and kind in (2, 4, 5, 6):
+        x = -3
+    return x, y, z
 
 
 def number(x, y, z):
@@ -131,7 +145,7 @@ def check():
 
 if __name__ == '__main__':
     check()
-    if len(sys.argv) not in (4, 5) or sys.argv[4:] not in ([], ['9'], ['13'], ['19'], ['pair'], ['pair9'], ['chest'], ['chest7'], ['flat']):
+    if len(sys.argv) not in (4, 5) or sys.argv[4:] not in ([], ['9'], ['13'], ['19'], ['pair'], ['pair9'], ['chest'], ['chest7'], ['flat'], ['mini']):
         sys.exit(__doc__)
     size = (sys.argv[4:] or ['9'])[0]
     size = int(size) if size.isdigit() else size
@@ -145,7 +159,7 @@ if __name__ == '__main__':
     if size in ('pair', 'pair9'):
         parts[1:] = [(f'{side} {name}', a, b, -4 - c if side == 'north' else c)
                      for side in ('south', 'north') for name, a, b, c in parts[1:] if name != 'jukebox'] + [('jukebox', 0, 0, -2)]
-    if size in ('chest', 'chest7', 'flat'):
+    if size in ('chest', 'chest7', 'flat', 'mini'):
         parts[5] = ('chest', 0, 0, -2)
         parts += [('button', 0, 1, -2), ('second plank', 1, 1, -2), ('second comparator', 1, 2, -2), ('jukebox', 1, 2, -3)]
     for name, a, b, c in parts:

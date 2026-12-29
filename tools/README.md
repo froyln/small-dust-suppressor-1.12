@@ -63,9 +63,10 @@ g++ -O3 -march=native -o half tools/search/search_half_net.cpp
 UP=4000 BOTH=1 CB=3500 T0=5 WB=.25 S=1 ./half -4 6 -6 4 4 2000 2000 1 85 nets/size_pair/type5_south.txt
 UP=4000 BOTH=1 PT=300 TD=1000 CB=1650 T0=8 WB=.05 S=-1 ./half -4 6 -6 4 4 2000 1996 1 85 nets/size_pair/type5_north.txt
 # the 9 x 9 x 17 version
-FRONT=2 LEN=8 FF=1 BOTH=1 TWIN=1 PT=60 BOTHT=1 TD=1000 CB=1500 T0=12 WB=.3 WC=1 UP=4000 S=1 ./half -3 4 -4 2 4 2000 2000 1 95 nets/size_mini/type5.txt
 UP=4000 BOTH=1 PT=30 TD=1000 CB=1900 T0=12 WB=.1 S=1 ./half -3 5 -5 3 3 2000 2000 1 95 nets/size_pair9/type5_south.txt
 UP=4000 BOTH=1 PT=300 TD=1000 CB=1500 T0=15 WB=.05 S=-1 ./half -3 5 -5 3 3 2000 1996 1 95 nets/size_pair9/type5_north.txt
+# a net that also fills the space around the chest: FRONT is how far it goes past the comparator, LEN the length of the machine
+FRONT=2 LEN=8 FF=1 BOTH=1 TWIN=1 PT=60 BOTHT=1 TD=1000 CB=1500 T0=12 WB=.3 WC=1 UP=4000 S=1 ./half -3 4 -4 2 4 2000 2000 1 95 nets/size_mini/type5.txt
 ```
 
 ## Remove unneeded blocks
