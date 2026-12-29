@@ -384,3 +384,53 @@ No connected build of normal, detector and activator rails with up to 9 rails wa
 A first version of the test missed three of those four builds, because it updated the rails at random and they came to rest. It was replaced before these results.
 
 **What this does not cover.** The 20 starting shapes are random, so one build could be missed by bad luck. Bigger builds are only covered by the searches in sections 22 and 23. The test uses the rail simulator, not the game.
+
+## 25. The "Rail Update Skipper"
+
+A second small rail build, by _Mikarific_, saved in a recent game version. It does not work in 1.12 either.
+
+It ran in the real 1.12.2 block code, in all four rotations. The glass was replaced with top slabs, because rails do not stay on glass in 1.12.
+
+| Rule | Updating each of the 21 rails once | About 65,000 random action runs |
+|---|---|---|
+| 1.12 | stops at depth 10 | stops at depth 19 or less |
+| 1.12 with the 1.13 update | one rail passes depth 3,000 without an end, in one rotation | not needed |
+
+## 26. A chest instead of the jukebox, and a button as the suppressor
+
+One suppressed shot less, no disc, and only one comparator. On a normal server, half of the two-comparator machine is enough.
+
+**Bug 1: containers update comparators too early.** Chests, droppers, dispensers, furnaces and hoppers call `updateComparatorOutputLevel` in `breakBlock`, before their tile entity is removed. If that update is suppressed, the block is gone and the tile entity stays. The jukebox does the same only if its block type is remembered, which is why it needs the suppressed disc.
+
+**Bug 2: a shulker box has two unsafe casts.** A chest is an `IInventory`, so a comparator reads the wrong data without an error. But `BlockShulkerBox.getBlockFaceShape` casts to `TileEntityShulkerBox`, and that throws a `ClassCastException`. Buttons and levers call it when they check if they can stay.
+
+**The button.** A button checks its sides in a fixed order: above, below, south, north, east, west. It stops at the first side that can hold it. So it can hang on a normal block and still throw, if the shulker comes earlier in that order. Below is a good place for the shulker: put the button in the spot above it, on the side of a block next to that spot. Every update of the button then throws.
+
+**The recipe**
+
+1. Load the machine with a chest where the jukebox was, and float the comparator.
+2. Break the chest with an empty hand. The comparator pops and the chest data stays.
+3. Place a shulker box there.
+4. Place the button above it, on the side of another block.
+
+**Simulated, real block code.** With a dropper 32 of 32 worked. A dispenser, chest, furnace and hopper worked once each. A jukebox without the disc shot failed, as expected. The button then made a normal CCE shulker, the kind that comparators throw on, in every one of those runs.
+
+**In the game.** A private copy of a Carpet 1.12.2 server, with a new start for each run. A script joins as a player and breaks blocks at empty-hand speed. The blocks around the button were placed by command.
+
+| Machine | Java settings | Restarts before the chest | Worked |
+|---|---|---|---|
+| 9 x 9 x 9, types 3, 5 and 6 | the two settings | none | 5 of 5 |
+| Half of the 11 x 11 x 21, 11 x 11 x 12, type 5 | none | 2 | 1 of 1 |
+| Half of the 9 x 9 x 17, 9 x 9 x 10, types 1, 3, 5 and 6 | none | 2 | 17 of 17 |
+| The same half, type 5 | none | 1 | **1 of 10** |
+
+So on a normal server both restarts are needed: one after loading, one after floating the comparator. The half has 193 to 218 dust.
+
+"Worked" means that a lever next to the button threw both times it was used, a comparator stayed floating after its block next to the button was broken, and the server kept running. After one more restart, tested once, the lever still threw. In one of the runs that worked, the log showed no stack overflow for the first shot, although the comparator floated. The reason is not known.
+
+**Not tested in the game:** the other five types of the half, singleplayer, building it by hand, and making the normal CCE shulker with the button.
+
+**Other ideas that failed.** Reading the code found no way to get a wrong tile entity without a first suppression:
+
+- A comparator removes its own tile entity before it updates anything.
+- No block was found that silently stops holding a comparator. Trapdoors never hold one.

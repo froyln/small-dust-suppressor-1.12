@@ -16,6 +16,8 @@
 | `search/count_missing_updates.cpp` | Finds rail loops with the 1.13 rule and counts how many of their updates 1.12 does not send |
 | `server_test.py` | Repeats the two-comparator recipe on a copy of a real server, with real restarts |
 | `server_test_9.py` | Runs the whole 9 x 9 x 9 recipe on a copy of a real server that starts with the two Java settings |
+| `server_test_chest.py` | The recipe with a chest and a button, on the 9 x 9 x 9 machine |
+| `server_test_half.py` | The same on half of the two-comparator machine, without Java settings |
 | `harness/LO.java` | Measures how deep the dust goes in the server tick while loading again, for both orders |
 | `video/` | Makes [the video](../video/how-it-works.mp4) |
 | `harness/` | Runs the full CCE recipe on the real 1.12.2 block code |
@@ -113,7 +115,7 @@ java -cp "out:$CP" RP nets/size_9/type1.txt 320 2 5000 70 5000
 
 The arguments are the net, the stack size in KB, the number of recipes, and the comparator position.
 
-`D2` runs the two-comparator recipe. Each stage is its own Java start, as in the game: load, float both comparators, then disc and jukebox. `CP3` shows that one CCE shulker makes the next one.
+`D2` runs the two-comparator recipe. Each stage is its own Java start, as in the game: load, float both comparators, then disc and jukebox. `CP3` shows that one CCE shulker makes the next one. `DP` runs the recipe with a chest or dropper and a button, with the same arguments as `RP` and the name of the container.
 
 ```bash
 java -cp "out:$CP" D2 0 state 1024 nets/size_pair/type5_south.txt nets/size_pair/type5_north.txt
