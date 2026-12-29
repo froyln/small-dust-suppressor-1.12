@@ -94,7 +94,7 @@ public class SmallSuppressorOrnithe extends AbstractCommand implements ClientMod
             if (old.getName().equals(name)) manager.removeSchematicPlacement(old); // typed again: put it back as it should be
         }
 
-        BlockPos corner = new BlockPos(spot[1] + size.cornerX, spot[2] + size.cornerY, spot[3] + size.cornerZ);
+        BlockPos corner = new BlockPos(spot[1] + size.cornerX(spot[0]), spot[2] + size.cornerY, spot[3] + size.cornerZ);
         // The last false matters: with true Litematica moves the origin in front of the player
         SchematicPlacement placement = SchematicPlacement.create(schematic, corner, name, true, false);
         manager.addSchematicPlacement(placement, false);

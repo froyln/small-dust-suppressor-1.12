@@ -186,7 +186,7 @@ Both failures were type 3 at `-29017 224 4628`. In the one that was logged, it w
 
 ## The Litematica mod
 
-Versions 1.1.0 to 1.3.0 in real 1.12.2 games, one for each loader, with only Litematica and what it needs. Singleplayer, in the End.
+Versions 1.1.0 to 1.4.0 in real 1.12.2 games, one for each loader, with only Litematica and what it needs. Singleplayer, in the End.
 
 | Test | LiteLoader | Forge | Ornithe |
 |---|---|---|---|
@@ -197,16 +197,18 @@ Versions 1.1.0 to 1.3.0 in real 1.12.2 games, one for each loader, with only Lit
 | 1.2.1: the same commands, with the new loading order in the `java` message | same as the script | same | same |
 | 1.3.0: `chest`, with and without coordinates, and the message fits in the closed chat | same as the script | same | not tested |
 | 1.3.0: `chest` over a machine already built at `-7559 54 13545` | lines up | lines up | not tested |
+| 1.4.0: `chest7` and `flat`, with and without coordinates, and the messages fit in the closed chat | same as the script | same | not tested |
+| 1.4.0: over machines already built, `flat` types 1 and 3 and `chest7` type 1 | lines up | lines up | not tested |
 | Over a machine already built at `2000 60 2000` | lines up | lines up | lines up |
 | Missing number, wrong number, wrong size, impossible height | error and how to use it | same | same |
 | Same command two times | one placement | one | one |
 | Leave the world and join again | still there | still there | still there |
 
-`mod/check_spots.py` compares the shared code with `tools/find_spot.py` at 2,002 positions for the four sizes: all the same.
+`mod/check_spots.py` compares the shared code with `tools/find_spot.py` at 2,002 positions for the six sizes: all the same.
 
 Litematica for Forge cannot place `.schematic` files, so the mod lets it convert them. The converted files of these tests were compared with the originals: every block is equal.
 
-Version 1.3.0 was built for Ornithe but not started there. Its Ornithe code is the same as in 1.2.1, only the shared code changed. The LiteLoader file was compiled with MaLiLib 0.52.0 instead of 0.53.0, and tested with 0.54.0.
+Versions 1.3.0 and 1.4.0 were built for Ornithe but not started there. The Ornithe code of 1.4.0 differs from 1.2.1 in one line, which gets the corner of the schematic from the shared code. The LiteLoader files were compiled with MaLiLib 0.52.0 instead of 0.53.0, and tested with 0.54.0.
 
 These tests check the command and the placement. The suppressors themselves have their own tests above.
 

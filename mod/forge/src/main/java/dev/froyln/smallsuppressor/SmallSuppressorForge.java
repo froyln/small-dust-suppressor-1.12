@@ -89,7 +89,7 @@ public class SmallSuppressorForge extends CommandBase
             if (old.getName().equals(name)) manager.removeSchematicPlacement(old); // typed again: put it back as it should be
         }
 
-        BlockPos corner = new BlockPos(spot[1] + size.cornerX, spot[2] + size.cornerY, spot[3] + size.cornerZ);
+        BlockPos corner = new BlockPos(spot[1] + size.cornerX(spot[0]), spot[2] + size.cornerY, spot[3] + size.cornerZ);
         SchematicPlacement placement = SchematicPlacement.createFor(schematic, corner, name, true, true);
         manager.addSchematicPlacement(placement, false);
         manager.setSelectedSchematicPlacement(placement);

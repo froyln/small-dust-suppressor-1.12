@@ -20,6 +20,9 @@ public enum SpotFinder
     SMALL("9x9x17", "9x9x17", "size_pair9", -3, -5, -10, 9, 9, 17, Good.PAIR9),
     /** The south half of SMALL, with a chest instead of the jukebox. The CCE shulker is made with a button next to it. */
     CHEST("chest", "9x9x10", "size_chest", -3, -5, -3, 9, 9, 10, Good.PAIR9),
+    /** Smaller versions of CHEST with less reserve: a narrow one, and one that is 7 blocks high. */
+    CHEST7("chest7", "chest7", "size_chest7", -2, -5, -3, 8, 9, 10, Good.CHEST7),
+    FLAT("flat", "flat", "size_flat", -4, -4, -3, 11, 7, 10, Good.FLAT),
     /** The smallest one. It has one comparator and only works with two Java settings on the server. */
     JAVA("java", "9x9x9", "size_9", -3, -5, -4, 9, 9, 9, Good.SIZE9);
 
@@ -38,6 +41,26 @@ public enum SpotFinder
             {5, 4, 13, 12, 21, 20, 29, 28}
         };
         static final int[][] PAIR9 = PAIR.clone();
+        static final int[][] CHEST7 = {
+            {0, 4, 0, 20, 8, 12, 16, 4, 16, 20, 24, 28},
+            {1, 0, 9, 8, 17, 16, 25, 24},
+            {2, 24, 10, 0, 10, 16, 18, 8, 26, 0, 26, 16},
+            {3, 20, 11, 12, 19, 4, 27, 28},
+            {4, 31, 12, 7, 20, 15, 28, 23},
+            {5, 28, 13, 4, 13, 20, 21, 12, 29, 4, 29, 20},
+            {6, 4, 6, 12, 6, 20, 6, 26, 6, 28, 14, 2, 14, 4, 14, 12, 14, 18, 14, 20, 14, 28, 22, 4, 22, 10, 22, 12, 22, 20, 22, 28, 30, 2, 30, 4, 30, 12, 30, 18, 30, 20, 30, 28},
+            {7, 30, 15, 6, 23, 14, 31, 22}
+        };
+        static final int[][] FLAT = {
+            {0, 27, 8, 3, 16, 11, 24, 19},
+            {1, 27, 9, 3, 17, 11, 25, 19},
+            {2, 5, 2, 21, 10, 13, 18, 5, 18, 21, 26, 29},
+            {3, 2, 3, 18, 11, 10, 19, 2, 19, 18, 27, 26},
+            {4, 31, 12, 7, 20, 15, 28, 23},
+            {5, 28, 13, 4, 13, 20, 21, 12, 29, 4, 29, 20},
+            {6, 1, 14, 9, 22, 17, 30, 25},
+            {7, 28, 15, 4, 23, 12, 31, 20}
+        };
         static final int[][] SIZE9 = {
             {0, 30, 8, 6, 8, 22, 16, 14, 24, 6, 24, 22},
             {1, 2, 9, 10, 17, 18, 25, 26},
@@ -68,14 +91,15 @@ public enum SpotFinder
     private static final String TITLE = "\u00a76\u00a7l", TEXT = "\u00a77", POSITION = "\u00a7b", SHULKER = "\u00a7d",
             TYPE_THIS = "\u00a7a", WARNING = "\u00a7e", BULLET = "\u00a78 \u00bb ";
 
-    public static final String USAGE = TYPE_THIS + "/" + COMMAND + " " + WARNING + "[" + BIG.word + "|" + SMALL.word + "|" + CHEST.word + "|" + JAVA.word + "] "
+    public static final String USAGE = TYPE_THIS + "/" + COMMAND + " " + WARNING + "[" + BIG.word + "|" + SMALL.word + "|" + CHEST.word + "|" + CHEST7.word + "|" + FLAT.word + "|" + JAVA.word + "] "
             + POSITION + "[<x> <y> <z>]";
 
     /** What the player types to choose this suppressor. */
     private final String word;
     private final String size, folder;
-    /** Lowest corner of the schematic, counted from the south comparator. */
-    public final int cornerX, cornerY, cornerZ;
+    /** Lowest corner of the space it needs, counted from the south comparator. */
+    private final int cornerX;
+    public final int cornerY, cornerZ;
     private final int sizeX, sizeY, sizeZ;
     private final int[][] good;
 
@@ -91,6 +115,19 @@ public enum SpotFinder
         this.sizeY = sizeY;
         this.sizeZ = sizeZ;
         this.good = good;
+    }
+
+    /** Lowest corner of this schematic, counted from the south comparator. The FLAT ones differ in width. */
+    public int cornerX(int type)
+    {
+        if (this == FLAT) return type == 1 ? -4 : type == 3 ? -2 : -3;
+        return this.cornerX;
+    }
+
+    /** These break a chest, and the CCE shulker is made with a button next to them. */
+    private boolean hasChest()
+    {
+        return this == CHEST || this == CHEST7 || this == FLAT;
     }
 
     /** The number Minecraft makes from a position. It decides the order in which redstone dust updates. */
@@ -207,16 +244,18 @@ public enum SpotFinder
         return words;
     }
 
-    /** The chat lines after an error: how to use the command. */
+    /** The chat lines after an error: how to use the command. The closed chat shows only 10 lines, with the error and the wrapped ones. */
     public static String[] help()
     {
         return paint(
             TITLE + "How to use it: " + USAGE,
             example("", "where you stand"),
             example(" 5000 70 5000", "near these coordinates"),
-            example(" " + SMALL.word + " 5000 70 5000", "smaller, less reserve"),
-            example(" " + CHEST.word + " 5000 70 5000", "half as big, only 2 restarts"),
-            example(" " + JAVA.word + " 5000 70 5000", "smallest, needs Java arguments")
+            example(" " + SMALL.word, "smaller, less reserve"),
+            example(" " + CHEST.word, "half as big, only 2 restarts"),
+            example(" " + CHEST7.word, "narrower, less reserve"),
+            example(" " + FLAT.word, "7 blocks high, less reserve"),
+            example(" " + JAVA.word, "smallest, needs Java arguments")
         );
     }
 
@@ -228,7 +267,7 @@ public enum SpotFinder
     /** The same as find(), but for the place where the CCE shulker goes. That is the last jukebox. */
     public int[] findForShulker(int x, int y, int z)
     {
-        return this == CHEST ? this.find(x - 1, y - 2, z + 3) : this.find(x, y, z + 2);
+        return this.hasChest() ? this.find(x - 1, y - 2, z + 3) : this.find(x, y, z + 2);
     }
 
     /** Copies the schematic out of the mod, because Litematica loads files and saves their path with the placement. */
@@ -261,7 +300,7 @@ public enum SpotFinder
         String add = WARNING + "a wooden plank, the comparator on it, and a lever on the plank's east side";
         String fixed = "\u00a7cDo not move, rotate or mirror it.";
 
-        if (this == CHEST)
+        if (this.hasChest())
         {
             return paint(title, line("CCE shulker and jukebox", SHULKER + text(spot, 1, 2, -3)),
                 line("Chest and first shulker", SHULKER + text(spot, 0, 0, -2)),
@@ -316,7 +355,7 @@ public enum SpotFinder
         return (spot[1] + x) + " " + (spot[2] + y) + " " + (spot[3] + z);
     }
 
-    /** For check_spots.py: reads "x y z" lines and prints the answers of every size. */
+    /** For check_spots.py: reads "x y z" lines and prints the answers of every size, with the corner. */
     public static void main(String[] args)
     {
         Scanner in = new Scanner(System.in);
@@ -328,7 +367,8 @@ public enum SpotFinder
             for (SpotFinder size : values())
             {
                 int[] s = size.find(x, y, z);
-                System.out.println(s == null ? "none" : s[0] + " " + s[1] + " " + s[2] + " " + s[3]);
+                System.out.println(s == null ? "none" : s[0] + " " + s[1] + " " + s[2] + " " + s[3]
+                        + " " + size.cornerX(s[0]) + " " + size.cornerY + " " + size.cornerZ);
             }
         }
     }
