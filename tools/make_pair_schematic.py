@@ -2,6 +2,7 @@
 """Join a south net and a north net into the two-comparator machine.
 
 usage: make_pair_schematic.py SOUTH NORTH OUT.schematic
+       make_pair_schematic.py SOUTH chest OUT.schematic     (only the south half, for the chest recipe)
 
 The south comparator is at (0, 0, 0), the jukebox at (0, 0, -2) and the north
 comparator at (0, 0, -4). A 3 wide corridor between the nets opens to the east.
@@ -39,6 +40,18 @@ def pair(south, north):
     return blocks | parts
 
 
+def chest(south):
+    """Return the south half with a chest instead of the jukebox."""
+    blocks = {p: IDS[d] for p, d in cells(south, 1) if d != '0'}
+    east = max(x for x, _, _ in blocks)
+    parts = {(x, -1, z): CLAY for x in range(FLOOR_FROM, east + 1) for z in (-2, -1)}
+    parts |= {(0, -1, -2): CLAY, (0, 0, -2): (54, 5), (0, 0, -1): CLAY, (0, 1, -1): (69, 13), (1, 0, 1): (5, 0),
+              (-1, 1, -2): (5, 0),  # holds the button above the shulker
+              (1, 1, -3): (5, 0)}  # holds the jukebox of the last part
+    assert not parts.keys() & blocks.keys(), 'the net overlaps a fixed part'
+    return blocks | parts
+
+
 def schematic(blocks):
     """Return (schematic bytes, lowest corner relative to the south comparator)."""
     low = [min(p[k] for p in blocks) for k in range(3)]
@@ -49,18 +62,19 @@ def schematic(blocks):
         ids[i], data[i] = block, meta
     size = lambda n: struct.pack('>h', n)
     whole = lambda n: struct.pack('>i', n)
-    jukebox = (tag(3, 'x', whole(-low[0])) + tag(3, 'y', whole(-low[1])) + tag(3, 'z', whole(-2 - low[2]))
-               + tag(8, 'id', string('minecraft:jukebox')) + b'\0')
+    name = {84: 'jukebox', 54: 'chest'}[blocks[0, 0, -2][0]]
+    box = (tag(3, 'x', whole(-low[0])) + tag(3, 'y', whole(-low[1])) + tag(3, 'z', whole(-2 - low[2]))
+           + tag(8, 'id', string('minecraft:' + name)) + b'\0')
     return tag(10, 'Schematic', tag(2, 'Width', size(w)) + tag(2, 'Height', size(h)) + tag(2, 'Length', size(l))
                + tag(8, 'Materials', string('Alpha')) + tag(7, 'Blocks', whole(len(ids)) + ids)
                + tag(7, 'Data', whole(len(data)) + data) + tag(9, 'Entities', b'\x0a' + whole(0))
-               + tag(9, 'TileEntities', b'\x0a' + whole(1) + jukebox) + b'\0'), low, (w, h, l)
+               + tag(9, 'TileEntities', b'\x0a' + whole(1) + box) + b'\0'), low, (w, h, l)
 
 
 if __name__ == '__main__':
     if len(sys.argv) != 4:
         sys.exit(__doc__)
-    blocks = pair(*sys.argv[1:3])
+    blocks = chest(sys.argv[1]) if sys.argv[2] == 'chest' else pair(*sys.argv[1:3])
     data, low, size = schematic(blocks)
     with open(sys.argv[3], 'wb') as f:
         f.write(gzip.compress(data, mtime=0))

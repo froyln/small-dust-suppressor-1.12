@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Find where to paste the self-resetting suppressor near a position.
 
-usage: find_spot.py X Y Z [13|19|pair|pair9]     (where you want the comparator, in any dimension)
+usage: find_spot.py X Y Z [chest|13|19|pair|pair9]     (where you want the comparator, in any dimension)
 
 It uses the 9x9x9 machine. Add 13 for the 13x13x13 one, which has more reserve.
-Add pair for the two-comparator machine, which needs no special Java settings.
+Add chest for the smallest machine that needs no special Java settings.
+Add pair for the older two-comparator machine, which needs no special Java settings.
 pair9 is a smaller version of it, 9x9x17, with less reserve.
 19 is the older 19x19x19 machine, which pair replaces.
 
@@ -56,7 +57,8 @@ SIZES = {9: (GOOD_9, (-3, -5, -4), 24, (9,)*3),
          13: (GOOD_13, (-5, -7, -6), 24, (13,)*3),
          19: (GOOD_19, (-8, -10, -9), 600, (19,)*3),
          'pair': (GOOD_PAIR, (-4, -6, -12), 24, (11, 11, 21)),
-         'pair9': (GOOD_PAIR9, (-3, -5, -10), 24, (9, 9, 17))}
+         'pair9': (GOOD_PAIR9, (-3, -5, -10), 24, (9, 9, 17)),
+         'chest': (GOOD_PAIR9, (-3, -5, -3), 24, (9, 9, 10))}  # the south half of pair9
 REACH = 24
 
 
@@ -98,10 +100,10 @@ def check():
 
 if __name__ == '__main__':
     check()
-    if len(sys.argv) not in (4, 5) or sys.argv[4:] not in ([], ['9'], ['13'], ['19'], ['pair'], ['pair9']):
+    if len(sys.argv) not in (4, 5) or sys.argv[4:] not in ([], ['9'], ['13'], ['19'], ['pair'], ['pair9'], ['chest']):
         sys.exit(__doc__)
     size = (sys.argv[4:] or ['9'])[0]
-    size = size if size.startswith('pair') else int(size)
+    size = int(size) if size.isdigit() else size
     hit = find(*map(int, sys.argv[1:4]), size)
     if not hit:
         sys.exit('No spot found. Keep Y between 13 and 240.')
@@ -112,5 +114,8 @@ if __name__ == '__main__':
     if size in ('pair', 'pair9'):
         parts[1:] = [(f'{side} {name}', a, b, -4 - c if side == 'north' else c)
                      for side in ('south', 'north') for name, a, b, c in parts[1:] if name != 'jukebox'] + [('jukebox', 0, 0, -2)]
+    if size == 'chest':
+        parts[5] = ('chest', 0, 0, -2)
+        parts += [('button', 0, 1, -2), ('second plank', 1, 1, -2), ('second comparator', 1, 2, -2), ('jukebox', 1, 2, -3)]
     for name, a, b, c in parts:
         print(f'{name + ":":25}{x+a} {y+b} {z+c}')

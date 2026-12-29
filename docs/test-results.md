@@ -87,6 +87,25 @@ In singleplayer with mods, a machine that was already loaded made the CCE shulke
 | Full recipe on vanilla code | 1 of 1 |
 | Copying three times in a row, vanilla and Carpet code | 6 of 6 |
 
+## Chest machine, normal server
+
+A private copy of a Carpet 1.12.2 server with its own rules and no Java settings except the memory. Each schematic was built from its file at two random far positions, in two different strips. Type 5 used 2000 60 2000 and one far position. A script joins as a player and does every step of [the guide](chest-machine.md) at empty-hand speed, with both restarts, see `tools/server_test_half.py`.
+
+| Type | Comparator floated | Button suppressor | CCE shulker | Server crashes |
+|---|---|---|---|---|
+| 0, 1, 2, 3, 4, 5, 7 | all | 21 of 21, 3 each | 21 of 21, 3 each | 0 |
+| 6 | all | 2 of 2 | 2 of 2 | 0 |
+| 8 | all | 4 of 4 | 4 of 4 | 0 |
+
+The comparator floated in 30 of 30 tries. Three of those tries went no further, see the last point.
+
+- After one more restart the button still threw, and both shulkers kept their data, in 19 of 19 checks, at all 18 positions.
+- Pressing the button by hand: the server stayed up in 2 of 2, and the lever still made the button throw.
+- Without the second restart, an earlier test worked in only 1 of 10.
+- A few server starts took minutes because of a slow name lookup on the test PC, and the script gave up. Those runs are not counted. They were repeated, except one of type 6.
+
+Not tested: singleplayer, and a person building it by hand.
+
 ## 19 x 19 x 19 version, normal Java settings
 
 **Not reliable.** Later tests on the server copy missed 3 of 3 disc shots in one start, and 3 of 3 first shots in another. The table shows the earlier tests, which used too few starts.

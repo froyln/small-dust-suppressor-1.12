@@ -25,6 +25,22 @@ Some blocks have no dust on them. They are needed, because they cut connections.
 
 To remove a pasted machine with `/fill ... air`, repeat the command until it reports filled blocks. Breaking the net overflows the stack, which can stop the command with an "unknown error".
 
+## Normal server: one comparator and a chest, 9 x 9 x 10
+
+Needs no Java settings. The script picks it when you add `chest`. See [the guide](../docs/chest-machine.md). Each one also has the chest, the lever that stays ON, the switch block and two planks for the last part.
+
+| File | Dust | Cyan terracotta | Stone slabs (top half) |
+|---|---|---|---|
+| [size_chest/type0.schematic](size_chest/type0.schematic) | 203 | 146 | 97 |
+| [size_chest/type1.schematic](size_chest/type1.schematic) | 218 | 157 | 97 |
+| [size_chest/type2.schematic](size_chest/type2.schematic) | 211 | 149 | 101 |
+| [size_chest/type3.schematic](size_chest/type3.schematic) | 193 | 132 | 96 |
+| [size_chest/type4.schematic](size_chest/type4.schematic) | 197 | 146 | 87 |
+| [size_chest/type5.schematic](size_chest/type5.schematic) | 207 | 149 | 99 |
+| [size_chest/type6.schematic](size_chest/type6.schematic) | 205 | 151 | 91 |
+| [size_chest/type7.schematic](size_chest/type7.schematic) | 197 | 131 | 101 |
+| [size_chest/type8.schematic](size_chest/type8.schematic) | 207 | 146 | 98 |
+
 ## Normal server: two comparators, 11 x 11 x 21
 
 Needs no Java settings. The script picks it when you add `pair`. See [the guide](../docs/normal-parameters.md).

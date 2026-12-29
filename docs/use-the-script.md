@@ -71,6 +71,12 @@ python3 tools/find_spot.py 5000 70 5000 pair
 
 The answer has the parts of both sides, south and north. Clear 11 blocks in X and Y and 21 in Z. See [the guide](normal-parameters.md).
 
+Add `chest` for the smallest one, 9 x 9 x 10. Clear 9 blocks in X and Y and 10 in Z. See [its guide](chest-machine.md).
+
+```bash
+python3 tools/find_spot.py 5000 70 5000 chest
+```
+
 ## 4. Paste it with Litematica
 
 1. Copy the schematic it named into the `schematics` folder of your game.
@@ -95,7 +101,7 @@ If all three match, the machine is in the right place. Restart the game, make su
 |---|---|
 | `No spot found` | Y is too low or too high. Use 8 to 249 |
 | `invalid literal for int()` | Use whole numbers, without commas or decimals |
-| It prints the help text | Write exactly three numbers, or three numbers and `13` or `pair` |
+| It prints the help text | Write exactly three numbers, or three numbers and `chest`, `pair`, `pair9`, `9`, `13` or `19` |
 | `can't open file` | Open the terminal in the `dust-suppressor` folder |
 | The comparator drops when you break block 1 | Check the paste corner and the Java settings, then load and fire again |
 

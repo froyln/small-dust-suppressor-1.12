@@ -428,7 +428,7 @@ So on a normal server both restarts are needed: one after loading, one after flo
 
 "Worked" means that a lever next to the button threw both times it was used, a comparator stayed floating after its block next to the button was broken, and the server kept running. After one more restart, tested once, the lever still threw. In one of the runs that worked, the log showed no stack overflow for the first shot, although the comparator floated. The reason is not known.
 
-**Not tested in the game:** the other five types of the half, singleplayer, building it by hand, and making the normal CCE shulker with the button.
+**After that** the nine halves became schematics, and the whole [guide](chest-machine.md) worked with all of them, including the normal CCE shulker made with the button. See the [test results](test-results.md#chest-machine-normal-server). Singleplayer is not tested.
 
 **Other ideas that failed.** Reading the code found no way to get a wrong tile entity without a first suppression:
 

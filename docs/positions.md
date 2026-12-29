@@ -62,6 +62,8 @@ The 9 x 9 x 17 size has the same nine types:
 
 Type 5 is the first one, made for `2000 60 2000`. Type 8 covers the rest of its strips. In 5,000 random positions the script always found a spot, 5 blocks away at the middle of the results and 15 at most.
 
+The [chest machine](chest-machine.md) is the south half of the 9 x 9 x 17 one. It uses the same nine types at the same comparator positions.
+
 ## Dimensions
 
 The dimension does not change the number, so the same coordinates work in the Overworld, the Nether and the End. In the Nether, do not divide the coordinates by 8. Clear the area first, and keep water and lava away.

@@ -36,6 +36,16 @@ Without coordinates, the CCE shulker goes where you stand.
 2. Paste the schematic it names at the lowest corner it prints. Do not rotate or mirror it.
 3. Follow [the guide](docs/normal-parameters.md). It needs 3 server restarts.
 
+## New: a chest instead of the jukebox
+
+The [chest machine](docs/chest-machine.md) is about half as big: **9 x 9 x 10, with 193 to 218 dust**. It also needs no Java settings, only 2 restarts, and no disc for the big shot. It leaves you a button that works as a small suppressor you can use again.
+
+```bash
+python3 tools/find_spot.py 5000 70 5000 chest
+```
+
+It is tested on a dedicated server, not in singleplayer yet, and the mod does not have it yet.
+
 **Why nine schematics?** Redstone dust updates in an order that depends on its coordinates, so one file cannot work everywhere. The nine together cover the whole world, and the script picks the right one. See [positions](docs/positions.md).
 
 **Already have one CCE shulker?** You never need a machine again: [copy it](docs/copy-a-cce-shulker.md) with one comparator and one jukebox, for free.
@@ -53,6 +63,7 @@ The 9 x 9 x 9 machine also recharges by itself and works near any coordinates, b
 **[Watch the video](video/how-it-works.mp4)**: how the two-comparator machine works and the full recipe in game, 4 and a half minutes with captions
 
 - [Make a CCE shulker with the main machine](docs/normal-parameters.md): normal server, survival, nothing to change
+- [Make a CCE shulker with the chest machine](docs/chest-machine.md): the smallest one for a normal server
 - [Copy a CCE shulker](docs/copy-a-cce-shulker.md): one comparator, no machine
 - [Make a CCE shulker with the 9 x 9 x 9 machine](docs/make-a-cce-shulker.md): step by step, with a picture
 - [Setup](docs/setup.md): the Java settings for the 9 x 9 x 9 machine and why they are needed

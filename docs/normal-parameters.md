@@ -1,6 +1,6 @@
 # Make a CCE shulker on a normal server
 
-This machine needs **no Java settings and no game rules**. It has a corridor you can walk into, so it also works in survival. You use it **once**. After that, [one comparator copies the shulker](copy-a-cce-shulker.md).
+This machine needs **no Java settings and no game rules**. It has a corridor you can walk into, so it also works in survival. You use it **once**. There is also a newer [chest machine](chest-machine.md), about half as big. After that, [one comparator copies the shulker](copy-a-cce-shulker.md).
 
 | | |
 |---|---|

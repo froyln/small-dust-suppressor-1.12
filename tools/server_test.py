@@ -101,7 +101,7 @@ class Server:
         s.log = open(d + '/out.log', 'w+', errors='replace')
         s.pr = subprocess.Popen([JAVA, *ARGS, '-Xmx1500m', '-cp', 'Kisde-Carpet.jar:lib/worldedit/*', 'net.minecraft.server.MinecraftServer', 'nogui'],
                                 cwd=d, stdin=subprocess.PIPE, stdout=s.log, stderr=subprocess.STDOUT, text=True)
-        s.path = d + '/out.log'; s.wait(r'Done \(', 60)
+        s.path = d + '/out.log'; s.wait(r'Done \(', 400)
 
     text = lambda s: open(s.path, errors='replace').read()
     count = lambda s, w: s.text().count(w)
