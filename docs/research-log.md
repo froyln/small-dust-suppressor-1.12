@@ -309,7 +309,7 @@ With the change, the other three rotations never overflowed. In 1.12, random cli
 
 None was found, and there is now good evidence that no small one exists. It is not a proof.
 
-**A fast simulator.** The rail turning code was copied to C++. It gave the same result as the real 1.12.2 classes in 40,000 of 40,000 random builds, and it loops with both 1.13 schematics when the 1.13 rule is on. It only knows rails and redstone blocks. From reading the code, no other 1.12 block seems able to feed a rail loop within the same tick.
+**A fast simulator.** The rail turning code was copied to C++. It gave the same result as the real 1.12.2 classes in 40,000 of 40,000 random builds, and it loops with both 1.13 schematics when the 1.13 rule is on. It only knows rails and redstone blocks. Section 23 checks the other blocks.
 
 **What 1.12 allows**
 
@@ -328,3 +328,33 @@ None was found, and there is now good evidence that no small one exists. It is n
 Both rules used the same method, partly from the same starting builds, with up to 26 rails. The builds are small changes of each other, so they are not independent.
 
 Earlier attempts in this search proved little, because they did not find the 1.13 loops either.
+
+## 23. How close 1.12 gets to a rail loop
+
+The closest builds found lack two updates. No build was found that lacks only one, and no 1.12 block was found that could supply them.
+
+**Counting the missing updates.** The search uses the 1.13 rule to find builds with a cycle. For each one it then forbids the updates that only 1.13 sends, one by one, and keeps those the cycle cannot do without. An update here means one detector rail reaching one normal rail.
+
+| Updates missing in 1.12 | Times found |
+|---|---|
+| 0 (a 1.12 loop) | 0 |
+| 1 | 0 |
+| 2 | 977,204 |
+| 3 | 67,735 |
+| 4 or more | 40,040 |
+
+Most of these are repeats or small changes of a few builds. The updates are removed in a random order, so a count can be too high, but not too low within the states checked. The cycles are in any update order. None of the ones that lack two was tested in the order the game uses.
+
+**The smallest one** has 10 rails (`nets/rails/near_loop_10_needs_2.txt`). Its normal rail at 3,4,3 must be updated by the detector rails at 4,5,3 and 3,6,3. Both are higher than the rail, so in 1.12 they never reach it. Another build lacks two updates from one detector rail to two different normal rails.
+
+Three more rounds started from these builds, with up to 24 rails. One of them also rewarded a turning detector rail at the same height as the rail that is not reached. All of them stopped at two.
+
+**Can another block pass the update on?** The code of every 1.12 block that reacts to updates was read. To help, a block must react to a rail that only turns, do it in the same tick, and count as a power source.
+
+- Redstone dust updates others only if its power changes. The shape of a detector rail does not change its power.
+- Comparators are told when a detector rail turns, but they wait for a later tick. So do repeaters, torches and observers.
+- Doors, trapdoors, fence gates, dispensers and hoppers change without updating their neighbours.
+- Powered and activator rails can switch on or off when their line turns, and they send updates, but they are not power sources, so normal rails ignore them.
+- Blocks that break or explode send an update only once.
+
+This was read, not tested in the game. It is still not a proof that no loop exists.

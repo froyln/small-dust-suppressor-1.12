@@ -12,6 +12,7 @@
 | `search/prune_net.cpp` | Removes blocks and dust that a net does not need |
 | `search/sample_rail_builds.cpp` | Makes random stacked rail builds and counts how often a detector rail makes a normal rail turn |
 | `search/search_rail_loop.cpp` | Changes a rail build step by step, and checks each one exactly for a loop that never stops |
+| `search/count_missing_updates.cpp` | Finds rail loops with the 1.13 rule and counts how many of their updates 1.12 does not send |
 | `server_test.py` | Repeats the two-comparator recipe on a copy of a real server, with real restarts |
 | `server_test_9.py` | Runs the whole 9 x 9 x 9 recipe on a copy of a real server that starts with the two Java settings |
 | `harness/LO.java` | Measures how deep the dust goes in the server tick while loading again, for both orders |
@@ -74,7 +75,7 @@ The arguments are the same as above, followed by the type number. It writes `pTY
 
 ## Rail loops
 
-Both programs use a fast copy of the rail turning code. It covers only rails and redstone blocks. The first argument is the rule: `0` for 1.12, `1` for 1.12 with the update that 1.13 added.
+These programs use a fast copy of the rail turning code. It covers only rails and redstone blocks. The first argument is the rule: `0` for 1.12, `1` for 1.12 with the update that 1.13 added.
 
 ```bash
 g++ -O3 -march=native -w -o rails tools/search/search_rail_loop.cpp
@@ -85,6 +86,9 @@ g++ -O3 -march=native -w -o rails tools/search/search_rail_loop.cpp
 g++ -O3 -march=native -w -o sample tools/search/sample_rail_builds.cpp
 # RULE SEED SECONDS SIZE_X SIZE_Z LEVELS MIX
 ./sample 0 1 45 3 3 2 45
+g++ -O3 -march=native -w -o missing tools/search/count_missing_updates.cpp
+# RULE (always 1) SEED SECONDS MAX_RAILS STEPS START
+./missing 1 1 20 14 6000 nets/rails/near_loop_10_needs_2.txt
 ```
 
 The first command must print `REAL LOOP`, the second must find cycles, and the third finds none. A cycle means that the updates never run out in at least one order. A real loop also works in the order the game uses.
