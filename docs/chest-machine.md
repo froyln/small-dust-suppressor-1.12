@@ -17,6 +17,8 @@ The smallest machine for a **normal server**: no Java settings and no game rules
 python3 tools/find_spot.py 2000 60 2000 chest
 ```
 
+Or use `/small-suppressor chest` with [the mod](../mod/README.md), version 1.3.0 or newer.
+
 There are nine schematics, one for each kind of position. **Use the one the script names**, and paste it at the **lowest corner** it prints, with no rotation or mirror. In 2,000 random positions the closest spot was 13 blocks away at most.
 
 The positions below are for `2000 60 2000`. The free side is north, and you stand east of the chest.

@@ -27,13 +27,14 @@ Only your game needs the mod. The server needs nothing and never sees the comman
 | `/small-suppressor` | the CCE shulker goes where you stand |
 | `/small-suppressor 5000 70 5000` | the CCE shulker goes near these coordinates |
 | `/small-suppressor 9x9x17 5000 70 5000` | the smaller suppressor, with less reserve |
+| `/small-suppressor chest 5000 70 5000` | the [chest machine](../docs/chest-machine.md), 9 x 9 x 10, about half as big and with 2 restarts |
 | `/small-suppressor java 5000 70 5000` | the smallest one, 9 x 9 x 9, which needs Java arguments on the server |
 
-The name also works without coordinates, like `/small-suppressor java`. `java` needs version 1.2.0 or newer.
+The name also works without coordinates, like `/small-suppressor java`. `java` needs version 1.2.0 or newer, and `chest` needs 1.3.0.
 
 ![The chat after the java command](../images/mod_chat.png)
 
-- The position is where the **CCE shulker** will be placed. That is the jukebox, in the middle of the machine. The script asks for the comparator instead, 2 blocks further south.
+- The position is where the **CCE shulker** will be placed. That is the jukebox, in the middle of the machine. The script asks for the comparator instead, 2 blocks further south. With `chest` the CCE shulker is made in the last part, beside the machine, and the chat shows that place and the chest.
 - `~` works too, like `/small-suppressor ~ ~5 ~`.
 - Without a name it uses 11 x 11 x 21.
 - The machine can be up to 15 blocks away, because only some places work. The chat shows the exact positions.
@@ -43,7 +44,7 @@ The name also works without coordinates, like `/small-suppressor java`. `java` n
 
 The placement stays in Litematica after you leave the world. The schematics are saved in `schematics/small-suppressor`.
 
-Then build it and follow the guide: [11 x 11 x 21 and 9 x 9 x 17](../docs/normal-parameters.md), or [9 x 9 x 9](../docs/make-a-cce-shulker.md).
+Then build it and follow the guide: [11 x 11 x 21 and 9 x 9 x 17](../docs/normal-parameters.md), [9 x 9 x 10 with the chest](../docs/chest-machine.md), or [9 x 9 x 9](../docs/make-a-cce-shulker.md).
 
 ## The Java arguments of the smallest one
 

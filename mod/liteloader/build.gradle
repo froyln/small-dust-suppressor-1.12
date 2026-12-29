@@ -11,7 +11,7 @@ buildscript {
 apply plugin: 'net.minecraftforge.gradle.liteloader'
 
 group = 'dev.froyln.smallsuppressor'
-version = '1.2.1'
+version = '1.3.0'
 sourceCompatibility = targetCompatibility = 1.8
 compileJava.options.encoding = 'UTF-8'
 
@@ -60,7 +60,7 @@ sourceSets.main.java.srcDir '../common'
 // The schematics are the ones of the repository
 processResources {
     from('../../schematics') {
-        include 'size_pair/*.schematic', 'size_pair9/*.schematic', 'size_9/*.schematic'
+        include 'size_pair/*.schematic', 'size_pair9/*.schematic', 'size_chest/*.schematic', 'size_9/*.schematic'
         into 'schematics'
     }
 }
@@ -71,6 +71,7 @@ litemod {
         displayName = 'Small Suppressor'
         mcversion = '1.12.2'
         version = project.version
+        revision = project.version.replace('.', '') // LiteLoader keeps the file with the highest one
         author = 'froyln'
         dependsOn = ['malilib', 'litematica']
     }

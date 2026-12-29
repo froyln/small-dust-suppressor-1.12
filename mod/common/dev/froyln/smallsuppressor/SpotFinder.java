@@ -18,6 +18,8 @@ public enum SpotFinder
 {
     BIG("11x11x21", "11x11x21", "size_pair", -4, -6, -12, 11, 11, 21, Good.PAIR),
     SMALL("9x9x17", "9x9x17", "size_pair9", -3, -5, -10, 9, 9, 17, Good.PAIR9),
+    /** The south half of SMALL, with a chest instead of the jukebox. The CCE shulker is made with a button next to it. */
+    CHEST("chest", "9x9x10", "size_chest", -3, -5, -3, 9, 9, 10, Good.PAIR9),
     /** The smallest one. It has one comparator and only works with two Java settings on the server. */
     JAVA("java", "9x9x9", "size_9", -3, -5, -4, 9, 9, 9, Good.SIZE9);
 
@@ -66,7 +68,7 @@ public enum SpotFinder
     private static final String TITLE = "\u00a76\u00a7l", TEXT = "\u00a77", POSITION = "\u00a7b", SHULKER = "\u00a7d",
             TYPE_THIS = "\u00a7a", WARNING = "\u00a7e", BULLET = "\u00a78 \u00bb ";
 
-    public static final String USAGE = TYPE_THIS + "/" + COMMAND + " " + WARNING + "[" + BIG.word + "|" + SMALL.word + "|" + JAVA.word + "] "
+    public static final String USAGE = TYPE_THIS + "/" + COMMAND + " " + WARNING + "[" + BIG.word + "|" + SMALL.word + "|" + CHEST.word + "|" + JAVA.word + "] "
             + POSITION + "[<x> <y> <z>]";
 
     /** What the player types to choose this suppressor. */
@@ -213,6 +215,7 @@ public enum SpotFinder
             example("", "where you stand"),
             example(" 5000 70 5000", "near these coordinates"),
             example(" " + SMALL.word + " 5000 70 5000", "smaller, less reserve"),
+            example(" " + CHEST.word + " 5000 70 5000", "half as big, only 2 restarts"),
             example(" " + JAVA.word + " 5000 70 5000", "smallest, needs Java arguments")
         );
     }
@@ -222,10 +225,10 @@ public enum SpotFinder
         return BULLET + TYPE_THIS + "/" + COMMAND + words + TEXT + "  " + meaning;
     }
 
-    /** The same as find(), but for the place where the CCE shulker goes. That is the jukebox, between the comparators. */
+    /** The same as find(), but for the place where the CCE shulker goes. That is the last jukebox. */
     public int[] findForShulker(int x, int y, int z)
     {
-        return this.find(x, y, z + 2);
+        return this == CHEST ? this.find(x - 1, y - 2, z + 3) : this.find(x, y, z + 2);
     }
 
     /** Copies the schematic out of the mod, because Litematica loads files and saves their path with the placement. */
@@ -257,6 +260,16 @@ public enum SpotFinder
         String south = POSITION + text(spot, 0, 0, 0);
         String add = WARNING + "a wooden plank, the comparator on it, and a lever on the plank's east side";
         String fixed = "\u00a7cDo not move, rotate or mirror it.";
+
+        if (this == CHEST)
+        {
+            return paint(title, line("CCE shulker and jukebox", SHULKER + text(spot, 1, 2, -3)),
+                line("Chest and first shulker", SHULKER + text(spot, 0, 0, -2)),
+                line("Button", POSITION + text(spot, 0, 1, -2)),
+                line("Comparator", south),
+                line("You add in this order", WARNING + "1 wooden plank, 2 lever on its east side, turned ON, 3 comparator on top"),
+                line("Restart", WARNING + "after loading, and after the comparator floats"), fixed);
+        }
 
         if (this != JAVA)
         {
