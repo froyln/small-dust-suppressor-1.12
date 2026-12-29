@@ -118,7 +118,18 @@ The same server and method, with its own eight schematics. "Two shots" stops aft
 
 The script no longer gives that last kind of spot. In some runs that worked the log showed no stack overflow although the shot was suppressed. The reason is not known.
 
-Not tested: singleplayer, a person building it by hand, and a server that is busy with other redstone.
+### 7 blocks high, `flat`
+
+The same server and method, with the final eight schematics.
+
+| Test | Worked | Server crashes |
+|---|---|---|
+| Two shots, 29 positions, 3 or 5 tries each | 121 of 121 | 0 |
+| Every step of the guide, once with each of the eight types | 8 of 8 | 0 |
+
+Per type, two shots: type 0 6, type 1 20, type 2 6, type 3 26, type 4 26, type 5 6, type 6 20, type 7 11. Earlier nets for types 1 and 6 missed and were replaced, see section 28 of the [research log](research-log.md#28-a-chest-machine-7-blocks-high).
+
+Not tested for `chest7` and `flat`: singleplayer, a person building it by hand, and a server that is busy with other redstone.
 
 ## 19 x 19 x 19 version, normal Java settings
 

@@ -457,3 +457,24 @@ The 8 x 7 x 7 net is promising, but it was only tried at this one position, whic
 **Trimming.** `PRUNE` must run at a position the net was made for, and with `TWIN` only if the net also works in the twin strip. Otherwise it removes blocks that are needed.
 
 **Nether portals, read in the code only.** A portal block that finds its frame broken removes itself and updates its neighbours at once, so a portal collapses in one nested chain without dust. One full portal reaches only 244 (section 4). Two crossing portals would share a column, but the game lights a portal only if there are no portal blocks inside its frame yet, so the second one cannot be lit. No other way to join them was found, and it was not simulated.
+
+## 28. A chest machine 7 blocks high
+
+The 8 x 7 x 7 net of section 27 worked at 2000 60 2000, so the same size was searched for all eight position types, with all 32 alignments of the low bits. Only types 3 and 5 reached enough depth at 8 wide. Types 0, 2, 4 and 7 needed 9, and types 1 and 6 needed 10.
+
+"Updates" is the number of dust updates needed to reach a depth of 1,000 in the worse of the two shots. The last column is the two shots on the server.
+
+| Type | Net width | Depth, chest shot | Updates | Worked |
+|---|---|---|---|---|
+| 1, first net | 9 | 1,126 | 6,006 | **0 of 6** |
+| 6, first net | 8 | 1,188 | 5,508 | 5 of 6 |
+| 6, second net | 9 | 1,138 | 4,877 | 15 of 20 |
+| 1, final | 10 | 1,172 | 3,820 | 20 of 20 |
+| 6, final | 10 | 1,344 | 4,471 | 20 of 20 |
+| 4, final | 9 | 1,137 | 3,919 | 26 of 26 |
+| 3, final | 8 | 1,131 | 3,970 | 26 of 26 |
+| 7, final | 9 | 1,223 | 5,097 | 11 of 11 |
+
+So depth and updates count together. Types 4 and 6 (second net) have the same depth, but the one with 1,000 more updates missed a quarter of its shots. A net with a depth of about 1,130 needs fewer than 4,000 updates. For the search, `PT` with `BOTHT=1` is the price of an update, and 60 was too low: 100 to 150 gave the final nets of types 1 and 6.
+
+The result is 8, 9 or 10 x 7 x 10 with 135 to 171 dust. That is lower than `chest7`, but not much smaller in volume, so both stay. See the [test results](test-results.md#7-blocks-high-flat).
