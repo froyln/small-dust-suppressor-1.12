@@ -514,3 +514,21 @@ Of those 31 starts, 8 ran with one server at a time, on a calmer PC (load 3 to 6
 This is the same rule as in section 28: about 4,000 updates or fewer, or much more depth. Starting the search from the best nets of *other* types, instead of refining the first net of the same type, is what fixed types 1 and 6. Type 7 has the most updates of the final nets, so it is the first one to suspect if a shot misses.
 
 **Size.** 448 to 560 blocks of volume, without the plank in front, against 560 to 700 for `flat` and 630 to 720 for `chest7`. The dust is about the same as in `flat`, because the depth needs it: the gain comes from using the empty space. A machine 7 long (8 x 7 x 7) reached only 1,081 and missed every shot, so with this kind of net 8 is probably close to the limit.
+
+## 30. Three links instead of one
+
+**The depth is the sum of the signal strengths.** In every net of section 29, the depth of the chest shot is 95 to 98% of the sum of the strengths of all its dust. So a smaller net needs stronger dust.
+
+**The switch block.** The comparator powers one dust, and the switch block keeps that dust apart from the net until the first shot is done. It stood beside the dust, over a diagonal link, so breaking it opened one link. Now it stands on top of the dust. Three dusts, one block higher, get connected at once when it is broken, so every dust of the net is closer to the comparator (`UPS=1` in the search).
+
+**Updates matter more than expected.** Nets for 2000 60 2000, two shots on the server:
+
+| Machine | Switch | Dust | Depth, block 1 / chest | Updates | Worked |
+|---|---|---|---|---|---|
+| 8 x 7 x 7 | beside | 130 | 1,285 / 1,089 | 4,039 | 1 of 3 |
+| 9 x 7 x 7 | beside | 130 | 1,285 / 1,071 | 3,617 | 3 of 3 |
+| 7 x 9 x 7 | on top | see the net | 1,205 / 1,262 | 3,486 | 3 of 3 |
+| **7 x 8 x 7** | on top | see `nets/size_tiny` | 1,100 / 1,134 | 3,713 | 3 of 3 |
+| 6 x 8 x 7 | on top | | 1,019 / 1,061 | 4,287 | 1 of 3 |
+
+So a depth of about 1,070 is enough with 3,600 updates, and 1,089 is not enough with 4,000.

@@ -13,7 +13,7 @@ bool link(int x,int y,int z,int a,int b,int c){return abs(x-a)+abs(z-c)==1&&abs(
 map<array<int,3>,int> F={{{0,0,0},0},{{0,-1,0},0},{{1,-1,0},0},{{0,0,1},2},{{0,-1,1},1},{{1,0,1},0},{{1,-1,1},2},{{1,-2,1},1},{{1,0,2},1},{{2,0,1},1},{{0,0,-1},1},{{0,1,-1},0},{{0,0,-2},0}};
 extern int EN;const int FR=getenv("FRONT")?atoi(getenv("FRONT")):0,LEN=getenv("LEN")?atoi(getenv("LEN")):99;bool WK=getenv("WK")!=0;bool walk(int x,int y,int z){return x>=1&&z==-1&&y>=0&&y<=1;}
 bool open_(int x,int y,int z){z=lz(z);if(z+FR>=LEN)return true;if(FR&&z<0&&((x==1&&(y==-1||y==2))))return true;return z<=0&&y>=0&&y<=1&&x>=0&&x<=1;}
-bool noDust(int x,int y,int z){z=lz(z);return man(x,y,z,0,0,0)<=2||link(x,y,z,0,0,1)||man(x,y,z,0,0,-1)==1||man(x,y,z,0,1,-1)==1||man(x,y,z,0,-1,0)==1||man(x,y,z,0,0,-2)==1;}
+bool noDust(int x,int y,int z){z=lz(z);if(getenv("UPS")&&x==0&&y==2&&z==1)return true;return man(x,y,z,0,0,0)<=2||link(x,y,z,0,0,1)||man(x,y,z,0,0,-1)==1||man(x,y,z,0,1,-1)==1||man(x,y,z,0,-1,0)==1||man(x,y,z,0,0,-2)==1;}
 vector<u8> sb_,sc_,dst;vector<int> tg[3];const int NM=getenv("TWIN")?3:2;/* TWIN: also measure the strip 8 further, 8 low bits further */struct Q{int nb[8],n,b[3],rb[16],m;};vector<u8> un;vector<Q> q_;vector<int> pw,lst,tb,tw;long tot,t12,vis;const int DP[]={800,1000,1200,1400,1600,1800,2000,2200};long at_[8];inline long met(){return max(vis,tot/6);}const int TD=getenv("TD")?atoi(getenv("TD")):1150;int on;int dep,mx;long st;bool over;
 struct Dz{size_t n=0;size_t size()const{return n;}} d;
 inline u8 T(int x,int y,int z){return in(x,y,z)?ty[id(x,y,z)]:0;}
@@ -31,23 +31,23 @@ void at(int x,int y,int z){int j=DI(x,y,z);if(j>=0)nc(j);}
 void rs(){dep=mx=0;tot=0;vis=0;fill(at_,at_+8,0);t12=99999;st=0;over=false;}
 void ru(){for(int c:lst)un[c]=nx(c)!=pw[c];}
 int res[4],up,sumB,sumC;long tt[4];double PT=getenv("PT")?atof(getenv("PT")):0;int CB=getenv("CB")?atoi(getenv("CB")):99999;
-int EN=getenv("EN")?atoi(getenv("EN")):1;void qs(int v){ty[id(1,0,zf(1))]=v;if(EN>1)ty[id(0,0,2)]=v;if(EN>2)ty[id(-1,0,1)]=v;}
+int EN=getenv("EN")?atoi(getenv("EN")):1;const bool UPS=getenv("UPS")!=0;/* UPS: the switch block is above the first dust, and opens three links */const int UX[3]={-1,1,0},UZ[3]={1,1,2};void qs(int v){if(UPS){ty[id(0,1,zf(1))]=v;return;}ty[id(1,0,zf(1))]=v;if(EN>1)ty[id(0,0,2)]=v;if(EN>2)ty[id(-1,0,1)]=v;}
 void lev(){for(int k=0;k<6;k++)at(1+NX[k],-1+NY[k],ZC+NZ[k]);}
 int both=0;bool S2=getenv("BOTH")!=0;double thr=-1e9,curB=1e9;unsigned long long hs,chs=0;vector<int> uf;int fnd(int a){while(uf[a]!=a)a=uf[a]=uf[uf[a]];return a;}
 inline unsigned long long mixh(unsigned long long a){a^=a>>31;a*=0x9E3779B97F4A7C15ull;a^=a>>29;a*=0xBF58476D1CE4E5B9ull;return a^(a>>32);}
 void hsh(int A,int r_,int salt){for(int c:lst)uf[c]=c;for(int c:lst){Q&q=q_[c];for(int k=0;k<q.n;k++)uf[fnd(c)]=fnd(q.nb[k]);}
  // cells reached by any source; everything else never changes power
- static vector<char> live;live.assign(P,0);live[fnd(A)]=live[fnd(r_)]=1;if(EN>1&&DI(0,-1,2)>=0)live[fnd(DI(0,-1,2))]=1;if(EN>2&&DI(-1,-1,1)>=0)live[fnd(DI(-1,-1,1))]=1;for(int c:lst)if(sb_[c])live[fnd(c)]=1;
+ static vector<char> live;live.assign(P,0);live[fnd(A)]=live[fnd(r_)]=1;if(EN>1&&DI(0,-1,2)>=0)live[fnd(DI(0,-1,2))]=1;if(EN>2&&DI(-1,-1,1)>=0)live[fnd(DI(-1,-1,1))]=1;for(int c:lst)if(sb_[c])live[fnd(c)]=1;if(UPS)for(int k=0;k<3;k++){int j=DI(UX[k],1,zf(UZ[k]));if(j>=0)live[fnd(j)]=1;}
  for(int c:lst)if(live[fnd(c)]){unsigned long long h=c*8+salt+1;Q&q=q_[c];for(int k=0;k<q.n;k++)h=mixh(h)+q.nb[k]+1;hs+=mixh(h);}}
 double LA=getenv("LA")?atof(getenv("LA")):0;double curS=1e9;double WB=getenv("WB")?atof(getenv("WB")):1,WC=getenv("WC")?atof(getenv("WC")):1;double score(){return WB*min(CB,min(res[0],res[1]))+WC*min(CB,min(res[2],res[3]))+LA*sumB-PT*(getenv("BOTHT")?max(tt[0],tt[1])+max(tt[2],tt[3]):max(tt[2],tt[3]))/1000.;}
 const double BAD=-1e7;void keep(int i,int m){if(m<2){res[i+m]=mx;tt[i+m]=t12;}else{res[i+1]=min(res[i+1],mx);tt[i+1]=max(tt[i+1],t12);}}
 double run(){static int UL=getenv("UP")?atoi(getenv("UP")):900;hs=0;qs(1);build(both||S2,true);int A=DI(0,0,zf(1)),r_=DI(1,-1,zf(1));if(A<0||r_<0)return BAD;uf.resize(P);if(!both)hsh(A,r_,1);
  qs(0);build(false,false);if(!both){hsh(A,r_,3);if(hs==chs)return -1;}
- hold=true;pw[A]=15;rs();a32=false;on=0;ru();nc(r_);if(EN>1)at(0,-1,2);if(EN>2)at(-1,-1,1);if(over)return BAD;up=mx;if(up>UL)return BAD;vector<int> s=pw;sumC=0;for(int p:s)sumC+=p;hold=false;for(int m=0;m<(both||S2?NM:1);m++){pw=s;a32=m;rs();ru();nc(A);if(over)return BAD;keep(2,m);}if(!both&&!S2){res[3]=res[2];tt[3]=tt[2];}
+ hold=true;pw[A]=15;rs();a32=false;on=0;ru();if(UPS)for(int k=0;k<3;k++)at(UX[k],1,zf(UZ[k]));else nc(r_);if(EN>1)at(0,-1,2);if(EN>2)at(-1,-1,1);if(over)return BAD;up=mx;if(up>UL)return BAD;vector<int> s=pw;sumC=0;for(int p:s)sumC+=p;hold=false;for(int m=0;m<(both||S2?NM:1);m++){pw=s;a32=m;rs();ru();nc(A);if(over)return BAD;keep(2,m);}if(!both&&!S2){res[3]=res[2];tt[3]=tt[2];}
  if(!both){double b=curB*1.1;if(WB*b+WC*min(res[2],res[3])+LA*curS*1.1<thr)return BAD;}
  qs(1);build(false,false);qs(0);fill(pw.begin(),pw.end(),0);hold=true;pw[A]=15;rs();a32=false;on=1;ru();lev();if(over)return BAD;up=max(up,mx);if(up>UL)return BAD;s=pw;sumB=0;for(int p:s)sumB+=p;
  for(int m=0;m<(both||S2?NM:1);m++){pw=s;a32=m;rs();on=0;ru();TR=m==0&&getenv("TRACE");if(TR)for(int c:lst)printf("D %d %d %d %d %d\n",c,c%W+X0,c/(W*L)+Y0,c/W%L-R,s[c]);lev();if(TR){printf("E %d\n",mx);exit(0);}if(over)return BAD;keep(0,m);}if(!both&&!S2){res[1]=res[0];tt[1]=tt[0];}return score();}
-int main(int c,char**a){X0=atoi(a[1]);X1=atoi(a[2]);Y0=atoi(a[3]);Y1=atoi(a[4]);R=atoi(a[5]);OX=atoi(a[6]);OZ=atoi(a[7]);ZC=-S*(R-FR);if(FR){F[{-1,1,-2}]=1;}OZ-=ZC;unsigned sd=atoi(a[8]);double secs=atof(a[9]);W=X1-X0+1;L=2*R+1;H=Y1-Y0+1;P=W*L*H;ty.assign(P,0);fx.assign(P,0);init();mt19937 r(sd);if(EN>1){F[{0,-1,2}]=2;F[{0,-2,2}]=1;F[{0,0,2}]=0;}if(EN>2){F[{-1,-1,1}]=2;F[{-1,-2,1}]=1;F[{-1,0,1}]=0;}
+int main(int c,char**a){X0=atoi(a[1]);X1=atoi(a[2]);Y0=atoi(a[3]);Y1=atoi(a[4]);R=atoi(a[5]);OX=atoi(a[6]);OZ=atoi(a[7]);ZC=-S*(R-FR);if(FR){F[{-1,1,-2}]=1;}if(UPS){F.erase({1,0,2});F.erase({2,0,1});F[{1,0,1}]=F[{-1,0,1}]=F[{0,0,2}]=1;F[{0,1,1}]=0;for(int k=0;k<3;k++)F[{UX[k],1,UZ[k]}]=2;}OZ-=ZC;unsigned sd=atoi(a[8]);double secs=atof(a[9]);W=X1-X0+1;L=2*R+1;H=Y1-Y0+1;P=W*L*H;ty.assign(P,0);fx.assign(P,0);init();mt19937 r(sd);if(EN>1){F[{0,-1,2}]=2;F[{0,-2,2}]=1;F[{0,0,2}]=0;}if(EN>2){F[{-1,-1,1}]=2;F[{-1,-2,1}]=1;F[{-1,0,1}]=0;}
  if(a[10][0]!='-'){if(getenv("FILL"))for(int y=Y0;y<=Y1;y++)for(int z=-R;z<=R;z++)for(int x=X0;x<=X1;x++)ty[id(x,y,z)]=(y+100)%2==0?(r()%10<6?1:0):(r()%10<7?2:0);ifstream f(a[10]);int x0,x1,y0,y1,r0;string g;f>>x0>>x1>>y0>>y1>>r0>>g;int w=x1-x0+1,l=2*r0+1;for(size_t i=0;i<g.size();i++){int x=x0+i%w,z=(int)(i/w%l)-r0+(getenv("FF")?r0-R:getenv("CEN")?ZC:ZC+S*r0),y=y0+i/(w*l);if(in(x,y,z))ty[id(x,y,z)]=g[i]-'0';}}
  else for(int y=Y0;y<=Y1;y++)for(int z=-R;z<=R;z++)for(int x=X0;x<=X1;x++)ty[id(x,y,z)]=(y+100)%2==0?(r()%10<6?1:0):(r()%10<7?2:0);
  for(int y=Y0;y<=Y1;y++)for(int z=-R;z<=R;z++)for(int x=X0;x<=X1;x++){int i=id(x,y,z);auto f=F.find({x,y,lz(z)});if(f!=F.end()){ty[i]=f->second;fx[i]=1;}else if(open_(x,y,z)){ty[i]=0;fx[i]=1;}else if(noDust(x,y,z)){if(ty[i]==2)ty[i]=0;fx[i]=2;}}

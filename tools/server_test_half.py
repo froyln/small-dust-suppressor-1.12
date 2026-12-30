@@ -75,7 +75,7 @@ def main():
     src, d, base, runs = sys.argv[1], os.path.abspath(sys.argv[2]), sys.argv[3], int(sys.argv[4]); t.setup(src, d); n.schematic = schematic; tally = [0, 0, 0, 0]
     for a in sys.argv[5:]:
         spot = tuple(map(int, a.split(','))); kind = find_spot.works(*spot, SIZE); assert kind is not None, spot
-        t.O[:] = [p - q for p, q in zip(spot, n.C)]; n.build(d, base, spot, kind); t.world(d, d + '/built'); v, b = t.session(d); print(f'type {kind} {a}', load(v, b), flush=True); v.stop(); shutil.rmtree(d + '/ready', ignore_errors=True); shutil.copytree(d + '/world', d + '/ready')
+        t.O[:] = [p - q for p, q in zip(spot, n.C)]; n.SWITCH = (2000, 61, 2001) if schematic(kind).get((0, 1, 1)) == (5, 0) else (2001, 60, 2001); n.build(d, base, spot, kind); t.world(d, d + '/built'); v, b = t.session(d); print(f'type {kind} {a}', load(v, b), flush=True); v.stop(); shutil.rmtree(d + '/ready', ignore_errors=True); shutil.copytree(d + '/world', d + '/ready')
         for i in range(runs):
             if not i or not os.environ.get('SHOTS'):
                 t.world(d, d + '/ready'); v, b = t.session(d); r, ok = float_(v, b); v.stop(); print(f'type {kind} float {i+1}: {r}', flush=True); shutil.rmtree(d + '/fl', ignore_errors=True); shutil.copytree(d + '/world', d + '/fl')

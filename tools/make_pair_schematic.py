@@ -56,7 +56,9 @@ def chest(south):
 def wrapped(net):
     """Return the chest machine whose net also fills the space around the chest. The net file starts at z = -2."""
     blocks = {(x, y, z - 2): IDS[d] for (x, y, z), d in cells(net, 1) if d != '0'}
-    parts = {(0, 0, -2): (54, 5), (0, 1, -1): (69, 13), (1, 0, 1): (5, 0)}
+    # the switch block is above the first dust in the newer nets, where it opens three links instead of one
+    switch = (0, 1, 1) if (1, 0, 1) in blocks else (1, 0, 1)
+    parts = {(0, 0, -2): (54, 5), (0, 1, -1): (69, 13), switch: (5, 0)}
     assert not parts.keys() & blocks.keys(), 'the net overlaps a fixed part'
     # you load, break and place everything through this opening, from the north
     assert not {(1, y, z) for y in (-1, 0, 1, 2) for z in (-2, -1)} & blocks.keys(), 'the opening is blocked'
