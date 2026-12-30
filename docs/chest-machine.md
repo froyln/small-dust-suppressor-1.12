@@ -1,6 +1,8 @@
-# Make a CCE shulker with the chest machine
+# Make a CCE shulker with a chest machine
 
-The smallest machine for a **normal server**: no Java settings and no game rules. It breaks a chest instead of a jukebox, so the big shot needs no music disc. You use it **once**. It also leaves you a small suppressor that you can use again: a button.
+The smallest machines for a **normal server**: no Java settings and no game rules. You break a chest instead of a jukebox, so the big shot needs no music disc. You use the machine **once**. It also leaves you a small suppressor that you can use again: a button.
+
+This page describes `chest`, the one with the most reserve. The [smaller versions](#the-smaller-versions) use the same steps.
 
 | | |
 |---|---|
@@ -18,13 +20,6 @@ python3 tools/find_spot.py 2000 60 2000 chest
 ```
 
 Or use `/small-suppressor chest` with [the mod](../mod/README.md), version 1.3.0 or newer.
-
-**Smaller versions:** write `chest7` instead of `chest` for a machine of 7 x 9 x 10, or 8 x 9 x 10 for types 0, 1 and 4. It needs 155 to 174 dust, 88 to 134 terracotta and 65 to 101 slabs, and every step below is the same. Write `flat` for a machine that is only 7 blocks high: 8 x 7 x 10 for types 3 and 5, 10 x 7 x 10 for types 1 and 6, and 9 x 7 x 10 for the others. It needs 135 to 171 dust, 87 to 126 terracotta and 56 to 86 slabs. Each has eight schematics, and the mod has them since version 1.4.0. Both worked in every test at the positions the script gives, but they have less reserve, so use `chest` if you have the space.
-
-**The smallest version:** write `mini`. Its net also fills the space around the chest. It is 7 wide and 9 high, and its length depends on the position: 7 x 9 x 6 for types 3 and 5, 7 x 9 x 7 for types 2, 4 and 6, and 7 x 9 x 8 for types 0, 1 and 7, plus one plank in front. It needs 116 to 149 dust, 62 to 99 terracotta and 53 to 75 slabs. With the mod, use `/small-suppressor mini`, version 1.5.0 or newer. The steps are the same, with two differences:
-
-- **The switch block is at 2000 61 2001**, on top of the first dust, not at 2001 60 2001.
-- **You do everything from the north side**, through an opening 1 block wide next to the chest. From there you see about 40% of the top of block 1: the corner far from you, on the side of the lever. Click there to place the comparator.
 
 There are nine schematics, one for each kind of position. **Use the one the script names**, and paste it at the **lowest corner** it prints, with no rotation or mirror. In 2,000 random positions the closest spot was 13 blocks away at most.
 
@@ -44,6 +39,24 @@ The positions below are for `2000 60 2000`. The free side is north, and you stan
 | Second plank | 2001 61 1998 | no |
 | Second comparator, on the second plank, back towards the jukebox | 2001 62 1998 | no |
 | Jukebox | 2001 62 1997 | no |
+
+## The smaller versions
+
+Write the name instead of `chest`, in the script or in the mod. The three smaller ones have eight schematics each.
+
+| Name | Size | Dust | Terracotta | Slabs | Mod version |
+|---|---|---|---|---|---|
+| `chest` | 9 x 9 x 10 | 193 to 218 | 131 to 157 | 87 to 101 | 1.3.0 |
+| `chest7` | 7 x 9 x 10, or 8 x 9 x 10 for types 0, 1 and 4 | 155 to 174 | 88 to 134 | 65 to 101 | 1.4.0 |
+| `flat` | 8 x 7 x 10 for types 3 and 5, 10 x 7 x 10 for types 1 and 6, 9 x 7 x 10 for the others | 135 to 171 | 87 to 126 | 56 to 86 | 1.4.0 |
+| `mini` | 7 x 9 x 6 for types 3 and 5, 7 x 9 x 7 for types 2, 4 and 6, 7 x 9 x 8 for types 0, 1 and 7, plus one plank in front | 116 to 149 | 62 to 99 | 53 to 75 | 1.5.0 |
+
+All worked in every test at the positions the script gives, see the [test results](test-results.md#summary). They have less reserve, so use `chest` if you have the space.
+
+**`mini` has two differences:**
+
+- **The switch block is at 2000 61 2001**, on top of the first dust, not at 2001 60 2001.
+- **You do everything from the north side**, through an opening 1 block wide next to the chest. From there you see about 40% of the top of block 1: the corner far from you, on the side of the lever. Click there to place the comparator.
 
 ## Part 1: the big shot
 
@@ -84,4 +97,4 @@ An error is harmless only when a player causes it. **If the game itself updates 
 
 ## How it works
 
-See section 26 of the [research log](research-log.md#26-a-chest-instead-of-the-jukebox-and-a-button-as-the-suppressor).
+See [the paper](paper.md), sections 4 to 6, or [the code behind the chest and the button](minecraft-code.md#the-chest-machine).

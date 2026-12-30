@@ -2,22 +2,7 @@
 
 All files are `.schematic` for Minecraft 1.12. Do not rotate or mirror them, because redstone dust depends on its coordinates.
 
-## Current machine: 9 x 9 x 9
-
-Pick the file with [the position script](../docs/use-the-script.md). A version pasted at the wrong place is usually too weak.
-
-| File | Dust | Cyan terracotta | Stone slabs (top half) |
-|---|---|---|---|
-| [size_9/type0.schematic](size_9/type0.schematic) | 245 | 183 | 99 |
-| [size_9/type1.schematic](size_9/type1.schematic) | 253 | 159 | 122 |
-| [size_9/type2.schematic](size_9/type2.schematic) | 239 | 155 | 109 |
-| [size_9/type3.schematic](size_9/type3.schematic) | 244 | 141 | 130 |
-| [size_9/type4.schematic](size_9/type4.schematic) | 224 | 148 | 101 |
-| [size_9/type5.schematic](size_9/type5.schematic) | 251 | 148 | 136 |
-| [size_9/type6.schematic](size_9/type6.schematic) | 246 | 149 | 118 |
-| [size_9/type7.schematic](size_9/type7.schematic) | 250 | 164 | 113 |
-
-Each one also has a jukebox, the lever that stays ON and the first switch block. You add block 1, the comparator and the second lever yourself, see [make a CCE shulker](../docs/make-a-cce-shulker.md).
+Pick the file with [the position script](../docs/use-the-script.md) or [the mod](../mod/README.md). A version pasted at the wrong place is usually too weak.
 
 The terracotta can be any full solid block, and the slabs any slab in the top half. Do not swap one for the other: a full block cuts the dust connection next to it, and a slab does not.
 
@@ -25,9 +10,11 @@ Some blocks have no dust on them. They are needed, because they cut connections.
 
 To remove a pasted machine with `/fill ... air`, repeat the command until it reports filled blocks. Breaking the net overflows the stack, which can stop the command with an "unknown error".
 
-## Normal server: one comparator and a chest, 9 x 9 x 10
+## Chest machines
 
-Needs no Java settings. The script picks it when you add `chest`. See [the guide](../docs/chest-machine.md). Each one also has the chest, the lever that stays ON, the switch block and two planks for the last part.
+They need no Java settings. The script picks them when you add `chest`, `chest7`, `flat` or `mini`. See [the guide](../docs/chest-machine.md). Each one also has the chest, the lever that stays ON, the switch block and two planks for the last part.
+
+### `chest`, 9 x 9 x 10
 
 | File | Dust | Cyan terracotta | Stone slabs (top half) |
 |---|---|---|---|
@@ -41,7 +28,48 @@ Needs no Java settings. The script picks it when you add `chest`. See [the guide
 | [size_chest/type7.schematic](size_chest/type7.schematic) | 197 | 131 | 101 |
 | [size_chest/type8.schematic](size_chest/type8.schematic) | 207 | 146 | 98 |
 
-## Normal server: two comparators, 11 x 11 x 21
+### `chest7`, narrower
+
+| File | Size | Dust | Cyan terracotta | Stone slabs (top half) |
+|---|---|---|---|---|
+| [size_chest7/type0.schematic](size_chest7/type0.schematic) | 8 x 9 x 10 | 167 | 134 | 65 |
+| [size_chest7/type1.schematic](size_chest7/type1.schematic) | 8 x 9 x 10 | 174 | 130 | 82 |
+| [size_chest7/type2.schematic](size_chest7/type2.schematic) | 7 x 9 x 10 | 159 | 88 | 101 |
+| [size_chest7/type3.schematic](size_chest7/type3.schematic) | 7 x 9 x 10 | 157 | 102 | 88 |
+| [size_chest7/type4.schematic](size_chest7/type4.schematic) | 8 x 9 x 10 | 165 | 127 | 71 |
+| [size_chest7/type5.schematic](size_chest7/type5.schematic) | 7 x 9 x 10 | 160 | 107 | 80 |
+| [size_chest7/type6.schematic](size_chest7/type6.schematic) | 7 x 9 x 10 | 162 | 101 | 86 |
+| [size_chest7/type7.schematic](size_chest7/type7.schematic) | 7 x 9 x 10 | 155 | 111 | 82 |
+
+### `flat`, 7 blocks high
+
+| File | Size | Dust | Cyan terracotta | Stone slabs (top half) |
+|---|---|---|---|---|
+| [size_flat/type0.schematic](size_flat/type0.schematic) | 9 x 7 x 10 | 155 | 123 | 68 |
+| [size_flat/type1.schematic](size_flat/type1.schematic) | 10 x 7 x 10 | 153 | 118 | 69 |
+| [size_flat/type2.schematic](size_flat/type2.schematic) | 9 x 7 x 10 | 151 | 126 | 56 |
+| [size_flat/type3.schematic](size_flat/type3.schematic) | 8 x 7 x 10 | 135 | 87 | 78 |
+| [size_flat/type4.schematic](size_flat/type4.schematic) | 9 x 7 x 10 | 142 | 106 | 75 |
+| [size_flat/type5.schematic](size_flat/type5.schematic) | 8 x 7 x 10 | 142 | 105 | 67 |
+| [size_flat/type6.schematic](size_flat/type6.schematic) | 10 x 7 x 10 | 171 | 116 | 86 |
+| [size_flat/type7.schematic](size_flat/type7.schematic) | 9 x 7 x 10 | 154 | 101 | 80 |
+
+### `mini`, the smallest
+
+The size includes the plank in front.
+
+| File | Size | Dust | Cyan terracotta | Stone slabs (top half) |
+|---|---|---|---|---|
+| [size_mini/type0.schematic](size_mini/type0.schematic) | 7 x 9 x 9 | 144 | 99 | 71 |
+| [size_mini/type1.schematic](size_mini/type1.schematic) | 7 x 9 x 9 | 139 | 83 | 73 |
+| [size_mini/type2.schematic](size_mini/type2.schematic) | 7 x 9 x 8 | 136 | 82 | 75 |
+| [size_mini/type3.schematic](size_mini/type3.schematic) | 7 x 9 x 7 | 116 | 62 | 68 |
+| [size_mini/type4.schematic](size_mini/type4.schematic) | 7 x 9 x 8 | 142 | 98 | 67 |
+| [size_mini/type5.schematic](size_mini/type5.schematic) | 7 x 9 x 7 | 120 | 83 | 53 |
+| [size_mini/type6.schematic](size_mini/type6.schematic) | 7 x 9 x 8 | 136 | 94 | 60 |
+| [size_mini/type7.schematic](size_mini/type7.schematic) | 7 x 9 x 9 | 149 | 94 | 72 |
+
+## Two comparators: `11x11x21` and `9x9x17`
 
 Needs no Java settings. The script picks it when you add `pair`. See [the guide](../docs/normal-parameters.md).
 
@@ -71,15 +99,24 @@ The same at 9 x 9 x 17, with less reserve. The script picks it when you add `pai
 | [size_pair9/type7.schematic](size_pair9/type7.schematic) | 366 | 242 | 186 |
 | [size_pair9/type8.schematic](size_pair9/type8.schematic) | 394 | 258 | 205 |
 
-## Replaced: 19 x 19 x 19
+## `java`: 9 x 9 x 9, with Java settings
 
-Made for normal Java settings, but it misses every shot in some server starts. Use the one above.
+The script picks it when you add no name.
 
 | File | Dust | Cyan terracotta | Stone slabs (top half) |
 |---|---|---|---|
-| [size_19/type5.schematic](size_19/type5.schematic) | 1812 | 1148 | 836 |
+| [size_9/type0.schematic](size_9/type0.schematic) | 245 | 183 | 99 |
+| [size_9/type1.schematic](size_9/type1.schematic) | 253 | 159 | 122 |
+| [size_9/type2.schematic](size_9/type2.schematic) | 239 | 155 | 109 |
+| [size_9/type3.schematic](size_9/type3.schematic) | 244 | 141 | 130 |
+| [size_9/type4.schematic](size_9/type4.schematic) | 224 | 148 | 101 |
+| [size_9/type5.schematic](size_9/type5.schematic) | 251 | 148 | 136 |
+| [size_9/type6.schematic](size_9/type6.schematic) | 246 | 149 | 118 |
+| [size_9/type7.schematic](size_9/type7.schematic) | 250 | 164 | 113 |
 
-## Backup: 13 x 13 x 13
+Each one also has a jukebox, the lever that stays ON and the first switch block. You add block 1, the comparator and the second lever yourself, see [make a CCE shulker](../docs/make-a-cce-shulker.md).
+
+## `java` with more reserve: 13 x 13 x 13
 
 These have about 30% more reserve. The script picks them when you add `13`.
 
@@ -95,6 +132,14 @@ These have about 30% more reserve. The script picks them when you add `13`.
 | [size_13/type5.schematic](size_13/type5.schematic) | 501 | 295 | 249 |
 | [size_13/type6.schematic](size_13/type6.schematic) | 547 | 351 | 242 |
 | [size_13/type7.schematic](size_13/type7.schematic) | 468 | 310 | 192 |
+
+## Replaced: 19 x 19 x 19
+
+Made for normal Java settings, but it misses every shot in some server starts. Use a machine from the lists above.
+
+| File | Dust | Cyan terracotta | Stone slabs (top half) |
+|---|---|---|---|
+| [size_19/type5.schematic](size_19/type5.schematic) | 1812 | 1148 | 836 |
 
 ## Older machines
 

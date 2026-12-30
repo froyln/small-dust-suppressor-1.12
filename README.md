@@ -1,81 +1,83 @@
-# dust-suppressor
+# Small dust suppressor for Minecraft 1.12.2
 
-A small **Minecraft 1.12.2** update suppressor made of redstone dust that **resets its own redstone**. It was made to create a CCE (ClassCastException) shulker box, without a huge rail suppressor.
+A small update suppressor made of redstone dust that **resets its own redstone**. It was made to create a CCE (ClassCastException) shulker box without a huge rail suppressor. The smallest one is **7 x 9 x 6 blocks**.
 
-![Both sizes](images/both_machines.png)
+![The seven machines at the same scale](images/paper/machines.png)
 
-| | [11 x 11 x 21](schematics/size_pair) | [9 x 9 x 17](schematics/size_pair9) |
-|---|---|---|
-| Position | near any coordinates, in any dimension | same |
-| Closest spot | 5 blocks away in the middle case, 15 at most | 4 in the middle case, 14 at most |
-| Redstone dust | 581 to 664 | 366 to 394 |
-| Reserve | more, **start with this one** | less |
-| Snow, torches, pistons, rails | none | none |
-| Java settings, game rules | none | none |
+**You need a machine only once.** After that, [one comparator copies the CCE shulker](docs/copy-a-cce-shulker.md), for free.
 
-**The dust net recharges by itself.** For each side you put back a block, a comparator, a lever and a "switch" block.
+## Which one?
 
-## Quick start with the mod
+| Name | Size | Dust | Server restarts | Choose it when |
+|---|---|---|---|---|
+| [`chest`](docs/chest-machine.md) | 9 x 9 x 10 | 193 to 218 | 2 | **you have a normal server. Start with this one** |
+| [`mini`](docs/chest-machine.md#the-smaller-versions) | 7 x 9 x 6 to 8 | 116 to 149 | 2 | you want the smallest one |
+| [`flat`](docs/chest-machine.md#the-smaller-versions) | 8 to 10 x 7 x 10 | 135 to 171 | 2 | it must be low |
+| [`chest7`](docs/chest-machine.md#the-smaller-versions) | 7 or 8 x 9 x 10 | 155 to 174 | 2 | it must be narrow |
+| [`11x11x21`](docs/normal-parameters.md) | 11 x 11 x 21 | 581 to 664 | 3 | you play in singleplayer, or want the most tested one |
+| [`9x9x17`](docs/normal-parameters.md) | 9 x 9 x 17 | 366 to 394 | 3 | the same, smaller, with less reserve |
+| [`java`](docs/make-a-cce-shulker.md) | 9 x 9 x 9 | 224 to 253 | none | you can change the [Java settings](docs/setup.md) of the server |
 
-With Litematica on LiteLoader, Forge or Ornithe, [the mod](mod/README.md) does the first two steps below for you. **[Download](https://github.com/froyln/small-dust-suppressor-1.12/releases/latest)**
+All of them work near any coordinates, in any dimension. The closest place is usually 4 to 7 blocks away and 16 at most. None needs snow, torches, pistons or rails.
+
+The first four are chest machines. A script tested them on a dedicated server. **Nobody has reported building one by hand yet, and they are not tested in singleplayer.** Smaller ones have less reserve. Try it in a copy of your world first.
+
+## With the mod
+
+With Litematica on LiteLoader, Forge or Ornithe, [the mod](mod/README.md) finds the place and loads the schematic for you. **[Download](https://github.com/froyln/small-dust-suppressor-1.12/releases/latest)**
 
 ```
-/small-suppressor
-/small-suppressor 5000 70 5000
+/small-suppressor chest
+/small-suppressor mini 5000 70 5000
 ```
 
-Without coordinates, the CCE shulker goes where you stand.
+Without coordinates, the CCE shulker goes where you stand. Without a name, it uses `11x11x21`. `mini` needs version 1.5.0 of the mod.
 
-## Quick start without the mod
+## Without the mod
 
-1. Choose where you want it and ask for the closest spot, for example near `5000 70 5000`:
+1. Ask for the closest place, for example near `5000 70 5000`:
    ```bash
-   python3 tools/find_spot.py 5000 70 5000 pair
+   python3 tools/find_spot.py 5000 70 5000 chest
    ```
-   Write `pair9` instead of `pair` for the smaller size.
-2. Paste the schematic it names at the lowest corner it prints. Do not rotate or mirror it.
-3. Follow [the guide](docs/normal-parameters.md). It needs 3 server restarts.
+   Write the name from the table. Two are different here: `pair` is `11x11x21` and `pair9` is `9x9x17`. Without a name you get `java`.
+2. Paste the schematic it names at the lowest corner it prints. **Do not move, rotate or mirror it.**
+3. Follow the guide of that machine, linked in the table.
 
-## New: a chest instead of the jukebox
+**Why so many schematics?** Redstone dust updates in an order that depends on its coordinates, so one file cannot work everywhere. The eight or nine files of each size cover the whole world, and the script picks the right one. See [positions](docs/positions.md).
 
-The [chest machine](docs/chest-machine.md) is about half as big: **9 x 9 x 10, with 193 to 218 dust**. It also needs no Java settings, only 2 restarts, and no disc for the big shot. It leaves you a button that works as a small suppressor you can use again.
+## How it works
 
-```bash
-python3 tools/find_spot.py 5000 70 5000 chest
-```
+Read **[the paper](docs/paper.md)** ([PDF](docs/paper.pdf)): how each suppressor works, how they were found and what was tested. In short:
 
-Write `chest7` for a smaller size: **7 x 9 x 10 or 8 x 9 x 10, depending on the position, with 155 to 174 dust**. Write `flat` for one that is only 7 blocks high: **8, 9 or 10 x 7 x 10, with 135 to 171 dust**. Both have less reserve. Write `mini` for the smallest one: **7 x 9 x 6 to 7 x 9 x 8, with 116 to 149 dust**. You use it through a narrow opening from the north, and it is not in the mod yet.
+1. Breaking a block pops a lever. A net of dust loses its power in more than a thousand nested steps, and Java's stack overflows. The game stops there, so the comparator above is never updated and floats.
+2. The floating comparator charges the same net again.
+3. Breaking the chest updates the comparator, and the stack overflows a second time. The block is gone, but its data stays.
+4. A shulker box placed there gets the wrong data. A button above it now throws an error on every update. That button is a small suppressor that never runs out, and it makes the CCE shulker.
 
-With version 1.5.0 of the mod, use `/small-suppressor chest`, `chest7`, `flat` or `mini`. Version 1.4.0 does not have `mini`, and 1.3.0 only has `chest`. The machines are tested on a dedicated server, not in singleplayer yet.
-
-**Why nine schematics?** Redstone dust updates in an order that depends on its coordinates, so one file cannot work everywhere. The nine together cover the whole world, and the script picks the right one. See [positions](docs/positions.md).
-
-**Already have one CCE shulker?** You never need a machine again: [copy it](docs/copy-a-cce-shulker.md) with one comparator and one jukebox, for free.
-
-Try it in a copy of your world first.
-
-## Even smaller, with Java settings
-
-![The 9 x 9 x 9 machine](images/self_reset_overview.png)
-
-The 9 x 9 x 9 machine also recharges by itself and works near any coordinates, but only with two [Java launch settings](docs/setup.md). With the mod, use `/small-suppressor java`, and the chat shows the settings. With the script, run it without `pair`. Then follow [this guide](docs/make-a-cce-shulker.md). If it misses often, add `13` for the 13 x 13 x 13 one with more reserve.
+**[Video](video/how-it-works.mp4)**, 4 and a half minutes with captions. It shows the older `11x11x21` machine, which uses a jukebox instead of a chest.
 
 ## Documentation
 
-**[Watch the video](video/how-it-works.mp4)**: how the two-comparator machine works and the full recipe in game, 4 and a half minutes with captions
+**Guides**
 
-- [Make a CCE shulker with the main machine](docs/normal-parameters.md): normal server, survival, nothing to change
-- [Make a CCE shulker with the chest machine](docs/chest-machine.md): the smallest one for a normal server
+- [Chest machines](docs/chest-machine.md): `chest`, `chest7`, `flat` and `mini`
+- [Two-comparator machines](docs/normal-parameters.md): `11x11x21` and `9x9x17`
+- [The 9 x 9 x 9 machine](docs/make-a-cce-shulker.md) and its [Java settings](docs/setup.md)
 - [Copy a CCE shulker](docs/copy-a-cce-shulker.md): one comparator, no machine
-- [Make a CCE shulker with the 9 x 9 x 9 machine](docs/make-a-cce-shulker.md): step by step, with a picture
-- [Setup](docs/setup.md): the Java settings for the 9 x 9 x 9 machine and why they are needed
-- [How it works](docs/how-it-works.md): update suppression, the dust net and the self reset
-- [Why it works, in Minecraft's code](docs/minecraft-code.md): the same, step by step through the 1.12.2 code
-- [Schematics](schematics/README.md): every file, with its blocks
-- [The Litematica mod](mod/README.md): the command `/small-suppressor`, for LiteLoader, Forge and Ornithe
-- [Use the position script](docs/use-the-script.md): get the right schematic for your coordinates
-- [Positions](docs/positions.md): how to build it anywhere, and why coordinates matter
+- [The Litematica mod](mod/README.md)
+- [The position script](docs/use-the-script.md)
+
+**How and why**
+
+- [The paper](docs/paper.md): everything in one place, with figures
+- [How it works](docs/how-it-works.md): the short version
+- [Why it works, in Minecraft's code](docs/minecraft-code.md): step by step through the 1.12.2 code
+- [Positions](docs/positions.md): why coordinates matter, and the strength of every schematic
+
+**Research**
+
 - [Test results](docs/test-results.md): what was tested, and what was not
 - [Research log](docs/research-log.md): every idea tried, including the failed ones
+- [Schematics](schematics/README.md): every file, with its blocks
 - [Older designs](docs/older-designs.md): the previous machines
-- [Tools](tools/README.md): the programs used to find and test the dust net
+- [Tools](tools/README.md): the programs that find and test the nets

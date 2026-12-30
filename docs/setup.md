@@ -1,6 +1,6 @@
-# Setup
+# Setup of the 9 x 9 x 9 machine
 
-The machine works by filling the Java **thread stack**. Two launch settings make the stack small and predictable.
+Only the `java` machine needs these settings. It works by filling the Java **thread stack**. Two launch settings make the stack small and predictable.
 
 | Where | Value |
 |---|---|
@@ -11,7 +11,7 @@ In Prism Launcher: *Edit instance > Settings*, then turn on *Java arguments* and
 
 [The mod](../mod/README.md) also shows both in the chat with `/small-suppressor java`.
 
-If you cannot or do not want to change them, use the [two-comparator machine](normal-parameters.md).
+If you cannot or do not want to change them, use a [chest machine](chest-machine.md) or the [two-comparator machine](normal-parameters.md).
 
 On a server, these settings belong to the server, not to the player. That includes a local server on your own PC. Put both in the command that starts it, for example:
 

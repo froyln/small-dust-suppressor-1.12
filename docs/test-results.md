@@ -2,6 +2,24 @@
 
 "Simulated" means the decompiled 1.12 block code running in a test program with a 320 KB stack. "Real game" means Minecraft 1.12.2.
 
+## Summary
+
+The current schematics. Each run is a new start of the server or of the game. "Server" is a private copy of a Carpet 1.12.2 server where a script joins as a player.
+
+| Machine | Server, all types | Whole guide on the server | Singleplayer, real game client |
+|---|---|---|---|
+| `java` | 48 of 48, one shot missed and was repeated | the same runs | 2 of 2, in one game start |
+| `11x11x21` | 86 of 86 | from loaded comparators | 31 of 31 with mods, one type |
+| `9x9x17` | 63 of 63 | from loaded comparators | 23 of 24 with mods, one type |
+| `chest` | 27 of 27 | the same runs | not tested |
+| `chest7` | 96 of 96, both shots | 8 of 8 | not tested |
+| `flat` | 121 of 121, both shots | 8 of 8 | not tested |
+| `mini` | 111 of 111, both shots | 8 of 8 | not tested |
+
+No server crashed in these runs. Not tested for any of them: a server that is busy with other redstone, Windows and macOS.
+
+**What these numbers do not say.** A machine that misses 1 time in 40 would still pass 111 tests in a row about 6 times in 100.
+
 ## 9 x 9 x 9 versions
 
 | Test | Full recipes that worked |
@@ -195,7 +213,8 @@ Both failures were type 3 at `-29017 224 4628`. In the one that was logged, it w
 - Size 13 types 0, 2, 3, 4, 6 and 7, in the real game
 - The Overworld and the Nether in the real game
 - The current versions in a modded game
-- The two-comparator machine on other servers, with other mods, or with more than one player online
+- The chest machines in singleplayer, or built by a person
+- Any machine on other servers, with other mods, with more than one player online, or next to running redstone
 - Windows and macOS
 
 ## The Litematica mod

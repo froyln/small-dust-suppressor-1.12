@@ -2,6 +2,30 @@
 
 Everything here is about Minecraft 1.12 / 1.12.2. "Simulated" means the decompiled 1.12 block code running in a test program, not the full game.
 
+This log is in the order in which things happened, and it keeps the failed ideas. For how the finished machines work, read [the paper](paper.md).
+
+## Where it stands
+
+**The goal is reached.** A CCE shulker box can be made on a normal server with a machine of 7 x 9 x 6 to 7 x 9 x 8 blocks and 2 restarts, and one is enough for a whole world.
+
+| Step | Machine | Volume in blocks | Sections |
+|---|---|---|---|
+| Rails | about 800 rails in a line | long | 2 |
+| Dust with snow and torches | 208 x 6 x 11, then 36 x 20 x 22 | 13,728, then 15,840 | 4 to 7 |
+| The net resets itself, Java settings needed | 13 x 13 x 13, then 9 x 9 x 9 (`java`) | 2,197, then 729 | 8 to 12 |
+| No Java settings, shots right after a restart | 11 x 11 x 21, then 9 x 9 x 17 | 2,541, then 1,377 | 13 to 19 |
+| A chest instead of the jukebox, half the shots | 9 x 9 x 10 (`chest`) | 810 | 26 |
+| Narrower or lower | `chest7` and `flat` | 560 to 720 | 27, 28 |
+| The net around the chest, three links | `mini` | 378 to 504 | 29, 30 |
+
+**Ideas that are closed.** Small rail loops (21 to 25), trapdoors (3), portals and columns (4, 27), a net for any moment without settings (13, 14), and a comparator that floats without the first shot (17, 26, 30).
+
+**Still open**
+
+- Nobody has reported building a chest machine by hand, and none was tested in singleplayer.
+- 7 x 8 x 6 can work, but without reserve. A better search might find a strong one.
+- Redstone that runs between the restart and the shot was never tested.
+
 ## Goal
 
 Make a CCE shulker box in the End, where instant tile ticks (ITT) cannot be turned on, without building a huge rail suppressor.
@@ -540,6 +564,8 @@ So a depth of about 1,070 is enough with 3,600 updates, and 1,089 is not enough 
 
 **All position types.** 7 x 9 x 6 is enough for types 3 and 5. The others needed 7 or 8 long.
 
+These are the numbers at the best position of each type. The worst ones are in [positions](positions.md#the-chest-machines).
+
 | Type | Size | Dust | Depth, block 1 / chest | Updates |
 |---|---|---|---|---|
 | 0 | 7 x 9 x 8 | 144 | 1,338 / 1,195 | 4,713 |
@@ -560,3 +586,13 @@ An earlier type 1, 7 x 9 x 7 with a depth of 1,150 and 3,837 updates, missed one
 - A piston can be set to extended silently, but only if it was replaced by another piston between two steps of the same tick. That is not possible by hand.
 - Building an iron golem or a wither removes its blocks silently, but the game updates the neighbors of all of them right after.
 - The dragon's exit portal is rebuilt silently, see [older designs](older-designs.md). It fixes the place of the machine, so it was not used.
+
+## 31. All nets measured again
+
+For the [paper](paper.md), all 60 nets of the machines without Java settings were measured again, at every position the script gives. The numbers in this log and in [positions](positions.md) were confirmed.
+
+**Depth and signal strength.** Section 30 found that the depth of the chest shot is 95 to 98% of the total signal strength. With both shots of all 60 nets it is 79 to 98%, and 94% in the middle. The big nets are at the low end and the small ones at the high end. There is a simple reason for the limit: every change of a dust removes at least one step of strength, so there cannot be more changes than steps. In a traced shot of `mini` type 5, a total strength of 1,266 gave 1,251 changes and a depth of 1,213.
+
+**Depth and updates again.** `chest` type 6 needs 7,417 updates and still worked in every test, with a depth of 1,401. `chest7` type 1 has 6,182 and 1,243. So more updates are fine when there is enough depth. The limit of about 4,000 is only for nets with a depth near 1,130.
+
+**A trap in the measuring.** `TWIN=1` also measures the net 8 strips further. With `CLS=1` that made two good positions of `mini` type 5 look far too weak, 387 instead of 1,213. Use `CLS=1` without `TWIN`.

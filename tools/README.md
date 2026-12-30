@@ -19,6 +19,7 @@
 | `server_test_chest.py` | The recipe with a chest and a button, on the 9 x 9 x 9 machine |
 | `server_test_half.py` | Every step of the chest machine guide, without Java settings. `SIZE=chest7`, `SIZE=flat` or `SIZE=mini` for the smaller versions |
 | `harness/LO.java` | Measures how deep the dust goes in the server tick while loading again, for both orders |
+| `paper/figures.py`, `paper/make_pdf.py` | Draw the figures of [the paper](../docs/paper.md) and make its PDF |
 | `video/` | Makes [the video](../video/how-it-works.mp4) |
 | `harness/` | Runs the full CCE recipe on the real 1.12.2 block code |
 
@@ -56,7 +57,7 @@ UP=3000 CLS=1 T0=1 ./big -8 10 -10 8 9 2000 2000 1 1 nets/size_19/type5.txt
 
 ## Nets for the two-comparator machine
 
-`search_half_net.cpp` is the same program for a net whose comparator sits on its edge. `S=1` makes the south net and `S=-1` the north one, and `Z` is the position of that comparator. `WB` and `WC` weigh the block and the comparator shot. `PT` rewards reaching a depth of `TD` in the comparator shot with few calls to the dust code, which keeps Java's code slow for the second shot. `BOTHT=1` counts the calls of the block shot too. `TWIN=1` also measures the net 8 strips further, so one net works in both. `SHOW=1` prints those calls for a net instead of searching. `TRACE=1` prints every dust change of the block shot, in order, instead of searching. `CB` is the depth above which more gives no reward.
+`search_half_net.cpp` is the same program for a net whose comparator sits on its edge. `S=1` makes the south net and `S=-1` the north one, and `Z` is the position of that comparator. `WB` and `WC` weigh the block and the comparator shot. `PT` rewards reaching a depth of `TD` in the comparator shot with few calls to the dust code, which keeps Java's code slow for the second shot. `BOTHT=1` counts the calls of the block shot too. `TWIN=1` also measures the net 8 strips further, so one net works in both. Do not use it together with `CLS=1`, which lists the positions one by one. `SHOW=1` prints those calls for a net instead of searching. `TRACE=1` prints every dust change of the block shot, in order, instead of searching. `CB` is the depth above which more gives no reward.
 
 ```bash
 g++ -O3 -march=native -o half tools/search/search_half_net.cpp
@@ -126,7 +127,18 @@ java -cp "out:$CP" D2 2 state 1024
 java -cp "out:$CP" CP3
 ```
 
+## Paper
+
+`nets.csv` has the strength, depth and updates of all 60 nets, measured with `search_half_net.cpp` at the weakest position the script gives. `mini5_trace.txt` is the output of `TRACE=1` for one shot. `figures.py` needs matplotlib and Pillow, `make_pdf.py` needs the Python package `markdown` and Chrome or Chromium.
+
+```bash
+python3 tools/paper/figures.py
+python3 tools/paper/make_pdf.py
+```
+
 ## Video
+
+The video is about the two-comparator machine.
 
 The animations use the real nets, and `south_trace.txt` is the real order of the dust changes. It comes from the search program:
 

@@ -3,9 +3,9 @@
 
 usage: find_spot.py X Y Z [mini|flat|chest7|chest|13|19|pair|pair9]     (where you want the comparator, in any dimension)
 
-It uses the 9x9x9 machine. Add 13 for the 13x13x13 one, which has more reserve.
-Add chest for the smallest machine that needs no special Java settings. chest7 is
-a smaller version of it, 7x9x10 or 8x9x10, with less reserve. flat is 7 high, 8 to 10x7x10.
+It uses the 9x9x9 machine, which needs special Java settings. Add 13 for the 13x13x13 one,
+which has more reserve. Add chest for a machine that needs no special settings, 9x9x10. chest7
+is a smaller version of it, 7x9x10 or 8x9x10, with less reserve. flat is 7 high, 8 to 10x7x10.
 mini is the smallest, 7x9x6 to 7x9x8 plus one plank: its net also fills the space around the chest.
 Add pair for the older two-comparator machine, which needs no special Java settings.
 pair9 is a smaller version of it, 9x9x17, with less reserve.

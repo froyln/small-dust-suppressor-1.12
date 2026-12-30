@@ -1,6 +1,6 @@
 # Why it works, in Minecraft's code
 
-This follows one full recipe through the 1.12.2 code. Class and method names are the MCP names. The snippets are shortened and rewritten to show the logic, they are not the original source.
+This follows one full recipe with the jukebox through the 1.12.2 code. The [chest machines](#the-chest-machine) are at the end, and sections 1 to 5 are the same for them. Class and method names are the MCP names. The snippets are shortened and rewritten to show the logic, they are not the original source.
 
 ## 1. Block updates are nested calls
 
@@ -152,6 +152,46 @@ return Container.calcRedstoneFromInventory((IInventory) world.getTileEntity(pos)
 
 Furnaces, hoppers, dispensers and brewing stands call `Container.calcRedstone` instead, which checks `instanceof IInventory` first and returns 0. The shulker box casts directly, which is why it is the block used here.
 
+## The chest machine
+
+### Breaking the chest
+
+`BlockChest.breakBlock` sends the comparator update before the tile entity is removed:
+
+```java
+if (tileEntity instanceof IInventory) {
+    dropInventoryItems(world, pos, tileEntity);
+    world.updateComparatorOutputLevel(pos, this);    // the floating comparator pops, overflow
+}
+super.breakBlock(world, pos, state);                 // removeTileEntity, never reached
+```
+
+It passes its own block, so nothing has to be remembered and there is no disc shot. `updateComparatorOutputLevel` also reaches a comparator behind one solid block, which is where it stands here. Droppers, dispensers, furnaces and hoppers do the same.
+
+The shulker box that is placed there keeps the chest data, for the reason in section 8.
+
+### The button
+
+`TileEntityChest` is an `IInventory`, so the cast of section 9 works and a comparator does not throw. But the shulker box has another cast:
+
+```java
+// BlockShulkerBox.getBlockFaceShape
+((TileEntityShulkerBox) world.getTileEntity(pos)).getAnimationStatus()   // ClassCastException
+```
+
+A button calls it on every update, because it first checks if *any* side could hold it:
+
+```java
+// BlockButton.canPlaceBlockAt, called by neighborChanged
+for (EnumFacing facing : EnumFacing.values())        // down, up, north, south, west, east
+    if (canPlaceBlock(world, pos, facing))           // looks at the block on the opposite side
+        return true;
+```
+
+So it looks above, below, south, north, east and west, in this order, and stops at the first block that can hold it. With an empty space above and the shulker box below, it always asks the shulker box and throws. The plank that really holds the button is never asked. A full block above would end the loop before that.
+
+Levers have the same kind of check.
+
 ## Where to look
 
 | Class | Methods |
@@ -163,4 +203,6 @@ Furnaces, hoppers, dispensers and brewing stands call `Container.calcRedstone` i
 | `BlockLever`, `BlockRedstoneDiode`, `BlockRedstoneComparator` | `neighborChanged`, `breakBlock` |
 | `BlockJukebox`, `TileEntity` | `insertRecord`, `dropRecord`, `markDirty`, `getBlockType` |
 | `Chunk` | `setBlockState` |
-| `BlockShulkerBox`, `Container` | `getComparatorInputOverride`, `calcRedstone` |
+| `BlockShulkerBox`, `Container` | `getComparatorInputOverride`, `getBlockFaceShape`, `calcRedstone` |
+| `BlockChest` | `breakBlock` |
+| `BlockButton` | `neighborChanged`, `canPlaceBlockAt` |

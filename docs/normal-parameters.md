@@ -1,6 +1,8 @@
-# Make a CCE shulker on a normal server
+# Make a CCE shulker with the two-comparator machine
 
-This machine needs **no Java settings and no game rules**. It has a corridor you can walk into, so it also works in survival. You use it **once**. There is also a newer [chest machine](chest-machine.md), about half as big. After that, [one comparator copies the shulker](copy-a-cce-shulker.md).
+This machine needs **no Java settings and no game rules**. It has a corridor you can walk into, so it also works in survival. You use it **once**. After that, [one comparator copies the shulker](copy-a-cce-shulker.md).
+
+The newer [chest machines](chest-machine.md) are less than half as big and need one restart less. This one has more reserve, and with `9x9x17` it is the only one for normal settings that was tested in singleplayer. [The paper](paper.md#62-11x11x21-two-nets-no-settings) explains why it needs two nets.
 
 | | |
 |---|---|

@@ -1,4 +1,8 @@
-# Make a CCE shulker
+# Make a CCE shulker with the 9 x 9 x 9 machine
+
+This is `java`, the machine that needs two [Java settings](setup.md) on the server. For a normal server, use a [chest machine](chest-machine.md).
+
+![The 9 x 9 x 9 machine](../images/self_reset_overview.png)
 
 ![Where everything goes](../images/self_reset_spot.png)
 
