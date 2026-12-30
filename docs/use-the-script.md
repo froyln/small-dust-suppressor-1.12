@@ -71,7 +71,7 @@ python3 tools/find_spot.py 5000 70 5000 pair
 
 The answer has the parts of both sides, south and north. Clear 11 blocks in X and Y and 21 in Z. See [the guide](normal-parameters.md).
 
-Add `chest` for the smallest one, 9 x 9 x 10. Clear 9 blocks in X and Y and 10 in Z. See [its guide](chest-machine.md).
+Add `chest` for the chest machine, 9 x 9 x 10. Clear 9 blocks in X and Y and 10 in Z. See [its guide](chest-machine.md), which also has the smaller versions `chest7`, `flat` and `mini`.
 
 ```bash
 python3 tools/find_spot.py 5000 70 5000 chest

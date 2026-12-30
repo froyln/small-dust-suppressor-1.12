@@ -5,7 +5,7 @@ plugins {
 
 base.archivesName = 'small-suppressor-ornithe-1.12.2'
 group = 'dev.froyln.smallsuppressor'
-version = '1.4.0'
+version = '1.5.0'
 
 repositories {
     // Litematica and MaLiLib are only on masa's site, not in a Maven repository
@@ -42,7 +42,7 @@ processResources {
     filesMatching('fabric.mod.json') { expand 'version': version }
     // The schematics are the ones of the repository
     from('../../schematics') {
-        include 'size_pair/*.schematic', 'size_pair9/*.schematic', 'size_chest/*.schematic', 'size_chest7/*.schematic', 'size_flat/*.schematic', 'size_9/*.schematic'
+        include 'size_pair/*.schematic', 'size_pair9/*.schematic', 'size_chest/*.schematic', 'size_chest7/*.schematic', 'size_flat/*.schematic', 'size_mini/*.schematic', 'size_9/*.schematic'
         into 'schematics'
     }
 }

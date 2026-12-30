@@ -30,13 +30,14 @@ Only your game needs the mod. The server needs nothing and never sees the comman
 | `/small-suppressor chest 5000 70 5000` | the [chest machine](../docs/chest-machine.md), 9 x 9 x 10, about half as big and with 2 restarts |
 | `/small-suppressor chest7 5000 70 5000` | a narrower chest machine, 7 or 8 x 9 x 10, with less reserve |
 | `/small-suppressor flat 5000 70 5000` | a chest machine only 7 blocks high, 8 to 10 x 7 x 10, with less reserve |
-| `/small-suppressor java 5000 70 5000` | the smallest one, 9 x 9 x 9, which needs Java arguments on the server |
+| `/small-suppressor mini 5000 70 5000` | the smallest one, a chest machine of 7 x 9 x 6 to 7 x 9 x 8. You use it from the north |
+| `/small-suppressor java 5000 70 5000` | 9 x 9 x 9, which needs Java arguments on the server |
 
-The name also works without coordinates, like `/small-suppressor java`. `java` needs version 1.2.0 or newer, `chest` needs 1.3.0, and `chest7` and `flat` need 1.4.0.
+The name also works without coordinates, like `/small-suppressor java`. `java` needs version 1.2.0 or newer, `chest` needs 1.3.0, `chest7` and `flat` need 1.4.0, and `mini` needs 1.5.0.
 
 ![The chat after the java command](../images/mod_chat.png)
 
-- The position is where the **CCE shulker** will be placed. That is the jukebox, in the middle of the machine. The script asks for the comparator instead, 2 blocks further south. With `chest`, `chest7` and `flat` the CCE shulker is made in the last part, beside the machine, and the chat shows that place and the chest.
+- The position is where the **CCE shulker** will be placed. That is the jukebox, in the middle of the machine. The script asks for the comparator instead, 2 blocks further south. With `chest`, `chest7`, `flat` and `mini` the CCE shulker is made in the last part, beside the machine, and the chat shows that place and the chest.
 - `~` works too, like `/small-suppressor ~ ~5 ~`.
 - Without a name it uses 11 x 11 x 21.
 - The machine can be up to 15 blocks away, because only some places work. The chat shows the exact positions.
@@ -46,9 +47,9 @@ The name also works without coordinates, like `/small-suppressor java`. `java` n
 
 The placement stays in Litematica after you leave the world. The schematics are saved in `schematics/small-suppressor`.
 
-Then build it and follow the guide: [11 x 11 x 21 and 9 x 9 x 17](../docs/normal-parameters.md), [the three with the chest](../docs/chest-machine.md), or [9 x 9 x 9](../docs/make-a-cce-shulker.md).
+Then build it and follow the guide: [11 x 11 x 21 and 9 x 9 x 17](../docs/normal-parameters.md), [the four with the chest](../docs/chest-machine.md), or [9 x 9 x 9](../docs/make-a-cce-shulker.md).
 
-## The Java arguments of the smallest one
+## The Java arguments of `java`
 
 The `java` suppressor only works when the **server** starts with these two, and the chat shows them each time:
 

@@ -11,7 +11,7 @@ buildscript {
 apply plugin: 'net.minecraftforge.gradle.forge'
 
 group = 'dev.froyln.smallsuppressor'
-version = '1.4.0'
+version = '1.5.0'
 sourceCompatibility = targetCompatibility = 1.8
 compileJava.options.encoding = 'UTF-8'
 
@@ -51,7 +51,7 @@ processResources {
     filesMatching('mcmod.info') { expand 'version': project.version }
     // The schematics are the ones of the repository
     from('../../schematics') {
-        include 'size_pair/*.schematic', 'size_pair9/*.schematic', 'size_chest/*.schematic', 'size_chest7/*.schematic', 'size_flat/*.schematic', 'size_9/*.schematic'
+        include 'size_pair/*.schematic', 'size_pair9/*.schematic', 'size_chest/*.schematic', 'size_chest7/*.schematic', 'size_flat/*.schematic', 'size_mini/*.schematic', 'size_9/*.schematic'
         into 'schematics'
     }
 }

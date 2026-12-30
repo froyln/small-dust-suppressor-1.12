@@ -46,7 +46,7 @@ python3 tools/find_spot.py 5000 70 5000 chest
 
 Write `chest7` for a smaller size: **7 x 9 x 10 or 8 x 9 x 10, depending on the position, with 155 to 174 dust**. Write `flat` for one that is only 7 blocks high: **8, 9 or 10 x 7 x 10, with 135 to 171 dust**. Both have less reserve. Write `mini` for the smallest one: **7 x 9 x 6 to 7 x 9 x 8, with 116 to 149 dust**. You use it through a narrow opening from the north, and it is not in the mod yet.
 
-With version 1.4.0 of the mod, use `/small-suppressor chest`, `chest7` or `flat`. Version 1.3.0 only has `chest`. The machines are tested on a dedicated server, not in singleplayer yet.
+With version 1.5.0 of the mod, use `/small-suppressor chest`, `chest7`, `flat` or `mini`. Version 1.4.0 does not have `mini`, and 1.3.0 only has `chest`. The machines are tested on a dedicated server, not in singleplayer yet.
 
 **Why nine schematics?** Redstone dust updates in an order that depends on its coordinates, so one file cannot work everywhere. The nine together cover the whole world, and the script picks the right one. See [positions](docs/positions.md).
 

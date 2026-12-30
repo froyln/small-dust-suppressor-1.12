@@ -23,7 +23,9 @@ public enum SpotFinder
     /** Smaller versions of CHEST with less reserve: a narrow one, and one that is 7 blocks high. */
     CHEST7("chest7", "chest7", "size_chest7", -2, -5, -3, 8, 9, 10, Good.CHEST7),
     FLAT("flat", "flat", "size_flat", -4, -4, -3, 11, 7, 10, Good.FLAT),
-    /** The smallest one. It has one comparator and only works with two Java settings on the server. */
+    /** The smallest one. Its net also fills the space around the chest, so it is used from the north. */
+    MINI("mini", "mini", "size_mini", -2, -5, -3, 7, 9, 9, Good.MINI),
+    /** It has one comparator and only works with two Java settings on the server. */
     JAVA("java", "9x9x9", "size_9", -3, -5, -4, 9, 9, 9, Good.SIZE9);
 
     /** For every schematic type, pairs of (5 bits above bit 16, lowest 5 bits) where it works. */
@@ -61,6 +63,16 @@ public enum SpotFinder
             {6, 1, 14, 9, 22, 17, 30, 25},
             {7, 28, 15, 4, 23, 12, 31, 20}
         };
+        static final int[][] MINI = {
+            {0, 27, 8, 3, 8, 19, 16, 11, 24, 3, 24, 19},
+            {1, 28, 9, 4, 9, 20, 17, 12, 25, 4, 25, 20},
+            {2, 27, 10, 3, 10, 19, 18, 11, 26, 3, 26, 19},
+            {3, 2, 11, 10, 19, 18, 27, 26},
+            {4, 1, 12, 9, 20, 17, 28, 25},
+            {5, 28, 13, 4, 13, 20, 21, 12, 29, 4, 29, 20},
+            {6, 7, 6, 23, 14, 15, 22, 7, 22, 23, 30, 31},
+            {7, 4, 7, 20, 15, 12, 23, 4, 23, 20, 31, 28}
+        };
         static final int[][] SIZE9 = {
             {0, 30, 8, 6, 8, 22, 16, 14, 24, 6, 24, 22},
             {1, 2, 9, 10, 17, 18, 25, 26},
@@ -91,7 +103,7 @@ public enum SpotFinder
     private static final String TITLE = "\u00a76\u00a7l", TEXT = "\u00a77", POSITION = "\u00a7b", SHULKER = "\u00a7d",
             TYPE_THIS = "\u00a7a", WARNING = "\u00a7e", BULLET = "\u00a78 \u00bb ";
 
-    public static final String USAGE = TYPE_THIS + "/" + COMMAND + " " + WARNING + "[" + BIG.word + "|" + SMALL.word + "|" + CHEST.word + "|" + CHEST7.word + "|" + FLAT.word + "|" + JAVA.word + "] "
+    public static final String USAGE = TYPE_THIS + "/" + COMMAND + " " + WARNING + "[" + BIG.word + "|" + SMALL.word + "|" + CHEST.word + "|" + CHEST7.word + "|" + FLAT.word + "|" + MINI.word + "|" + JAVA.word + "] "
             + POSITION + "[<x> <y> <z>]";
 
     /** What the player types to choose this suppressor. */
@@ -127,7 +139,7 @@ public enum SpotFinder
     /** These break a chest, and the CCE shulker is made with a button next to them. */
     private boolean hasChest()
     {
-        return this == CHEST || this == CHEST7 || this == FLAT;
+        return this == CHEST || this == CHEST7 || this == FLAT || this == MINI;
     }
 
     /** The number Minecraft makes from a position. It decides the order in which redstone dust updates. */
@@ -253,9 +265,9 @@ public enum SpotFinder
             example(" 5000 70 5000", "near these coordinates"),
             example(" " + SMALL.word, "smaller, less reserve"),
             example(" " + CHEST.word, "half as big, only 2 restarts"),
-            example(" " + CHEST7.word, "narrower, less reserve"),
             example(" " + FLAT.word, "7 blocks high, less reserve"),
-            example(" " + JAVA.word, "smallest, needs Java arguments")
+            example(" " + MINI.word, "smallest, only 2 restarts"),
+            example(" " + JAVA.word, "9x9x9, needs Java arguments")
         );
     }
 
@@ -305,7 +317,7 @@ public enum SpotFinder
             return paint(title, line("CCE shulker and jukebox", SHULKER + text(spot, 1, 2, -3)),
                 line("Chest and first shulker", SHULKER + text(spot, 0, 0, -2)),
                 line("Button", POSITION + text(spot, 0, 1, -2)),
-                line("Comparator", south),
+                line("Comparator", south + (this == MINI ? TEXT + ", switch block " + POSITION + text(spot, 0, 1, 1) + TEXT + ", use it from the north" : "")),
                 line("You add in this order", WARNING + "1 wooden plank, 2 lever on its east side, turned ON, 3 comparator on top"),
                 line("Restart", WARNING + "after loading, and after the comparator floats"), fixed);
         }
