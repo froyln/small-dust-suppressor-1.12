@@ -135,10 +135,11 @@ The same server and method, with the final eight schematics.
 
 | Test | Worked | Server crashes |
 |---|---|---|
-| Two shots, 41 positions, 2 or 5 tries each | 133 of 133 | 0 |
+| Two shots, 32 positions, one in every strip, 3 tries each | 96 of 96 | 0 |
+| Two shots with one server at a time, types 0, 3 and 5, 5 tries each | 15 of 15 | 0 |
 | Every step of the guide, once with each of the eight types | 8 of 8 | 0 |
 
-Per type, two shots: types 0, 2, 3, 4 and 5 13 each, types 1 and 6 20 each, type 7 28. Earlier nets for types 1 and 6 missed and were replaced, see section 29 of the [research log](research-log.md#29-a-net-that-wraps-around-the-chest).
+Earlier nets missed or did not work with the button, and were replaced. See sections 29 and 30 of the [research log](research-log.md#30-three-links-instead-of-one).
 
 The test program clicks blocks without checking that a player can see them. A separate calculation says that every block of the guide can be clicked from the north, but no person or real game client has done it.
 

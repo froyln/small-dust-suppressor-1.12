@@ -65,8 +65,8 @@ UP=4000 BOTH=1 PT=300 TD=1000 CB=1650 T0=8 WB=.05 S=-1 ./half -4 6 -6 4 4 2000 1
 # the 9 x 9 x 17 version
 UP=4000 BOTH=1 PT=30 TD=1000 CB=1900 T0=12 WB=.1 S=1 ./half -3 5 -5 3 3 2000 2000 1 95 nets/size_pair9/type5_south.txt
 UP=4000 BOTH=1 PT=300 TD=1000 CB=1500 T0=15 WB=.05 S=-1 ./half -3 5 -5 3 3 2000 1996 1 95 nets/size_pair9/type5_north.txt
-# a net that also fills the space around the chest: FRONT is how far it goes past the comparator, LEN the length of the machine
-FRONT=2 LEN=8 FF=1 BOTH=1 TWIN=1 PT=60 BOTHT=1 TD=1000 CB=1500 T0=12 WB=.3 WC=1 UP=4000 S=1 ./half -3 4 -4 2 4 2000 2000 1 95 nets/size_mini/type5.txt
+# a net that also fills the space around the chest: FRONT is how far it goes past the comparator, LEN the length of the machine, UPS puts the switch block on top of the first dust
+UPS=1 FRONT=2 LEN=6 FF=1 BOTH=1 TWIN=1 PT=200 BOTHT=1 TD=1000 CB=1500 T0=9 WB=1 WC=1 UP=4000 S=1 ./half -2 4 -5 3 3 2000 2000 1 80 nets/size_mini/type5.txt
 ```
 
 ## Remove unneeded blocks

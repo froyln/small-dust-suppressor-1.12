@@ -497,6 +497,8 @@ One position, 2000 60 2000. The sizes are for the whole machine until the shulke
 | 8 x 8 x 7 | 146 | 1,253 / 1,134 | chest shot missed, 0 of 1 |
 | **8 x 7 x 8** | 144 | 1,395 / 1,198 | **31 of 31**, before trimming |
 
+The nets of this section were replaced by the smaller ones of section 30.
+
 Of those 31 starts, 8 ran with one server at a time, on a calmer PC (load 3 to 6). The 8 x 7 x 8 machine also did the whole guide once, 1 of 1: the shulker, the button, the normal CCE shulker, and both still threw after a restart. It is 448 blocks in volume. `flat` has 560 at this position. The button and the jukebox of the last steps go in front of it, as in the other sizes.
 
 **All position types.** All 32 alignments of the low bits were tried for the eight types, then the best ones were refined. Types 2, 4, 5 and 6 fit in 8 wide, type 3 needs 9, and types 0, 1 and 7 need 10. "Updates" is the number of dust updates to reach a depth of 1,000 in the worse shot.
@@ -527,8 +529,34 @@ This is the same rule as in section 28: about 4,000 updates or fewer, or much mo
 |---|---|---|---|---|---|
 | 8 x 7 x 7 | beside | 130 | 1,285 / 1,089 | 4,039 | 1 of 3 |
 | 9 x 7 x 7 | beside | 130 | 1,285 / 1,071 | 3,617 | 3 of 3 |
-| 7 x 9 x 7 | on top | see the net | 1,205 / 1,262 | 3,486 | 3 of 3 |
-| **7 x 8 x 7** | on top | see `nets/size_tiny` | 1,100 / 1,134 | 3,713 | 3 of 3 |
-| 6 x 8 x 7 | on top | | 1,019 / 1,061 | 4,287 | 1 of 3 |
+| 7 x 9 x 7 | on top | 131 | 1,262 / 1,205 | 3,486 | 3 of 3 |
+| 7 x 8 x 7 | on top | 118 | 1,134 / 1,100 | 3,713 | 3 of 3 |
+| 7 x 8 x 6 | on top | 108 | 1,086 / 1,038 | 3,591 | 4 of 4 |
+| 7 x 8 x 6, another net | on top | 107 | 1,062 / 1,037 | 3,559 | 1 of 4 |
+| 6 x 9 x 7 | on top | 121 | 1,122 / 1,105 | 3,851 | 3 of 4 |
+| 6 x 8 x 7 | on top | 111 | 1,061 / 1,019 | 4,287 | 1 of 3 |
 
-So a depth of about 1,070 is enough with 3,600 updates, and 1,089 is not enough with 4,000.
+So a depth of about 1,070 is enough with 3,600 updates, and 1,089 is not enough with 4,000. **7 x 8 x 6, 336 blocks, can work** but has no reserve: two nets with nearly the same numbers gave 4 of 4 and 1 of 4. The better one also has a full block above the button, so its button would not work (see below). The chosen size is one block higher.
+
+**All position types.** 7 x 9 x 6 is enough for types 3 and 5. The others needed 7 or 8 long.
+
+| Type | Size | Dust | Depth, block 1 / chest | Updates |
+|---|---|---|---|---|
+| 0 | 7 x 9 x 8 | 144 | 1,338 / 1,195 | 4,713 |
+| 1 | 7 x 9 x 8 | 139 | 1,352 / 1,264 | 3,678 |
+| 2 | 7 x 9 x 7 | 136 | 1,375 / 1,256 | 3,944 |
+| 3 | 7 x 9 x 6 | 116 | 1,164 / 1,090 | 3,103 |
+| 4 | 7 x 9 x 7 | 142 | 1,327 / 1,224 | 3,352 |
+| 5 | 7 x 9 x 6 | 120 | 1,213 / 1,130 | 3,312 |
+| 6 | 7 x 9 x 7 | 136 | 1,357 / 1,287 | 3,976 |
+| 7 | 7 x 9 x 8 | 149 | 1,273 / 1,248 | 4,105 |
+
+An earlier type 1, 7 x 9 x 7 with a depth of 1,150 and 3,837 updates, missed one chest shot. Type 0 was hard to improve: more width, height or other alignments did not help. It has the most updates, so it is the first one to suspect.
+
+**The button needs an empty space above it.** The first nets of types 2, 3 and 7 fired both shots, but the button did not throw. A button that gets an update looks for any side that could hold it, and it starts with the block above. A full block there ends the search, so it never asks the shulker box, which is what throws. A top slab there is fine. The builder now refuses such a net. Only the test of the whole guide found this.
+
+**Looking for a way without the first shot.** The comparator could float without a suppression if the block under it stopped being solid without an update. All block changes without updates were read:
+
+- A piston can be set to extended silently, but only if it was replaced by another piston between two steps of the same tick. That is not possible by hand.
+- Building an iron golem or a wither removes its blocks silently, but the game updates the neighbors of all of them right after.
+- The dragon's exit portal is rebuilt silently, see [older designs](older-designs.md). It fixes the place of the machine, so it was not used.
