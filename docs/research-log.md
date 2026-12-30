@@ -1,6 +1,6 @@
 # Research log
 
-Everything here is about Minecraft 1.12 / 1.12.2. "Simulated" means the decompiled 1.12 block code running in a test program, not the full game.
+Everything here is about Minecraft 1.12 / 1.12.2, except section 32. "Simulated" means the decompiled 1.12 block code running in a test program, not the full game.
 
 This log is in the order in which things happened, and it keeps the failed ideas. For how the finished machines work, read [the paper](paper.md).
 
@@ -18,7 +18,7 @@ This log is in the order in which things happened, and it keeps the failed ideas
 | Narrower or lower | `chest7` and `flat` | 560 to 720 | 27, 28 |
 | The net around the chest, three links | `mini` | 378 to 504 | 29, 30 |
 
-**Ideas that are closed.** Small rail loops (21 to 25), trapdoors (3), portals and columns (4, 27), a net for any moment without settings (13, 14), and a comparator that floats without the first shot (17, 26, 30).
+**Ideas that are closed.** Small rail loops (21 to 25), trapdoors (3), portals and columns (4, 27), a net for any moment without settings (13, 14), a comparator that floats without the first shot (17, 26, 30), and the button in newer versions (32).
 
 **Still open**
 
@@ -596,3 +596,34 @@ For the [paper](paper.md), all 60 nets of the machines without Java settings wer
 **Depth and updates again.** `chest` type 6 needs 7,417 updates and still worked in every test, with a depth of 1,401. `chest7` type 1 has 6,182 and 1,243. So more updates are fine when there is enough depth. The limit of about 4,000 is only for nets with a depth near 1,130.
 
 **A trap in the measuring.** `TWIN=1` also measures the net 8 strips further. With `CLS=1` that made two good positions of `mini` type 5 look far too weak, 387 instead of 1,213. Use `CLS=1` without `TWIN`.
+
+## 32. Does the button work in newer versions?
+
+**No.** The question was whether the button of section 26 survived the fix that ended the comparator way in 1.20.2. It was fixed much earlier.
+
+| | 1.12.2 | 1.15.2, 1.17.1, 1.18.1 | 1.21, 1.21.4 |
+|---|---|---|---|
+| Button and a shulker box with chest data | throws | fixed | fixed |
+| Comparator and a shulker box with jukebox data | throws | throws | fixed |
+
+These versions were read as decompiled code. 1.13 and 1.14 were not checked, so the exact version of the button fix is not known.
+
+**Why the button is safe there**
+
+- The shulker box checks `instanceof ShulkerBoxBlockEntity` before it uses the data. With other data it counts as a normal full block.
+- The button only asks the block it hangs on, not all six sides.
+
+**Why the machine does not work either**
+
+- Since 22w11a (1.19), block updates wait in a queue, so dust cannot fill the stack.
+- 1.21 still keeps the old tile entity when another block is placed there. From 1.21.1 on, wrong data is rejected or removed.
+
+**Test.** The real classes of 1.21 and 1.21.4 ran in a test program, with every kind of tile entity in every block state that can have one, about 900,000 cases per version. The checks for shape, support and redstone power never threw. The comparator code was only read, and nothing was built on a server.
+
+**What is left in newer versions**, from the [Discontinued Features Wiki](https://mcdf.wiki.gg/wiki/Java_Edition:Update_Suppression), not tested here:
+
+- Sound suppression, up to 1.21: the tile entity of a calibrated sculk sensor inside another block. This is the closest relative of the button. The code without a check is still in 1.21.
+- A bug of the experimental redstone, from 1.21.2 on. It needs Redstone Experiments.
+- Filling the memory of the game. This is hard to set up.
+
+The same page lists a lever or button above a shulker box for 17w18a, a snapshot of 1.12, with a `NullPointerException`. So a part of the idea was known before this project. The way with chest data and a `ClassCastException` is not on that page.
