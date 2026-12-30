@@ -62,6 +62,8 @@ def wrapped(net):
     assert not parts.keys() & blocks.keys(), 'the net overlaps a fixed part'
     # you load, break and place everything through this opening, from the north
     assert not {(1, y, z) for y in (-1, 0, 1, 2) for z in (-2, -1)} & blocks.keys(), 'the opening is blocked'
+    # the button looks for support above itself first, and then never asks the shulker, which is what throws
+    assert blocks.get((0, 2, -2)) != CLAY, 'a full block above the button'
     # planks that hold the button above the shulker, and the jukebox and second plank
     return blocks | parts | {(-1, 1, -2): (5, 0), (1, 1, -3): (5, 0)}
 

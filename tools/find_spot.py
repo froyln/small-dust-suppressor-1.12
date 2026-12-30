@@ -6,7 +6,7 @@ usage: find_spot.py X Y Z [mini|flat|chest7|chest|13|19|pair|pair9]     (where y
 It uses the 9x9x9 machine. Add 13 for the 13x13x13 one, which has more reserve.
 Add chest for the smallest machine that needs no special Java settings. chest7 is
 a smaller version of it, 7x9x10 or 8x9x10, with less reserve. flat is 7 high, 8 to 10x7x10.
-mini is the smallest, 8 to 10x7x8 plus one plank: its net also fills the space around the chest.
+mini is the smallest, 7x9x6 to 7x9x8 plus one plank: its net also fills the space around the chest.
 Add pair for the older two-comparator machine, which needs no special Java settings.
 pair9 is a smaller version of it, 9x9x17, with less reserve.
 19 is the older 19x19x19 machine, which pair replaces.
@@ -75,14 +75,14 @@ GOOD_FLAT = {  # only the best spots of each net
     7: {7: [28], 15: [4], 23: [12], 31: [20]},
 }
 GOOD_MINI = {  # only the best spots of each net
-    0: {0: [26], 8: [2, 18], 16: [10], 24: [2, 18]},
-    1: {1: [27], 9: [3, 19], 17: [11], 25: [3, 19]},
-    2: {2: [1], 10: [9], 18: [17], 26: [25]},
-    3: {3: [6, 22], 11: [14], 19: [6, 22], 27: [30]},
-    4: {4: [30], 12: [6], 20: [14], 28: [22]},
-    5: {5: [28], 13: [20], 21: [12], 29: [4]},
-    6: {6: [1], 14: [9], 22: [17], 30: [25]},
-    7: {7: [29], 15: [5], 23: [13], 31: [21]},
+    0: {0: [27], 8: [3, 19], 16: [11], 24: [3, 19]},
+    1: {1: [28], 9: [4, 20], 17: [12], 25: [4, 20]},
+    2: {2: [27], 10: [3, 19], 18: [11], 26: [3, 19]},
+    3: {3: [2], 11: [10], 19: [18], 27: [26]},
+    4: {4: [1], 12: [9], 20: [17], 28: [25]},
+    5: {5: [28], 13: [4, 20], 21: [12], 29: [4, 20]},
+    6: {6: [7, 23], 14: [15], 22: [7, 23], 30: [31]},
+    7: {7: [4, 20], 15: [12], 23: [4, 20], 31: [28]},
 }
 # size -> (table, lowest corner of the schematic relative to the comparator, how far to look in Z, size in blocks)
 SIZES = {9: (GOOD_9, (-3, -5, -4), 24, (9,)*3),
@@ -93,7 +93,7 @@ SIZES = {9: (GOOD_9, (-3, -5, -4), 24, (9,)*3),
          'chest': (GOOD_PAIR9, (-3, -5, -3), 24, (9, 9, 10)),  # the south half of pair9
          'chest7': (GOOD_CHEST7, (-2, -5, -3), 24, (8, 9, 10)),  # types 0, 1 and 4 are 8 wide, the others 7
          'flat': (GOOD_FLAT, (-4, -4, -3), 24, (11, 7, 10)),
-         'mini': (GOOD_MINI, (-4, -4, -3), 24, (10, 7, 9))}  # 8 long, plus one plank in front
+         'mini': (GOOD_MINI, (-2, -5, -3), 24, (7, 9, 9))}  # 6 to 8 long, plus one plank in front
 REACH = 24
 
 
@@ -102,8 +102,6 @@ def corner(size, kind):
     x, y, z = SIZES[size][1]
     if size == 'flat':  # these nets differ in width
         x = {1: -4, 3: -2}.get(kind, -3)
-    if size == 'mini' and kind in (2, 4, 5, 6):
-        x = -3
     return x, y, z
 
 
@@ -155,7 +153,7 @@ if __name__ == '__main__':
     kind, (x, y, z) = hit
     print(f'schematic:               schematics/size_{size}/type{kind}.schematic')
     parts = [('lowest corner', *corner(size, kind)), ('comparator', 0, 0, 0), ('block 1', 0, -1, 0),
-             ('lever on block 1', 1, -1, 0), ('switch block', 1, 0, 1), ('jukebox', 0, 0, -2), ('lever, stays ON', 0, 1, -1)]
+             ('lever on block 1', 1, -1, 0), ('switch block', *((0, 1, 1) if size == 'mini' else (1, 0, 1))), ('jukebox', 0, 0, -2), ('lever, stays ON', 0, 1, -1)]
     if size in ('pair', 'pair9'):
         parts[1:] = [(f'{side} {name}', a, b, -4 - c if side == 'north' else c)
                      for side in ('south', 'north') for name, a, b, c in parts[1:] if name != 'jukebox'] + [('jukebox', 0, 0, -2)]
